@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2069" height="1656" viewBox="0 0 2069 1656">
+  <!-- Left & Right Tires (Touching Ground y=1656) -->
+  <rect x="166" y="1254" width="263" height="402" rx="28" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="18" />
+  <rect x="1640" y="1254" width="263" height="402" rx="28" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="18" />
+  <!-- Side Mirrors (Outer Span = 2069 mm) -->
+  <path d="M 152 734.1 L 16 722.1 C 4 722.1, 4 786.1, 24 792.1 L 140 782.1 Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <path d="M 1917 734.1 L 2053 722.1 C 2065 722.1, 2065 786.1, 2045 792.1 L 1929 782.1 Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <!-- Main Body Contour (Body Width = 1813 mm, Height = 1656 mm) -->
+  <path d="M 154 1447 C 130 1327, 132 838.3, 160 712.1 L 363.7 115.1 Q 1034.5 77.1, 1705.3 115.1 L 1909 712.1 C 1937 838.3, 1939 1327, 1915 1447 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" />
+  
+  <rect x="395.7" y="69.1" width="46" height="36" rx="10" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="10" />
+  <rect x="1627.3" y="69.1" width="46" height="36" rx="10" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="10" />
+  
+  <!-- Windshield & Hood Creases -->
+  <path d="M 407.7 143.1 Q 1034.5 117.1, 1661.3 143.1 L 1833 698.1 Q 1034.5 726.1, 236 698.1 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <line x1="526.9" y1="722.1" x2="635.6" y2="794.3" stroke="#FFFFFF" stroke-width="8" stroke-opacity="0.45" />
+  <line x1="1542.1" y1="722.1" x2="1433.4" y2="794.3" stroke="#FFFFFF" stroke-width="8" stroke-opacity="0.45" />
+  <!-- Signature Brand Grille & Headlights -->
+  
+      <!-- Dacia 2024 slim grille bar + Y-shape LED DRLs + rugged skid plate -->
+      <rect x="273" y="798.3" width="1522.9" height="78" rx="18" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="12" />
+      <line x1="635.6" y1="837.3" x2="1433.4" y2="837.3" stroke="#FFFFFF" stroke-width="10" stroke-dasharray="36 24" />
+      
+        <path d="M 545 837.3 L 363.7 837.3 M 363.7 837.3 L 291.2 816.3 M 363.7 837.3 L 291.2 858.3" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" />
+      
+        <path d="M 1524 837.3 L 1705.3 837.3 M 1705.3 837.3 L 1777.8 816.3 M 1705.3 837.3 L 1777.8 858.3" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" />
+      
+      <path d="M 599.4 1332 L 1469.6 1332 L 1415.2 1429 L 653.8 1429 Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="11" />
+    
+  <!-- License Plate Recess -->
+  <rect x="824.5" y="1345" width="420" height="62" rx="10" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-opacity="0.52" />
+</svg>

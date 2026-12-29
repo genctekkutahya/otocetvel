@@ -1,0 +1,431 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Eye, Flame, LogIn, LogOut, ShieldCheck, Users, X } from 'lucide-react';
+import { onAuthStateChanged, type User } from 'firebase/auth';
+import type { Car } from '../types/car';
+import { auth, authFetch, logOut, signInWithGoogle } from '../lib/firebase';
+
+export interface PublicVisitorSummary {
+  totalUniqueVisitors: number;
+  totalPageViews: number;
+  todayUniqueVisitors: number;
+  todayPageViews: number;
+  todayDate: string;
+  topComparisons: Array<{
+    carASlug: string;
+    carBSlug: string;
+    count: number;
+  }>;
+}
+
+interface AdminVisitorAnalytics extends PublicVisitorSummary {
+  dailyHistory: Array<{
+    date: string;
+    uniqueVisitors: number;
+    pageViews: number;
+  }>;
+}
+
+export interface VisitorStatsBarProps {
+  cars: Car[];
+  carASlug: string;
+  carBSlug: string;
+  onSelectPair: (slugA: string, slugB: string) => void;
+}
+
+const VISITOR_STORAGE_KEY = 'oto-olcu-visitor-id';
+
+function getOrCreateVisitorId(): string {
+  try {
+    const existing = window.localStorage.getItem(VISITOR_STORAGE_KEY);
+    if (existing && /^[a-zA-Z0-9_-]{8,64}$/.test(existing)) {
+      return existing;
+    }
+    const generated =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID().replace(/-/g, '')
+        : `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 12)}`;
+    window.localStorage.setItem(VISITOR_STORAGE_KEY, generated);
+    return generated;
+  } catch {
+    return `sess_${Date.now().toString(36)}`;
+  }
+}
+
+function formatTrInt(value: number): string {
+  return new Intl.NumberFormat('tr-TR').format(value);
+}
+
+function formatShortTrDate(isoDate: string): string {
+  const parts = isoDate.split('-');
+  if (parts.length !== 3) return isoDate;
+  return `${parts[2]}.${parts[1]}`;
+}
+
+export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
+  cars,
+  carASlug,
+  carBSlug,
+  onSelectPair,
+}) => {
+  const [summary, setSummary] = useState<PublicVisitorSummary | null>(null);
+  const [loadError, setLoadError] = useState<boolean>(false);
+
+  // Admin analytics modal state (Google Login via Firebase Auth)
+  const [user, setUser] = useState<User | null>(null);
+  const [showAdminModal, setShowAdminModal] = useState<boolean>(false);
+  const [adminData, setAdminData] = useState<AdminVisitorAnalytics | null>(null);
+  const [adminLoading, setAdminLoading] = useState<boolean>(false);
+  const [adminError, setAdminError] = useState<string | null>(null);
+
+  const hasRecordedVisitRef = useRef<boolean>(false);
+  const lastTrackedPairRef = useRef<string>([carASlug, carBSlug].sort().join('|'));
+
+  const findCarName = (slug: string) => {
+    const car = cars.find((c) => c.slug === slug);
+    return car ? `${car.brand} ${car.model}` : slug;
+  };
+
+  // Track auth state
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+    });
+    return () => unsubscribe();
+  }, []);
+
+  // Record visit once on mount and hydrate live counters
+  useEffect(() => {
+    if (hasRecordedVisitRef.current) return;
+    hasRecordedVisitRef.current = true;
+
+    const visitorId = getOrCreateVisitorId();
+    fetch('/api/stats/visit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ visitorId, carA: carASlug, carB: carBSlug }),
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error('stats_error');
+        return res.json() as Promise<PublicVisitorSummary>;
+      })
+      .then((data) => {
+        setSummary(data);
+        setLoadError(false);
+      })
+      .catch(() => {
+        setLoadError(true);
+      });
+  }, [carASlug, carBSlug]);
+
+  // Record subsequent comparison switches
+  useEffect(() => {
+    const pairKey = [carASlug, carBSlug].sort().join('|');
+    if (pairKey === lastTrackedPairRef.current) return;
+    lastTrackedPairRef.current = pairKey;
+
+    fetch('/api/stats/comparison', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ carA: carASlug, carB: carBSlug }),
+    })
+      .then((res) => (res.ok ? (res.json() as Promise<PublicVisitorSummary>) : null))
+      .then((data) => {
+        if (data) setSummary(data);
+      })
+      .catch(() => {
+        // Non-blocking background counter
+      });
+  }, [carASlug, carBSlug]);
+
+  const loadAdminAnalytics = async () => {
+    setAdminLoading(true);
+    setAdminError(null);
+    try {
+      const res = await authFetch('/api/admin/stats');
+      const payload = (await res.json()) as AdminVisitorAnalytics & { error?: string };
+      if (!res.ok) {
+        setAdminError(payload.error || 'Yönetici istatistikleri alınamadı.');
+        setAdminData(null);
+        return;
+      }
+      setAdminData(payload);
+    } catch {
+      setAdminError('Oturum doğrulanırken bir hata oluştu.');
+    } finally {
+      setAdminLoading(false);
+    }
+  };
+
+  const handleOpenAdmin = async () => {
+    setShowAdminModal(true);
+    if (auth.currentUser) {
+      await loadAdminAnalytics();
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    setAdminError(null);
+    setAdminLoading(true);
+    try {
+      await signInWithGoogle();
+      await loadAdminAnalytics();
+    } catch {
+      setAdminError('Google ile giriş iptal edildi veya tamamlanamadı.');
+      setAdminLoading(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    await logOut();
+    setAdminData(null);
+    setAdminError(null);
+  };
+
+  const maxDailyViews = Math.max(
+    1,
+    ...(adminData?.dailyHistory.map((d) => d.pageViews) ?? [1])
+  );
+
+  return (
+    <>
+      {/* Slim Archival Bottom Visitor Ribbon */}
+      <section
+        aria-label="Ziyaretçi İstatistikleri"
+        data-testid="visitor-stats-bar"
+        className="border-t border-[#DCD5C9] pt-4 space-y-2.5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5">
+          {loadError ? (
+            <p className="text-xs text-[#78716C]">
+              Ziyaretçi sayacı şu anda güncellenemedi.
+            </p>
+          ) : (
+            <dl className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-1.5 text-xs">
+              <div className="inline-flex items-center gap-1.5">
+                <Users className="w-3.5 h-3.5 text-[#1E3A8A] shrink-0" aria-hidden="true" />
+                <dt className="text-[#78716C]">Toplam Tekil</dt>
+                <dd
+                  data-testid="stat-total-visitors"
+                  className="font-mono tabular-nums text-sm font-semibold text-[#1C1917]"
+                >
+                  {summary ? formatTrInt(summary.totalUniqueVisitors) : '—'}
+                </dd>
+              </div>
+
+              <span className="hidden sm:inline-block h-3.5 w-px bg-[#DCD5C9]" aria-hidden="true" />
+
+              <div className="inline-flex items-center gap-1.5">
+                <Flame className="w-3.5 h-3.5 text-[#B84326] shrink-0" aria-hidden="true" />
+                <dt className="text-[#78716C]">Bugün Tekil</dt>
+                <dd
+                  data-testid="stat-today-visitors"
+                  className="font-mono tabular-nums text-sm font-semibold text-[#1C1917]"
+                >
+                  {summary ? formatTrInt(summary.todayUniqueVisitors) : '—'}
+                </dd>
+              </div>
+
+              <span className="hidden sm:inline-block h-3.5 w-px bg-[#DCD5C9]" aria-hidden="true" />
+
+              <div className="inline-flex items-center gap-1.5">
+                <Eye className="w-3.5 h-3.5 text-[#78716C] shrink-0" aria-hidden="true" />
+                <dt className="text-[#78716C]">Görüntüleme</dt>
+                <dd
+                  data-testid="stat-total-views"
+                  className="font-mono tabular-nums text-sm font-semibold text-[#1C1917]"
+                >
+                  {summary ? formatTrInt(summary.totalPageViews) : '—'}
+                </dd>
+              </div>
+            </dl>
+          )}
+
+          <button
+            type="button"
+            onClick={handleOpenAdmin}
+            className="min-h-[34px] px-2.5 py-1 rounded-lg bg-[#FAF8F4] hover:bg-[#EFECE3] border border-[#D6CFC2] text-xs font-medium text-[#44403C] hover:text-[#1C1917] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <ShieldCheck className="w-3.5 h-3.5 text-[#1E3A8A] shrink-0" aria-hidden="true" />
+            <span>{user ? 'Yönetici Raporu' : 'Yönetici Girişi'}</span>
+          </button>
+        </div>
+
+        {/* Slim Inline Popular Pairs Strip */}
+        {!loadError && summary && summary.topComparisons.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+            <span className="text-[11px] font-medium text-[#78716C] mr-1">
+              En Çok Kıyaslananlar:
+            </span>
+            {summary.topComparisons.map((pair) => (
+              <button
+                key={`${pair.carASlug}-${pair.carBSlug}`}
+                type="button"
+                onClick={() => onSelectPair(pair.carASlug, pair.carBSlug)}
+                className="min-h-[28px] px-2 py-0.5 rounded-md bg-[#FAF8F4] hover:bg-[#EFECE3] border border-[#E5DEC9] hover:border-[#1E3A8A]/45 text-[11px] text-[#44403C] hover:text-[#1E3A8A] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <span className="truncate max-w-[190px]">
+                  {findCarName(pair.carASlug)} / {findCarName(pair.carBSlug)}
+                </span>
+                <span className="font-mono tabular-nums text-[10px] text-[#78716C]">
+                  {formatTrInt(pair.count)}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Protected Owner Analytics Modal (Warm Archival Sheet) */}
+      {showAdminModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="admin-analytics-title"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1C1917]/45 backdrop-blur-xs sm:p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowAdminModal(false);
+          }}
+        >
+          <div className="w-full sm:max-w-xl rounded-t-2xl sm:rounded-2xl bg-[#FAF8F4] border border-[#D6CFC2] shadow-2xl overflow-hidden text-[#1C1917]">
+            <div className="px-5 py-4 border-b border-[#DCD5C9] flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#1E3A8A] shrink-0" aria-hidden="true" />
+                <h3 id="admin-analytics-title" className="text-base font-semibold text-[#1C1917]">
+                  Yönetici Ziyaretçi Raporu
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAdminModal(false)}
+                aria-label="Rapor penceresini kapat"
+                className="min-h-[38px] min-w-[38px] rounded-lg flex items-center justify-center text-[#57534E] hover:text-[#1C1917] hover:bg-[#EFECE3] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-4">
+              {!user ? (
+                <div className="space-y-4 py-3 text-center">
+                  <p className="text-sm text-[#57534E]">
+                    Son 14 günlük günlük ziyaretçi grafiğini ve detaylı raporları görüntülemek için
+                    yönetici Google hesabınızla giriş yapın.
+                  </p>
+                  <button
+                    type="button"
+                    disabled={adminLoading}
+                    onClick={handleGoogleLogin}
+                    className="min-h-[42px] px-5 py-2.5 rounded-xl bg-[#1E3A8A] hover:bg-[#1E40AF] disabled:opacity-60 text-[#FAF8F4] font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <LogIn className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>{adminLoading ? 'Giriş yapılıyor...' : 'Google ile Yönetici Girişi'}</span>
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div className="flex items-center justify-between gap-2 text-xs text-[#57534E] pb-2 border-b border-[#E7E1D6]">
+                    <span className="truncate">
+                      Oturum: <strong className="text-[#1C1917]">{user.email}</strong>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="min-h-[34px] px-2.5 py-1 rounded-lg bg-[#F4F1EA] hover:bg-[#EAE4D9] border border-[#D6CFC2] text-[#1C1917] inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                    >
+                      <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Çıkış Yap</span>
+                    </button>
+                  </div>
+
+                  {adminLoading && (
+                    <p className="text-xs text-[#78716C] py-6 text-center">
+                      Günlük ziyaretçi verileri yükleniyor...
+                    </p>
+                  )}
+
+                  {adminError && (
+                    <div
+                      role="alert"
+                      className="rounded-xl bg-[#BE123C]/10 border border-[#BE123C]/30 px-4 py-3 text-xs text-[#BE123C]"
+                    >
+                      {adminError}
+                    </div>
+                  )}
+
+                  {adminData && !adminLoading && (
+                    <div className="space-y-4">
+                      <dl className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <div className="rounded-xl bg-[#F4F1EA] border border-[#DCD5C9] p-3">
+                          <dt className="text-[11px] text-[#78716C]">Toplam Tekil</dt>
+                          <dd className="mt-1 font-mono tabular-nums text-base font-bold text-[#1C1917]">
+                            {formatTrInt(adminData.totalUniqueVisitors)}
+                          </dd>
+                        </div>
+                        <div className="rounded-xl bg-[#F4F1EA] border border-[#DCD5C9] p-3">
+                          <dt className="text-[11px] text-[#78716C]">Toplam Gösterim</dt>
+                          <dd className="mt-1 font-mono tabular-nums text-base font-bold text-[#1C1917]">
+                            {formatTrInt(adminData.totalPageViews)}
+                          </dd>
+                        </div>
+                        <div className="rounded-xl bg-[#F4F1EA] border border-[#DCD5C9] p-3">
+                          <dt className="text-[11px] text-[#78716C]">Bugün Tekil</dt>
+                          <dd className="mt-1 font-mono tabular-nums text-base font-bold text-[#1E3A8A]">
+                            {formatTrInt(adminData.todayUniqueVisitors)}
+                          </dd>
+                        </div>
+                        <div className="rounded-xl bg-[#F4F1EA] border border-[#DCD5C9] p-3">
+                          <dt className="text-[11px] text-[#78716C]">Bugün Gösterim</dt>
+                          <dd className="mt-1 font-mono tabular-nums text-base font-bold text-[#B84326]">
+                            {formatTrInt(adminData.todayPageViews)}
+                          </dd>
+                        </div>
+                      </dl>
+
+                      {/* 14-day Daily Bar Breakdown */}
+                      <div className="rounded-xl bg-[#F4F1EA] border border-[#DCD5C9] p-4 space-y-3">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-semibold text-[#1C1917]">Son 14 Günlük Trafik</span>
+                          <span className="font-mono text-[11px] text-[#78716C]">
+                            Tekil / Gösterim
+                          </span>
+                        </div>
+
+                        {adminData.dailyHistory.length === 0 ? (
+                          <p className="text-xs text-[#78716C] py-4 text-center">
+                            Henüz günlük geçmiş kaydı oluşmadı.
+                          </p>
+                        ) : (
+                          <div className="space-y-2 max-h-52 overflow-y-auto pr-1">
+                            {adminData.dailyHistory.map((day) => {
+                              const pct = Math.max(6, Math.round((day.pageViews / maxDailyViews) * 100));
+                              return (
+                                <div key={day.date} className="grid grid-cols-12 items-center gap-2 text-xs">
+                                  <span className="col-span-3 sm:col-span-2 font-mono tabular-nums text-[#57534E]">
+                                    {formatShortTrDate(day.date)}
+                                  </span>
+                                  <div className="col-span-6 sm:col-span-7 h-2 rounded-full bg-[#E5DEC9] overflow-hidden">
+                                    <div
+                                      className="h-full rounded-full bg-[#1E3A8A]"
+                                      style={{ width: `${pct}%` }}
+                                    />
+                                  </div>
+                                  <span className="col-span-3 font-mono tabular-nums text-right text-[#1C1917]">
+                                    {formatTrInt(day.uniqueVisitors)} / {formatTrInt(day.pageViews)}
+                                  </span>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};

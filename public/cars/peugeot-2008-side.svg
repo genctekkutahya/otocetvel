@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="4304" height="1550" viewBox="0 0 4304 1550">
+  <!-- Body mass & outer contour (peugeot-2008, 4304 x 1550 mm, WB 2605 mm, GC 170 mm) -->
+  <path d="M 423.5 1380 L 24 1352 C 14 1240, 16 808, 34 713 C 129.1 603, 638.7 157, 673.7 88 L 731.7 68 Q 1657 56, 2582.4 74 C 2762.4 150, 3118 569.5, 3228 604.5 C 3488 616.5, 4098 679.5, 4246 723.5 C 4296 759.5, 4302 1266, 4274 1356 L 3812.5 1380 A 392 392 0 0 0 3028.5 1380 L 1207.5 1380 A 392 392 0 0 0 423.5 1380 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M 821.7 70 Q 1657 30, 2542.4 68" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-opacity="0.72" stroke-linecap="round" />
+  <!-- Greenhouse & Window Pillars -->
+  <path d="M 602.6 627 C 662.6 137, 791.7 114, 851.7 112 Q 1657 104, 2567.4 120 L 3183 594.5 L 3138 655 L 602.6 627 Z" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <line x1="1968.5" y1="108" x2="1944.5" y2="645" stroke="#FFFFFF" stroke-width="20" stroke-opacity="0.88" />
+  <line x1="1094.3" y1="116" x2="1052.3" y2="637" stroke="#FFFFFF" stroke-width="12" stroke-opacity="0.72" />
+  <!-- Door Shut Lines -->
+  <path d="M 1944.5 645 L 1932.5 1362" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-opacity="0.55" />
+  <path d="M 3138 655 C 2973.5 791, 2943.5 1260, 2923.5 1362" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-opacity="0.55" />
+  <path d="M 662.6 631 C 1332.5 781, 1292.5 1240, 1272.5 1356" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-opacity="0.55" />
+  <!-- Handles & Side Mirror -->
+  <rect x="2008.5" y="726" width="115" height="24" rx="12" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-opacity="0.75" />
+  <rect x="1738.5" y="718" width="115" height="24" rx="12" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-opacity="0.75" />
+  <path d="M 3098 622.5 L 3208 608.5 C 3250 614.5, 3248 670.5, 3194 676.5 L 3098 656.5 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Headlight & Taillight Side Profiles -->
+  <path d="M 4250 731.5 L 4078 749.5 L 4128 803.5 L 4274 787.5 Z" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <path d="M 32 661 L 188 675 L 160 737 L 24 727 Z" fill="#FFFFFF" fill-opacity="0.20" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <!-- Character Line, Cladding & Trim -->
+  
+      <path d="M 1247.5 736 L 1968.5 831 L 2988.5 721" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.55" stroke-linejoin="round" />
+      <line x1="1287.5" y1="1270" x2="2948.5" y2="1270" stroke="#FFFFFF" stroke-width="10" stroke-opacity="0.45" />
+    
+  
+  <line x1="1231.5" y1="1334" x2="3004.5" y2="1334" stroke="#FFFFFF" stroke-width="12" stroke-opacity="0.58" />
+  <!-- Precision Wheels (Exact Wheelbase = 2605 mm) -->
+  <g>
+    <circle cx="815.5" cy="1216" r="334" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-width="18" />
+    <circle cx="815.5" cy="1216" r="280.6" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.45" />
+    <circle cx="815.5" cy="1216" r="223.8" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-width="14" stroke-opacity="0.92" />
+    <circle cx="815.5" cy="1216" r="153.6" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-opacity="0.32" stroke-dasharray="18 14" />
+    <line x1="815.5" y1="1159.2" x2="815.5" y2="992.2" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.82" stroke-linecap="round" />
+    <line x1="825.7" y1="1160.1" x2="855.6" y2="995.8" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.55" stroke-linecap="round" />
+    <line x1="869.5" y1="1198.5" x2="1028.3" y2="1146.8" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.82" stroke-linecap="round" />
+    <line x1="871.8" y1="1208.4" x2="1037.3" y2="1186.1" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.55" stroke-linecap="round" />
+    <line x1="848.9" y1="1261.9" x2="947.1" y2="1397" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.82" stroke-linecap="round" />
+    <line x1="840.1" y1="1267.2" x2="912.5" y2="1417.7" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.55" stroke-linecap="round" />
+    <line x1="782.1" y1="1261.9" x2="684" y2="1397" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.82" stroke-linecap="round" />
+    <line x1="774.5" y1="1255.2" x2="653.7" y2="1370.6" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.55" stroke-linecap="round" />
+    <line x1="761.5" y1="1198.5" x2="602.7" y2="1146.8" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.82" stroke-linecap="round" />
+    <line x1="765.5" y1="1189.1" x2="618.5" y2="1109.9" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.55" stroke-linecap="round" />
+    <circle cx="815.5" cy="1216" r="56.8" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="10" />
+    <circle cx="815.5" cy="1216" r="19.9" fill="#FFFFFF" fill-opacity="0.85" />
+    <circle cx="3420.5" cy="1216" r="334" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-width="18" />
+    <circle cx="3420.5" cy="1216" r="280.6" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.45" />
+    <circle cx="3420.5" cy="1216" r="223.8" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-width="14" stroke-opacity="0.92" />
+    <circle cx="3420.5" cy="1216" r="153.6" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-opacity="0.32" stroke-dasharray="18 14" />
+    <line x1="3420.5" y1="1159.2" x2="3420.5" y2="992.2" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.82" stroke-linecap="round" />
+    <line x1="3430.7" y1="1160.1" x2="3460.6" y2="995.8" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.55" stroke-linecap="round" />
+    <line x1="3474.5" y1="1198.5" x2="3633.3" y2="1146.8" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.82" stroke-linecap="round" />
+    <line x1="3476.8" y1="1208.4" x2="3642.3" y2="1186.1" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.55" stroke-linecap="round" />
+    <line x1="3453.9" y1="1261.9" x2="3552.1" y2="1397" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.82" stroke-linecap="round" />
+    <line x1="3445.1" y1="1267.2" x2="3517.5" y2="1417.7" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.55" stroke-linecap="round" />
+    <line x1="3387.1" y1="1261.9" x2="3289" y2="1397" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.82" stroke-linecap="round" />
+    <line x1="3379.5" y1="1255.2" x2="3258.7" y2="1370.6" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.55" stroke-linecap="round" />
+    <line x1="3366.5" y1="1198.5" x2="3207.7" y2="1146.8" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.82" stroke-linecap="round" />
+    <line x1="3370.5" y1="1189.1" x2="3223.5" y2="1109.9" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.55" stroke-linecap="round" />
+    <circle cx="3420.5" cy="1216" r="56.8" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="10" />
+    <circle cx="3420.5" cy="1216" r="19.9" fill="#FFFFFF" fill-opacity="0.85" />
+  </g>
+</svg>

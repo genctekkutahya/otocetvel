@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2076" height="4337" viewBox="0 0 2076 4337">
+  <!-- Side Mirrors (Outer Span = 2076 mm) -->
+  <path d="M 148 1214.4 L 20 1248.4 C 4 1260.4, 8 1340.4, 34 1346.4 L 150 1328.4 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <path d="M 1928 1214.4 L 2056 1248.4 C 2072 1260.4, 2068 1340.4, 2042 1346.4 L 1926 1328.4 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <!-- Main Top Plan Body Contour (1800 x 4337 mm) -->
+  <path d="M 390 28 Q 1038 -4, 1686 28 C 1924 68, 1938 240, 1938 1474.6 L 1938 3382.9 C 1938 4157, 1914 4285, 1704 4315 Q 1038 4339, 372 4315 C 162 4285, 138 4157, 138 3382.9 L 138 1474.6 C 138 240, 152 68, 390 28 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" />
+  <!-- Front Windshield -->
+  <path d="M 248 910.8 Q 1038 852.8, 1828 910.8 L 1758 1431.2 Q 1038 1401.2, 318 1431.2 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Roof Panel -->
+  <path d="M 318 1431.2 Q 1038 1401.2, 1758 1431.2 L 1714.8 3903.3 Q 1038 3927.3, 361.2 3903.3 Z" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Rear Glass -->
+  <path d="M 375.6 3903.3 Q 1038 3927.3, 1700.4 3903.3 L 1793 4242 Q 1038 4272, 283 4242 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <!-- Hood & Trunk Lines -->
+  <path d="M 328 90 L 278 890.8 M 1748 90 L 1798 890.8" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-opacity="0.45" />
+  
+  <line x1="350" y1="1491.2" x2="338" y2="3863.3" stroke="#FFFFFF" stroke-width="12" stroke-opacity="0.65" stroke-linecap="round" />
+  <line x1="1726" y1="1491.2" x2="1738" y2="3863.3" stroke="#FFFFFF" stroke-width="12" stroke-opacity="0.65" stroke-linecap="round" />
+  
+</svg>

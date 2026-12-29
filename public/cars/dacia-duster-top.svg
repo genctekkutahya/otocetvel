@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2069" height="4343" viewBox="0 0 2069 4343">
+  <!-- Side Mirrors (Outer Span = 2069 mm) -->
+  <path d="M 138 1216 L 20 1250 C 4 1262, 8 1342, 34 1348 L 140 1330 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <path d="M 1931 1216 L 2049 1250 C 2065 1262, 2061 1342, 2035 1348 L 1929 1330 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <!-- Main Top Plan Body Contour (1813 x 4343 mm) -->
+  <path d="M 381.8 28 Q 1034.5 -4, 1687.2 28 C 1927 68, 1941 240, 1941 1476.6 L 1941 3387.5 C 1941 4163, 1917 4291, 1705.3 4321 Q 1034.5 4345, 363.7 4321 C 152 4291, 128 4163, 128 3387.5 L 128 1476.6 C 128 240, 142 68, 381.8 28 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" />
+  <!-- Front Windshield -->
+  <path d="M 238 1085.8 Q 1034.5 1027.8, 1831 1085.8 L 1687.2 1693.8 Q 1034.5 1663.8, 381.8 1693.8 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Roof Panel -->
+  <path d="M 381.8 1693.8 Q 1034.5 1663.8, 1687.2 1693.8 L 1648 3648.1 Q 1034.5 3672.1, 421 3648.1 Z" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Rear Glass -->
+  <path d="M 434 3648.1 Q 1034.5 3672.1, 1635 3648.1 L 1796 3988.1 Q 1034.5 4018.1, 273 3988.1 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <!-- Hood & Trunk Lines -->
+  <path d="M 318 90 L 268 1065.8 M 1751 90 L 1801 1065.8" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-opacity="0.45" />
+  
+  <line x1="413.8" y1="1753.8" x2="401.8" y2="3608.1" stroke="#FFFFFF" stroke-width="12" stroke-opacity="0.65" stroke-linecap="round" />
+  <line x1="1655.2" y1="1753.8" x2="1667.2" y2="3608.1" stroke="#FFFFFF" stroke-width="12" stroke-opacity="0.65" stroke-linecap="round" />
+  
+</svg>

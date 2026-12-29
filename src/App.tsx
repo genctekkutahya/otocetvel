@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Download, Share2 } from 'lucide-react';
+import { Check, Download, ScanLine, Share2 } from 'lucide-react';
 import type { Car, LayoutMode, SideAlignment, TopVehicle, ViewMode } from './types/car';
 import { CARS, DEFAULT_CAR_A_SLUG, DEFAULT_CAR_B_SLUG, getCarBySlug } from './data/cars';
 import {
@@ -15,11 +15,26 @@ import {
   triggerBlobDownload,
 } from './utils/exportPng';
 import { CarSelectorHeader } from './components/CarSelectorHeader';
+import { IntroXRayHero } from './components/IntroXRayHero';
 import { ComparisonStage } from './components/ComparisonStage';
 import { GaragePanel } from './components/GaragePanel';
 import { VehiclePhotoComparison } from './components/VehiclePhotoComparison';
 import { DiffSummaryCards } from './components/DiffSummaryCards';
-import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
+import { VisitorStatsBar } from './components/VisitorStatsBar';
+import { OfflineIndicator } from './components/PWAInstallButton';
+
+const INTRO_HIDDEN_STORAGE_KEY = 'oto-olcu-intro-hidden';
+
+function getInitialIntroHidden(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('autostart') === '1') return true;
+    return window.localStorage.getItem(INTRO_HIDDEN_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
 
 export default function App() {
   const initialUrl =
@@ -34,6 +49,7 @@ export default function App() {
   const [overlayOpacity, setOverlayOpacity] = useState<number>(75);
   const [topVehicle, setTopVehicle] = useState<TopVehicle>('b');
   const [sideAlignment, setSideAlignment] = useState<SideAlignment>('rear');
+  const [introHidden, setIntroHidden] = useState<boolean>(getInitialIntroHidden);
 
   // Practical life reference layers
   const [showHuman, setShowHuman] = useState<boolean>(false);
@@ -50,6 +66,7 @@ export default function App() {
   const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
 
   const stageSvgRef = useRef<SVGSVGElement | null>(null);
+  const stageSectionRef = useRef<HTMLDivElement | null>(null);
 
   // Sync URL query params (?a=...&b=...&view=...) without reloading
   useEffect(() => {
@@ -82,6 +99,41 @@ export default function App() {
   const handleSwapCars = () => {
     setCarA(carB);
     setCarB(carA);
+  };
+
+  const scrollToComparisonStage = () => {
+    stageSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleDismissIntro = () => {
+    setIntroHidden(true);
+    try {
+      window.localStorage.setItem(INTRO_HIDDEN_STORAGE_KEY, '1');
+    } catch {
+      // Ignore storage failures in private browsing
+    }
+  };
+
+  const handleShowIntro = () => {
+    setIntroHidden(false);
+    try {
+      window.localStorage.removeItem(INTRO_HIDDEN_STORAGE_KEY);
+    } catch {
+      // Ignore storage failures in private browsing
+    }
+  };
+
+  const handleOpenGarageTest = () => {
+    setView('top');
+    window.requestAnimationFrame(() => {
+      scrollToComparisonStage();
+    });
+  };
+
+  const handleSelectPopularPair = (slugA: string, slugB: string) => {
+    setCarA(getCarBySlug(slugA, DEFAULT_CAR_A_SLUG));
+    setCarB(getCarBySlug(slugB, DEFAULT_CAR_B_SLUG));
+    scrollToComparisonStage();
   };
 
   const handleDownloadPng = async () => {
@@ -131,7 +183,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[#0B1120] text-slate-100">
+    <div className="min-h-dvh flex flex-col bg-[#F4F1EA] text-[#1C1917]">
       {/* Sticky Dual Vehicle Selector */}
       <CarSelectorHeader
         cars={CARS}
@@ -142,22 +194,43 @@ export default function App() {
         onSwapCars={handleSwapCars}
       />
 
-      {/* Main Content Container */}
-      <main className="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-6 sm:space-y-8">
-        {/* Compact Hero Title Line (mobile brand + active pairing summary) */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+      {/* Main Drafting Sheet Container */}
+      <main className="flex-1 w-full max-w-5xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-6 sm:space-y-8">
+        {/* Interactive Real Photo <-> CAD Blueprint X-Ray Intro Hero */}
+        {!introHidden && (
+          <IntroXRayHero
+            onStartCompare={scrollToComparisonStage}
+            onOpenGarageTest={handleOpenGarageTest}
+            onDismiss={handleDismissIntro}
+          />
+        )}
+
+        {/* Active Pairing Heading + Re-open Intro Toggle */}
+        <div
+          ref={stageSectionRef}
+          className="scroll-mt-20 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2"
+        >
           <div>
-            <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-slate-50 text-balance">
-              OtoÖlçü · {carA.brand} {carA.model} ve {carB.brand} {carB.model}
+            <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-[#1C1917] text-balance">
+              OtoCetvel · {carA.brand} {carA.model} ve {carB.brand} {carB.model}
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+            <p className="text-xs sm:text-sm text-[#57534E] mt-0.5">
               {carA.segment} ({carA.years}) · {carB.segment} ({carB.years})
             </p>
           </div>
 
-          <div className="flex sm:hidden">
-            <PWAInstallButton />
-          </div>
+          {introHidden && (
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleShowIntro}
+                className="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#FAF8F4] hover:bg-[#EFECE3] border border-[#D6CFC2] text-xs font-medium text-[#1E3A8A] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <ScanLine className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>X-Ray Tanıtımı Göster</span>
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Millimeter-Accurate Visual Stage + Reference Layers */}
@@ -201,66 +274,77 @@ export default function App() {
           />
         )}
 
-        {/* Real Vehicle Photo Comparison */}
+        {/* Unified Architectural Comparison Ruler & Trunk Estimator */}
+        <DiffSummaryCards carA={carA} carB={carB} />
+
+        {/* Real Vehicle Studio Photography Comparison */}
         <VehiclePhotoComparison carA={carA} carB={carB} />
 
-        {/* One-Click High-Res PNG Export & Share Bar */}
-        <section
-          aria-label="Görsel İndir ve Paylaş"
-          className="rounded-2xl bg-slate-900/55 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
-        >
-          <div className="space-y-0.5">
-            <p className="text-sm font-semibold text-slate-100">
-              1200×675 Karşılaştırma Kartı Oluştur
-            </p>
-            <p className="text-xs text-slate-400">
-              Aktif görünümü ve temel ölçü farklarını yüksek çözünürlüklü PNG olarak kaydedin veya paylaşın.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
-            <button
-              type="button"
-              disabled={isExporting}
-              onClick={handleDownloadPng}
-              className="min-h-[44px] px-4 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 disabled:opacity-60 text-slate-950 font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
-            >
-              <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>
-                {isExporting ? 'Hazırlanıyor...' : 'Karşılaştırmayı Görsel İndir (PNG)'}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              disabled={isExporting}
-              onClick={handleShare}
-              className="min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-60 border border-slate-700 text-slate-100 font-medium text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
-            >
-              <Share2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Paylaş</span>
-            </button>
-          </div>
-        </section>
-
-        {feedbackMessage && (
-          <div
-            role="status"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs sm:text-sm text-emerald-200"
+        {/* Slim Bottom Utility Ribbons: PNG Export/Share + Visitor Stats */}
+        <div className="space-y-4 pt-2">
+          {/* Thin PNG Export & Share Strip */}
+          <section
+            aria-label="Görsel İndir ve Paylaş"
+            className="border-t border-[#DCD5C9] pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
           >
-            <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>{feedbackMessage}</span>
-          </div>
-        )}
+            <div className="space-y-0.5">
+              <p className="text-sm font-semibold text-[#1C1917]">
+                1200×675 Teknik Pafta Çıktısı
+              </p>
+              <p className="text-xs text-[#78716C]">
+                Aktif görünümü ve temel ölçü farklarını yüksek çözünürlüklü PNG olarak indirin veya paylaşın.
+              </p>
+            </div>
 
-        {/* Metric Diff Cards & Visual Trunk Comparison */}
-        <DiffSummaryCards carA={carA} carB={carB} />
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                disabled={isExporting}
+                onClick={handleDownloadPng}
+                className="min-h-[40px] px-3.5 py-2 rounded-lg bg-[#1E3A8A] hover:bg-[#1E40AF] disabled:opacity-60 text-[#FAF8F4] font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>
+                  {isExporting ? 'Hazırlanıyor...' : 'Karşılaştırmayı Görsel İndir (PNG)'}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                disabled={isExporting}
+                onClick={handleShare}
+                className="min-h-[40px] px-3.5 py-2 rounded-lg bg-[#FAF8F4] hover:bg-[#EFECE3] disabled:opacity-60 border border-[#D6CFC2] text-[#1C1917] font-medium text-xs inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
+              >
+                <Share2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Paylaş</span>
+              </button>
+            </div>
+          </section>
+
+          {feedbackMessage && (
+            <div
+              role="status"
+              className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#15803D]/10 border border-[#15803D]/30 text-xs text-[#15803D]"
+            >
+              <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{feedbackMessage}</span>
+            </div>
+          )}
+
+          {/* Thin Live PostgreSQL Visitor Statistics Ribbon */}
+          <VisitorStatsBar
+            cars={CARS}
+            carASlug={carA.slug}
+            carBSlug={carB.slug}
+            onSelectPair={handleSelectPopularPair}
+          />
+        </div>
       </main>
 
-      {/* Quiet Footer */}
-      <footer className="mt-8 border-t border-slate-800/80 py-5">
-        <div className="max-w-6xl mx-auto px-3 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <span>OtoÖlçü — Türkiye Pazarı Görsel Araç Boyut Karşılaştırma</span>
+      {/* Quiet Archival Footer */}
+      <footer className="mt-8 border-t border-[#DCD5C9] py-5">
+        <div className="max-w-5xl mx-auto px-3.5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#78716C]">
+          <span>OtoCetvel — Türkiye Pazarı Görsel Araç Boyut Karşılaştırma</span>
           <span className="font-mono tabular-nums">1 SVG Birimi = 1 mm · Üretici Teknik Verileri</span>
         </div>
       </footer>

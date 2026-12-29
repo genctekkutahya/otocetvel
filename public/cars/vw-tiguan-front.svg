@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2099" height="1658" viewBox="0 0 2099 1658">
+  <!-- Left & Right Tires (Touching Ground y=1658) -->
+  <rect x="166.5" y="1249" width="267" height="409" rx="28" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="18" />
+  <rect x="1665.5" y="1249" width="267" height="409" rx="28" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="18" />
+  <!-- Side Mirrors (Outer Span = 2099 mm) -->
+  <path d="M 152.5 718.4 L 16 706.4 C 4 706.4, 4 770.4, 24 776.4 L 140.5 766.4 Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <path d="M 1946.5 718.4 L 2083 706.4 C 2095 706.4, 2095 770.4, 2075 776.4 L 1958.5 766.4 Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <!-- Main Body Contour (Body Width = 1842 mm, Height = 1658 mm) -->
+  <path d="M 154.5 1467 C 130.5 1347, 132.5 855.8, 160.5 696.4 L 368 98.6 Q 1049.5 60.6, 1731 98.6 L 1938.5 696.4 C 1966.5 855.8, 1968.5 1347, 1944.5 1467 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" />
+  
+  <rect x="400" y="52.6" width="46" height="36" rx="10" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="10" />
+  <rect x="1653" y="52.6" width="46" height="36" rx="10" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="10" />
+  
+  <!-- Windshield & Hood Creases -->
+  <path d="M 412 126.6 Q 1049.5 100.6, 1687 126.6 L 1862.5 682.4 Q 1049.5 710.4, 236.5 682.4 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <line x1="533.7" y1="706.4" x2="644.3" y2="811.8" stroke="#FFFFFF" stroke-width="8" stroke-opacity="0.45" />
+  <line x1="1565.3" y1="706.4" x2="1454.7" y2="811.8" stroke="#FFFFFF" stroke-width="8" stroke-opacity="0.45" />
+  <!-- Signature Brand Grille & Headlights -->
+  
+      <!-- VW full-width LED lightbar + clean emblem circle + wide slatted lower bumper -->
+      <line x1="294.3" y1="841.8" x2="1804.7" y2="841.8" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" />
+      <circle cx="1049.5" cy="841.8" r="38" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="11" />
+      
+        <path d="M 607.4 819.8 L 266.7 815.8 L 294.3 873.8 L 589 867.8 Z" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="10" />
+      
+        <path d="M 1491.6 819.8 L 1832.4 815.8 L 1804.7 873.8 L 1510 867.8 Z" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="10" />
+      
+      <rect x="478.5" y="1322" width="1142" height="92" rx="22" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="11" />
+      <line x1="533.7" y1="1368" x2="1565.3" y2="1368" stroke="#FFFFFF" stroke-width="8" stroke-opacity="0.7" />
+    
+  <!-- License Plate Recess -->
+  <rect x="839.5" y="1365" width="420" height="62" rx="10" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-opacity="0.52" />
+</svg>

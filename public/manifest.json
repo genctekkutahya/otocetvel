@@ -1,14 +1,14 @@
 {
   "id": "/",
-  "name": "OtoÖlçü — Görsel Araç Boyut Karşılaştırma",
-  "short_name": "OtoÖlçü",
+  "name": "OtoCetvel — Görsel Araç Boyut Karşılaştırma",
+  "short_name": "OtoCetvel",
   "description": "Türkiye pazarına özel milimetre hassasiyetinde görsel araç boyut, kaldırım, bagaj ve garaj karşılaştırma uygulaması.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0B1120",
-  "theme_color": "#0B1120",
+  "background_color": "#F4F1EA",
+  "theme_color": "#F4F1EA",
   "lang": "tr",
   "categories": ["utilities", "lifestyle", "navigation"],
   "icons": [

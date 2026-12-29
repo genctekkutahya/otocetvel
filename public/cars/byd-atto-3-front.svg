@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2075" height="1615" viewBox="0 0 2075 1615">
+  <!-- Left & Right Tires (Touching Ground y=1615) -->
+  <rect x="138" y="1217" width="272" height="398" rx="28" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="18" />
+  <rect x="1665" y="1217" width="272" height="398" rx="28" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="18" />
+  <!-- Side Mirrors (Outer Span = 2075 mm) -->
+  <path d="M 124 732.6 L 16 720.6 C 4 720.6, 4 784.6, 24 790.6 L 112 780.6 Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <path d="M 1951 732.6 L 2059 720.6 C 2071 720.6, 2071 784.6, 2051 790.6 L 1963 780.6 Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <!-- Main Body Contour (Body Width = 1875 mm, Height = 1615 mm) -->
+  <path d="M 126 1440 C 102 1320, 104 867.5, 132 710.6 L 343.8 72.4 Q 1037.5 34.4, 1731.3 72.4 L 1943 710.6 C 1971 867.5, 1973 1320, 1949 1440 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" />
+  
+  <rect x="375.8" y="26.4" width="46" height="36" rx="10" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="10" />
+  <rect x="1653.3" y="26.4" width="46" height="36" rx="10" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="10" />
+  
+  <!-- Windshield & Hood Creases -->
+  <path d="M 387.8 100.4 Q 1037.5 74.4, 1687.3 100.4 L 1867 696.6 Q 1037.5 724.6, 208 696.6 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <line x1="512.5" y1="720.6" x2="625" y2="823.5" stroke="#FFFFFF" stroke-width="8" stroke-opacity="0.45" />
+  <line x1="1562.5" y1="720.6" x2="1450" y2="823.5" stroke="#FFFFFF" stroke-width="8" stroke-opacity="0.45" />
+  <!-- Signature Brand Grille & Headlights -->
+  
+      <path d="M 606.3 841.5 L 1468.8 841.5 L 1393.8 1368 L 681.3 1368 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+      <line x1="670.9" y1="1168.7" x2="1404.1" y2="1168.7" stroke="#FFFFFF" stroke-width="8" stroke-opacity="0.65" />
+      
+        <path d="M 587.5 833.5 L 250 825.5 L 268.8 883.5 L 568.8 879.5 Z" fill="#FFFFFF" fill-opacity="0.24" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" />
+      
+        <path d="M 1487.5 833.5 L 1825 825.5 L 1806.3 883.5 L 1506.3 879.5 Z" fill="#FFFFFF" fill-opacity="0.24" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" />
+      
+    
+  <!-- License Plate Recess -->
+  <rect x="827.5" y="1338" width="420" height="62" rx="10" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-opacity="0.52" />
+</svg>

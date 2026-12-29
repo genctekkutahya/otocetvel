@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2073" height="1483" viewBox="0 0 2073 1483">
+  <!-- Left & Right Tires (Touching Ground y=1483) -->
+  <rect x="180" y="1117" width="259" height="366" rx="28" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="18" />
+  <rect x="1634" y="1117" width="259" height="366" rx="28" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="18" />
+  <!-- Side Mirrors (Outer Span = 2073 mm) -->
+  <path d="M 166 674.5 L 16 662.5 C 4 662.5, 4 726.5, 24 732.5 L 154 722.5 Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <path d="M 1907 674.5 L 2057 662.5 C 2069 662.5, 2069 726.5, 2049 732.5 L 1919 722.5 Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <!-- Main Body Contour (Body Width = 1789 mm, Height = 1483 mm) -->
+  <path d="M 168 1341 C 144 1221, 146 846, 174 652.5 L 374.6 53.7 Q 1036.5 15.7, 1698.4 53.7 L 1899 652.5 C 1927 846, 1929 1221, 1905 1341 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" />
+  
+  <!-- Windshield & Hood Creases -->
+  <path d="M 418.6 81.7 Q 1036.5 55.7, 1654.4 81.7 L 1823 638.5 Q 1036.5 666.5, 250 638.5 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <line x1="535.6" y1="662.5" x2="642.9" y2="802" stroke="#FFFFFF" stroke-width="8" stroke-opacity="0.45" />
+  <line x1="1537.4" y1="662.5" x2="1430.1" y2="802" stroke="#FFFFFF" stroke-width="8" stroke-opacity="0.45" />
+  <!-- Signature Brand Grille & Headlights -->
+  
+      <!-- VW full-width LED lightbar + clean emblem circle + wide slatted lower bumper -->
+      <line x1="303" y1="832" x2="1770" y2="832" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" />
+      <circle cx="1036.5" cy="832" r="38" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="11" />
+      
+        <path d="M 607.1 810 L 276.2 806 L 303 864 L 589.3 858 Z" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="10" />
+      
+        <path d="M 1465.9 810 L 1796.8 806 L 1770 864 L 1483.8 858 Z" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="10" />
+      
+      <rect x="481.9" y="1196" width="1109.2" height="92" rx="22" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="11" />
+      <line x1="535.6" y1="1242" x2="1537.4" y2="1242" stroke="#FFFFFF" stroke-width="8" stroke-opacity="0.7" />
+    
+  <!-- License Plate Recess -->
+  <rect x="826.5" y="1239" width="420" height="62" rx="10" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-opacity="0.52" />
+</svg>

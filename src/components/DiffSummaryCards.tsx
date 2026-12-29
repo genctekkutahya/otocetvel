@@ -24,7 +24,6 @@ interface MetricRow {
   diffLabel: string;
   diffNumber: number;
   maxScale: number;
-  smallerIsBetter?: boolean;
 }
 
 /** Crisp custom SVG suitcase icon (large or cabin size) */
@@ -35,7 +34,7 @@ const SuitcaseIcon: React.FC<{ variant: 'large' | 'cabin'; color: string }> = ({
   if (variant === 'large') {
     return (
       <svg
-        className="w-7 h-9 shrink-0"
+        className="w-6 h-8 shrink-0"
         viewBox="0 0 28 36"
         fill="none"
         aria-hidden="true"
@@ -53,12 +52,12 @@ const SuitcaseIcon: React.FC<{ variant: 'large' | 'cabin'; color: string }> = ({
           height="24.5"
           rx="3.5"
           fill={color}
-          fillOpacity="0.16"
+          fillOpacity="0.12"
           stroke={color}
           strokeWidth="1.6"
         />
-        <line x1="9.5" y1="11.5" x2="9.5" y2="28" stroke={color} strokeWidth="1.2" strokeOpacity="0.65" />
-        <line x1="18.5" y1="11.5" x2="18.5" y2="28" stroke={color} strokeWidth="1.2" strokeOpacity="0.65" />
+        <line x1="9.5" y1="11.5" x2="9.5" y2="28" stroke={color} strokeWidth="1.15" strokeOpacity="0.55" />
+        <line x1="18.5" y1="11.5" x2="18.5" y2="28" stroke={color} strokeWidth="1.15" strokeOpacity="0.55" />
         <circle cx="8" cy="33.5" r="1.5" fill={color} />
         <circle cx="20" cy="33.5" r="1.5" fill={color} />
       </svg>
@@ -67,7 +66,7 @@ const SuitcaseIcon: React.FC<{ variant: 'large' | 'cabin'; color: string }> = ({
 
   return (
     <svg
-      className="w-5 h-7 shrink-0"
+      className="w-5 h-6 shrink-0"
       viewBox="0 0 22 30"
       fill="none"
       aria-hidden="true"
@@ -85,11 +84,11 @@ const SuitcaseIcon: React.FC<{ variant: 'large' | 'cabin'; color: string }> = ({
         height="19.5"
         rx="3"
         fill={color}
-        fillOpacity="0.14"
+        fillOpacity="0.11"
         stroke={color}
         strokeWidth="1.5"
       />
-      <line x1="11" y1="10" x2="11" y2="22.5" stroke={color} strokeWidth="1.1" strokeOpacity="0.6" />
+      <line x1="11" y1="10" x2="11" y2="22.5" stroke={color} strokeWidth="1.1" strokeOpacity="0.55" />
       <circle cx="6.8" cy="27.5" r="1.3" fill={color} />
       <circle cx="15.2" cy="27.5" r="1.3" fill={color} />
     </svg>
@@ -179,7 +178,6 @@ export const DiffSummaryCards: React.FC<DiffSummaryCardsProps> = ({ carA, carB }
       diffLabel: formatDiffMeters(pB.turning_circle_m - pA.turning_circle_m),
       diffNumber: pB.turning_circle_m - pA.turning_circle_m,
       maxScale: Math.max(pA.turning_circle_m, pB.turning_circle_m, 12.5),
-      smallerIsBetter: true,
     },
   ];
 
@@ -187,165 +185,215 @@ export const DiffSummaryCards: React.FC<DiffSummaryCardsProps> = ({ carA, carB }
   const maxTrunk = Math.max(pA.trunk_liters, pB.trunk_liters, 600);
 
   return (
-    <section aria-labelledby="diff-cards-heading" className="space-y-4">
+    <section aria-labelledby="diff-cards-heading" className="space-y-3">
+      {/* Unboxed Editorial Section Header */}
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="diff-cards-heading" className="text-base sm:text-lg font-semibold text-slate-100">
-          Teknik Ölçü Farkları
+        <h2
+          id="diff-cards-heading"
+          className="text-base sm:text-lg font-semibold tracking-tight text-[#1C1917]"
+        >
+          Teknik Ölçü Cetveli
         </h2>
-        <p className="text-xs text-slate-400">
-          Fark değerleri <span className="text-[#FB923C] font-medium">{carB.model}</span> —{' '}
-          <span className="text-[#38BDF8] font-medium">{carA.model}</span> olarak gösterilir
-        </p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#57534E]">
+          <span className="inline-flex items-center gap-1.5">
+            <span
+              className="w-2 h-2 rounded-full shrink-0"
+              style={{ backgroundColor: COLOR_A }}
+              aria-hidden="true"
+            />
+            <span className="font-medium text-[#1C1917]">{carA.brand} {carA.model}</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span
+              className="w-2 h-2 rounded-full shrink-0"
+              style={{ backgroundColor: COLOR_B }}
+              aria-hidden="true"
+            />
+            <span className="font-medium text-[#1C1917]">{carB.brand} {carB.model}</span>
+          </span>
+        </div>
       </div>
 
-      {/* 7 Core Dimension & Turning Circle Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-        {metrics.map((m) => {
-          const pctA = Math.max(8, Math.min(100, (m.valA / m.maxScale) * 100));
-          const pctB = Math.max(8, Math.min(100, (m.valB / m.maxScale) * 100));
+      {/* Single Unified Architectural Comparison Ruler / Ledger */}
+      <div className="rounded-xl bg-[#FAF8F4] border border-[#D6CFC2] overflow-hidden">
+        {/* Column Header Bar */}
+        <div className="hidden sm:grid sm:grid-cols-12 items-center gap-4 px-5 py-2.5 bg-[#EFECE3]/75 border-b border-[#DCD5C9] text-[11px] font-medium uppercase tracking-wider text-[#78716C]">
+          <span className="col-span-3">Ölçü Kalemi</span>
+          <span className="col-span-7">Oransal Karşılaştırma</span>
+          <span className="col-span-2 text-right">Fark (B − A)</span>
+        </div>
 
-          const diffColor =
-            m.diffNumber === 0
-              ? 'text-slate-400'
-              : m.diffNumber > 0
-                ? 'text-[#FB923C]'
-                : 'text-[#38BDF8]';
+        {/* 7 Unified Ruler Rows */}
+        <div className="divide-y divide-[#E7E1D6]">
+          {metrics.map((m) => {
+            const pctA = Math.max(8, Math.min(100, (m.valA / m.maxScale) * 100));
+            const pctB = Math.max(8, Math.min(100, (m.valB / m.maxScale) * 100));
 
-          return (
-            <article
-              key={m.id}
-              className="rounded-2xl bg-slate-900/65 border border-slate-800/90 p-4 flex flex-col justify-between gap-3"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="text-xs sm:text-sm font-medium text-slate-300">{m.label}</h3>
-                <span className={`font-mono tabular-nums text-xs font-semibold whitespace-nowrap ${diffColor}`}>
-                  {m.diffLabel}
-                </span>
-              </div>
+            const diffColor =
+              m.diffNumber === 0
+                ? 'text-[#78716C]'
+                : m.diffNumber > 0
+                  ? 'text-[#B84326]'
+                  : 'text-[#1E3A8A]';
 
-              <div className="space-y-2.5">
-                {/* Bar A */}
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="text-slate-400 truncate">{carA.model}</span>
-                    <span className="font-mono tabular-nums font-semibold text-slate-100 whitespace-nowrap">
+            return (
+              <div
+                key={m.id}
+                className="px-4 sm:px-5 py-3 sm:py-3.5 grid grid-cols-1 sm:grid-cols-12 items-center gap-2 sm:gap-4 hover:bg-[#F4F1EA]/55 transition-colors"
+              >
+                {/* Metric Name + Mobile Delta */}
+                <div className="sm:col-span-3 flex items-baseline justify-between gap-2">
+                  <span className="text-xs sm:text-sm font-medium text-[#1C1917]">
+                    {m.label}
+                  </span>
+                  <span
+                    className={`sm:hidden font-mono tabular-nums text-xs font-semibold whitespace-nowrap ${diffColor}`}
+                  >
+                    {m.diffLabel}
+                  </span>
+                </div>
+
+                {/* Dual-Ink Proportional Ruler Bars */}
+                <div className="sm:col-span-7 space-y-1.5">
+                  {/* Car A Line */}
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className="w-1.5 h-1.5 rounded-full shrink-0"
+                      style={{ backgroundColor: COLOR_A }}
+                      aria-hidden="true"
+                    />
+                    <div className="flex-1 h-1.5 rounded-full bg-[#EAE4D9] overflow-hidden">
+                      <div
+                        className="h-full rounded-full transition-all duration-300"
+                        style={{ width: `${pctA}%`, backgroundColor: COLOR_A }}
+                      />
+                    </div>
+                    <span className="w-[74px] text-right font-mono tabular-nums text-xs font-semibold text-[#1E3A8A] whitespace-nowrap shrink-0">
                       {m.formattedA}
                     </span>
                   </div>
-                  <div className="h-2 rounded-full bg-slate-800/90 overflow-hidden">
-                    <div
-                      className="h-full rounded-full transition-all duration-300"
-                      style={{ width: `${pctA}%`, backgroundColor: COLOR_A }}
-                    />
-                  </div>
-                </div>
 
-                {/* Bar B */}
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="text-slate-400 truncate">{carB.model}</span>
-                    <span className="font-mono tabular-nums font-semibold text-slate-100 whitespace-nowrap">
+                  {/* Car B Line */}
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className="w-1.5 h-1.5 rounded-full shrink-0"
+                      style={{ backgroundColor: COLOR_B }}
+                      aria-hidden="true"
+                    />
+                    <div className="flex-1 h-1.5 rounded-full bg-[#EAE4D9] overflow-hidden">
+                      <div
+                        className="h-full rounded-full transition-all duration-300"
+                        style={{ width: `${pctB}%`, backgroundColor: COLOR_B }}
+                      />
+                    </div>
+                    <span className="w-[74px] text-right font-mono tabular-nums text-xs font-semibold text-[#B84326] whitespace-nowrap shrink-0">
                       {m.formattedB}
                     </span>
                   </div>
-                  <div className="h-2 rounded-full bg-slate-800/90 overflow-hidden">
-                    <div
-                      className="h-full rounded-full transition-all duration-300"
-                      style={{ width: `${pctB}%`, backgroundColor: COLOR_B }}
+                </div>
+
+                {/* Desktop Signed Delta */}
+                <div className="hidden sm:block sm:col-span-2 text-right">
+                  <span
+                    className={`font-mono tabular-nums text-xs sm:text-sm font-semibold whitespace-nowrap ${diffColor}`}
+                  >
+                    {m.diffLabel}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Integrated Trunk Volume & Suitcase Capacity Strip */}
+        <div
+          aria-labelledby="trunk-card-heading"
+          className="border-t border-[#D6CFC2] bg-[#F4F1EA]/40"
+        >
+          <div className="px-4 sm:px-5 py-3 border-b border-[#E7E1D6] space-y-0.5">
+            <div className="flex items-baseline justify-between gap-2">
+              <h3
+                id="trunk-card-heading"
+                className="text-sm font-semibold text-[#1C1917]"
+              >
+                Bagaj Hacmi &amp; Valiz Kapasitesi
+              </h3>
+              <span
+                className={`font-mono tabular-nums text-xs sm:text-sm font-semibold whitespace-nowrap ${
+                  trunkDiff === 0
+                    ? 'text-[#78716C]'
+                    : trunkDiff > 0
+                      ? 'text-[#B84326]'
+                      : 'text-[#1E3A8A]'
+                }`}
+              >
+                {formatDiffLiters(trunkDiff)}
+              </span>
+            </div>
+            <p className="text-xs text-[#78716C]">
+              Tatil ve günlük kullanım için tahmini büyük boy ve kabin boy valiz yerleşimi
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#E7E1D6]">
+            {[
+              { car: carA, color: COLOR_A, pct: (pA.trunk_liters / maxTrunk) * 100 },
+              { car: carB, color: COLOR_B, pct: (pB.trunk_liters / maxTrunk) * 100 },
+            ].map(({ car, color, pct }) => (
+              <div key={car.id} className="px-4 sm:px-5 py-3.5 space-y-2.5 bg-[#FAF8F4]">
+                <div className="flex items-baseline justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span
+                      className="w-2 h-2 rounded-full shrink-0"
+                      style={{ backgroundColor: color }}
+                      aria-hidden="true"
                     />
+                    <span className="text-xs sm:text-sm font-semibold text-[#1C1917] truncate">
+                      {car.brand} {car.model}
+                    </span>
+                  </div>
+                  <span className="font-mono tabular-nums text-base sm:text-lg font-bold text-[#1C1917] whitespace-nowrap">
+                    {car.practical.trunk_liters}{' '}
+                    <span className="text-xs font-medium text-[#78716C]">L</span>
+                  </span>
+                </div>
+
+                {/* Volume Proportional Ink Bar */}
+                <div className="h-1.5 rounded-full bg-[#EAE4D9] overflow-hidden">
+                  <div
+                    className="h-full rounded-full transition-all duration-300"
+                    style={{ width: `${Math.max(10, Math.min(100, pct))}%`, backgroundColor: color }}
+                  />
+                </div>
+
+                {/* Visual SVG Suitcase Lineup */}
+                <div className="flex flex-wrap items-end justify-between gap-3 pt-1">
+                  <div
+                    className="flex items-end gap-1.5"
+                    aria-label={`${car.practical.large_suitcases} Büyük Valiz, ${car.practical.cabin_suitcases} Kabin Valizi`}
+                  >
+                    {Array.from({ length: car.practical.large_suitcases }).map((_, idx) => (
+                      <SuitcaseIcon key={`l-${idx}`} variant="large" color={color} />
+                    ))}
+                    <span className="w-1.5" aria-hidden="true" />
+                    {Array.from({ length: car.practical.cabin_suitcases }).map((_, idx) => (
+                      <SuitcaseIcon key={`c-${idx}`} variant="cabin" color={color} />
+                    ))}
+                  </div>
+
+                  <div className="text-xs text-[#57534E] font-mono tabular-nums">
+                    <span>{car.practical.large_suitcases} Büyük Valiz</span>
+                    <span className="text-[#A8A29E] mx-1.5" aria-hidden="true">
+                      ·
+                    </span>
+                    <span>{car.practical.cabin_suitcases} Kabin Valizi</span>
                   </div>
                 </div>
               </div>
-            </article>
-          );
-        })}
-      </div>
-
-      {/* Dedicated Trunk Volume & Suitcase Estimator Card */}
-      <article
-        aria-labelledby="trunk-card-heading"
-        className="rounded-2xl bg-slate-900/65 border border-slate-800/90 p-4 sm:p-5 space-y-4"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 id="trunk-card-heading" className="text-base font-semibold text-slate-100">
-              Bagaj Hacmi &amp; Valiz Kapasitesi
-            </h3>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Günlük tatil ve aile kullanımı için tahmini büyük boy ve kabin boy valiz yerleşimi
-            </p>
+            ))}
           </div>
-          <span
-            className={`font-mono tabular-nums text-sm font-semibold ${
-              trunkDiff === 0
-                ? 'text-slate-400'
-                : trunkDiff > 0
-                  ? 'text-[#FB923C]'
-                  : 'text-[#38BDF8]'
-            }`}
-          >
-            {formatDiffLiters(trunkDiff)}
-          </span>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {[
-            { car: carA, color: COLOR_A, pct: (pA.trunk_liters / maxTrunk) * 100 },
-            { car: carB, color: COLOR_B, pct: (pB.trunk_liters / maxTrunk) * 100 },
-          ].map(({ car, color, pct }) => (
-            <div
-              key={car.id}
-              className="rounded-xl bg-[#0B1120] border border-slate-800 p-4 space-y-3.5"
-            >
-              <div className="flex items-baseline justify-between gap-2">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span
-                    className="w-2.5 h-2.5 rounded-full shrink-0"
-                    style={{ backgroundColor: color }}
-                    aria-hidden="true"
-                  />
-                  <span className="text-sm font-semibold text-slate-100 truncate">
-                    {car.brand} {car.model}
-                  </span>
-                </div>
-                <span className="font-mono tabular-nums text-lg font-bold text-slate-50 whitespace-nowrap">
-                  {car.practical.trunk_liters}{' '}
-                  <span className="text-xs font-medium text-slate-400">L</span>
-                </span>
-              </div>
-
-              {/* Volume proportional bar */}
-              <div className="h-2.5 rounded-full bg-slate-800 overflow-hidden">
-                <div
-                  className="h-full rounded-full transition-all duration-300"
-                  style={{ width: `${Math.max(10, Math.min(100, pct))}%`, backgroundColor: color }}
-                />
-              </div>
-
-              {/* Visual SVG Suitcase Grid */}
-              <div className="flex flex-wrap items-end justify-between gap-3 pt-1">
-                <div className="flex items-end gap-1.5" aria-label={`${car.practical.large_suitcases} Büyük Valiz, ${car.practical.cabin_suitcases} Kabin Valizi`}>
-                  {Array.from({ length: car.practical.large_suitcases }).map((_, idx) => (
-                    <SuitcaseIcon key={`l-${idx}`} variant="large" color={color} />
-                  ))}
-                  <span className="w-1.5" aria-hidden="true" />
-                  {Array.from({ length: car.practical.cabin_suitcases }).map((_, idx) => (
-                    <SuitcaseIcon key={`c-${idx}`} variant="cabin" color={color} />
-                  ))}
-                </div>
-
-                <div className="text-xs text-slate-300 font-mono tabular-nums">
-                  <span>{car.practical.large_suitcases} Büyük Valiz</span>
-                  <span className="text-slate-600 mx-1.5" aria-hidden="true">
-                    ·
-                  </span>
-                  <span>{car.practical.cabin_suitcases} Kabin Valizi</span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </article>
+      </div>
     </section>
   );
 };

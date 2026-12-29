@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2084" height="4425" viewBox="0 0 2084 4425">
+  <!-- Side Mirrors (Outer Span = 2084 mm) -->
+  <path d="M 134.5 1239 L 20 1273 C 4 1285, 8 1365, 34 1371 L 136.5 1353 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <path d="M 1949.5 1239 L 2064 1273 C 2080 1285, 2076 1365, 2050 1371 L 1947.5 1353 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <!-- Main Top Plan Body Contour (1835 x 4425 mm) -->
+  <path d="M 381.4 28 Q 1042 -4, 1702.6 28 C 1945.5 68, 1959.5 240, 1959.5 1504.5 L 1959.5 3451.5 C 1959.5 4245, 1935.5 4373, 1721 4403 Q 1042 4427, 363 4403 C 148.5 4373, 124.5 4245, 124.5 3451.5 L 124.5 1504.5 C 124.5 240, 138.5 68, 381.4 28 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" />
+  <!-- Front Windshield -->
+  <path d="M 234.5 1106.3 Q 1042 1048.3, 1849.5 1106.3 L 1702.6 1858.5 Q 1042 1828.5, 381.4 1858.5 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Roof Panel -->
+  <path d="M 381.4 1858.5 Q 1042 1828.5, 1702.6 1858.5 L 1663 3584.3 Q 1042 3608.3, 421 3584.3 Z" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Rear Glass -->
+  <path d="M 434.2 3584.3 Q 1042 3608.3, 1649.8 3584.3 L 1814.5 3924.3 Q 1042 3954.3, 269.5 3924.3 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <!-- Hood & Trunk Lines -->
+  <path d="M 314.5 90 L 264.5 1086.3 M 1769.5 90 L 1819.5 1086.3" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-opacity="0.45" />
+  
+  <line x1="413.4" y1="1918.5" x2="401.4" y2="3544.3" stroke="#FFFFFF" stroke-width="12" stroke-opacity="0.65" stroke-linecap="round" />
+  <line x1="1670.6" y1="1918.5" x2="1682.6" y2="3544.3" stroke="#FFFFFF" stroke-width="12" stroke-opacity="0.65" stroke-linecap="round" />
+  
+</svg>

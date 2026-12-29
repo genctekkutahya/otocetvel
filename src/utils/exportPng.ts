@@ -48,12 +48,12 @@ export async function generateComparisonPngBlob({
     throw new Error('Canvas 2D bağlamı oluşturulamadı.');
   }
 
-  // 1. Deep CAD Slate Background
-  ctx.fillStyle = '#0B1120';
+  // 1. Warm Archival Paper Canvas
+  ctx.fillStyle = '#F4F1EA';
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
-  // Subtle background technical grid
-  ctx.strokeStyle = 'rgba(30, 41, 59, 0.45)';
+  // Subtle background millimeter paper grid
+  ctx.strokeStyle = 'rgba(210, 201, 185, 0.45)';
   ctx.lineWidth = 1;
   for (let x = 0; x <= WIDTH; x += 40) {
     ctx.beginPath();
@@ -69,59 +69,59 @@ export async function generateComparisonPngBlob({
   }
 
   // 2. Top Header Strip
-  ctx.fillStyle = '#0F172A';
-  ctx.fillRect(0, 0, WIDTH, 96);
-  ctx.strokeStyle = '#1E293B';
+  ctx.fillStyle = '#FAF8F4';
+  ctx.fillRect(0, 0, WIDTH, 92);
+  ctx.strokeStyle = '#DCD5C9';
   ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.moveTo(0, 96);
-  ctx.lineTo(WIDTH, 96);
+  ctx.moveTo(0, 92);
+  ctx.lineTo(WIDTH, 92);
   ctx.stroke();
 
-  // Vehicle A Title (Cyan)
-  ctx.fillStyle = '#38BDF8';
+  // Vehicle A Title (Deep Architectural Navy Ink)
+  ctx.fillStyle = '#1E3A8A';
   ctx.beginPath();
-  ctx.arc(44, 48, 8, 0, Math.PI * 2);
+  ctx.arc(44, 46, 7, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.font = '700 24px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillStyle = '#F8FAFC';
+  ctx.fillStyle = '#1C1917';
   const titleA = `${carA.brand} ${carA.model}`;
-  ctx.fillText(titleA, 64, 56);
+  ctx.fillText(titleA, 64, 54);
 
   const widthA = ctx.measureText(titleA).width;
-  ctx.font = '500 20px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillStyle = '#64748B';
-  ctx.fillText('vs.', 64 + widthA + 18, 55);
+  ctx.font = '500 18px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillStyle = '#78716C';
+  ctx.fillText('—', 64 + widthA + 18, 53);
 
-  // Vehicle B Title (Amber)
-  const bDotX = 64 + widthA + 66;
-  ctx.fillStyle = '#FB923C';
+  // Vehicle B Title (Brick Red Ink)
+  const bDotX = 64 + widthA + 62;
+  ctx.fillStyle = '#B84326';
   ctx.beginPath();
-  ctx.arc(bDotX, 48, 8, 0, Math.PI * 2);
+  ctx.arc(bDotX, 46, 7, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.font = '700 24px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillStyle = '#F8FAFC';
-  ctx.fillText(`${carB.brand} ${carB.model}`, bDotX + 20, 56);
+  ctx.fillStyle = '#1C1917';
+  ctx.fillText(`${carB.brand} ${carB.model}`, bDotX + 20, 54);
 
   // Active View Label (top right)
-  ctx.font = '600 15px "JetBrains Mono", monospace';
-  ctx.fillStyle = '#94A3B8';
+  ctx.font = '500 14px "JetBrains Mono", monospace';
+  ctx.fillStyle = '#57534E';
   ctx.textAlign = 'right';
-  ctx.fillText(VIEW_LABELS[view], WIDTH - 36, 54);
+  ctx.fillText(VIEW_LABELS[view], WIDTH - 36, 52);
   ctx.textAlign = 'left';
 
-  // 3. Serialize active SVG stage cleanly into an Image and draw into center frame
+  // 3. Serialize active SVG stage cleanly into an Image and draw into center drafting sheet
   const stageX = 36;
-  const stageY = 114;
+  const stageY = 110;
   const stageW = WIDTH - 72;
-  const stageH = 442;
+  const stageH = 446;
 
-  // Stage backing container
-  ctx.fillStyle = '#070C17';
+  // Drafting Sheet container
+  ctx.fillStyle = '#FAF8F4';
   ctx.fillRect(stageX, stageY, stageW, stageH);
-  ctx.strokeStyle = '#1E293B';
+  ctx.strokeStyle = '#DCD5C9';
   ctx.lineWidth = 1.5;
   ctx.strokeRect(stageX, stageY, stageW, stageH);
 
@@ -178,9 +178,9 @@ export async function generateComparisonPngBlob({
 
   // 4. Bottom Stats Strip
   const footerY = 574;
-  ctx.fillStyle = '#0F172A';
+  ctx.fillStyle = '#FAF8F4';
   ctx.fillRect(0, footerY, WIDTH, HEIGHT - footerY);
-  ctx.strokeStyle = '#1E293B';
+  ctx.strokeStyle = '#DCD5C9';
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(0, footerY);
@@ -214,26 +214,47 @@ export async function generateComparisonPngBlob({
   stats.forEach((stat, idx) => {
     const x = 36 + idx * colW;
     ctx.font = '600 12px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.fillStyle = '#94A3B8';
+    ctx.fillStyle = '#78716C';
     ctx.fillText(stat.label, x, footerY + 34);
 
     ctx.font = '600 15px "JetBrains Mono", monospace';
-    ctx.fillStyle = '#F1F5F9';
+    ctx.fillStyle = '#1C1917';
     ctx.fillText(stat.values, x, footerY + 58);
 
     ctx.font = '600 13px "JetBrains Mono", monospace';
-    ctx.fillStyle = stat.diff.startsWith('+') ? '#FB923C' : '#38BDF8';
+    ctx.fillStyle = stat.diff.startsWith('+') ? '#B84326' : '#1E3A8A';
     ctx.fillText(stat.diff, x, footerY + 80);
   });
 
-  // Subtle OtoÖlçü Watermark bottom-right
+  // Quiet OtoCetvel Logo Stamp bottom-right
+  let drewBrandLogo = false;
+  try {
+    const logoImg = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('logo load failed'));
+      img.src = '/otocetvel-logo.png';
+    });
+    const logoH = 24;
+    const logoW = Math.round((logoImg.naturalWidth / logoImg.naturalHeight) * logoH);
+    ctx.drawImage(logoImg, WIDTH - 36 - logoW, footerY + 18, logoW, logoH);
+    drewBrandLogo = true;
+  } catch {
+    drewBrandLogo = false;
+  }
+
   ctx.textAlign = 'right';
-  ctx.font = '700 20px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillStyle = '#CBD5E1';
-  ctx.fillText('OtoÖlçü', WIDTH - 36, footerY + 52);
-  ctx.font = '500 12px "JetBrains Mono", monospace';
-  ctx.fillStyle = '#64748B';
-  ctx.fillText('1:1 mm Görsel Karşılaştırma', WIDTH - 36, footerY + 74);
+  if (!drewBrandLogo) {
+    ctx.font = '700 20px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.fillStyle = '#1C1917';
+    ctx.fillText('OtoCetvel', WIDTH - 36, footerY + 40);
+  }
+  ctx.font = 'italic 600 14px "Cormorant Garamond", Georgia, serif';
+  ctx.fillStyle = '#44403C';
+  ctx.fillText('by İsmail AKPINAR', WIDTH - 36, footerY + 59);
+  ctx.font = '500 11px "JetBrains Mono", monospace';
+  ctx.fillStyle = '#78716C';
+  ctx.fillText('1:1 mm Mimari Teknik Pafta', WIDTH - 36, footerY + 80);
   ctx.textAlign = 'left';
 
   const blob = await new Promise<Blob>((resolve, reject) => {
@@ -243,7 +264,7 @@ export async function generateComparisonPngBlob({
     }, 'image/png');
   });
 
-  const filename = `oto-olcu-${slugifyFilePart(carA.model)}-vs-${slugifyFilePart(carB.model)}.png`;
+  const filename = `otocetvel-${slugifyFilePart(carA.model)}-vs-${slugifyFilePart(carB.model)}.png`;
   return { blob, filename };
 }
 
@@ -264,7 +285,7 @@ export async function shareComparisonCard(
   carA: Car,
   carB: Car
 ): Promise<'shared' | 'copied' | 'downloaded'> {
-  const title = `${carA.brand} ${carA.model} vs ${carB.brand} ${carB.model} — OtoÖlçü`;
+  const title = `${carA.brand} ${carA.model} vs ${carB.brand} ${carB.model} — OtoCetvel`;
   const text = `${carA.brand} ${carA.model} ve ${carB.brand} ${carB.model} milimetrik boyut karşılaştırması`;
 
   if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
