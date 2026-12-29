@@ -110,6 +110,13 @@ export const CarSelectorHeader: React.FC<CarSelectorHeaderProps> = ({
                   style={{ backgroundColor: COLOR_A }}
                   aria-hidden="true"
                 />
+                {carA.assets.photo && (
+                  <img
+                    src={carA.assets.photo}
+                    alt=""
+                    className="hidden sm:block w-9 h-6 rounded object-cover border border-[#E4DDD0] shrink-0"
+                  />
+                )}
                 <span className="truncate text-xs sm:text-sm font-semibold text-[#1C1917]">
                   {carA.brand} {carA.model}
                 </span>
@@ -141,6 +148,13 @@ export const CarSelectorHeader: React.FC<CarSelectorHeaderProps> = ({
                   style={{ backgroundColor: COLOR_B }}
                   aria-hidden="true"
                 />
+                {carB.assets.photo && (
+                  <img
+                    src={carB.assets.photo}
+                    alt=""
+                    className="hidden sm:block w-9 h-6 rounded object-cover border border-[#E4DDD0] shrink-0"
+                  />
+                )}
                 <span className="truncate text-xs sm:text-sm font-semibold text-[#1C1917]">
                   {carB.brand} {carB.model}
                 </span>

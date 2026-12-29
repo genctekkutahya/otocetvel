@@ -238,7 +238,7 @@ export const CARS: Car[] = [
       side: '/cars/ford-tourneo-courier-side.png',
       front: '/cars/ford-tourneo-courier-front.png',
       top: '/cars/ford-tourneo-courier-top.svg',
-      photo: null,
+      photo: '/cars/photos/ford-tourneo-courier.jpg',
     },
   },
   {
@@ -268,7 +268,7 @@ export const CARS: Car[] = [
       side: '/cars/fiat-egea-cross-side.svg',
       front: '/cars/fiat-egea-cross-front.svg',
       top: '/cars/fiat-egea-cross-top.svg',
-      photo: null,
+      photo: '/cars/photos/fiat-egea-cross.jpg',
     },
   },
   {
@@ -298,7 +298,7 @@ export const CARS: Car[] = [
       side: '/cars/toyota-corolla-sedan-side.png',
       front: '/cars/toyota-corolla-sedan-front.png',
       top: '/cars/toyota-corolla-sedan-top.png',
-      photo: null,
+      photo: '/cars/photos/toyota-corolla-sedan.jpg',
     },
   },
   {
@@ -328,7 +328,7 @@ export const CARS: Car[] = [
       side: '/cars/renault-megane-sedan-side.png',
       front: '/cars/renault-megane-sedan-front.png',
       top: '/cars/renault-megane-sedan-top.png',
-      photo: null,
+      photo: '/cars/photos/renault-megane-sedan.jpg',
     },
   },
   {
@@ -358,7 +358,7 @@ export const CARS: Car[] = [
       side: '/cars/tesla-model-y-side.png',
       front: '/cars/tesla-model-y-front.png',
       top: '/cars/tesla-model-y-top.png',
-      photo: null,
+      photo: '/cars/photos/tesla-model-y.jpg',
     },
   },
   {
@@ -388,7 +388,7 @@ export const CARS: Car[] = [
       side: '/cars/chery-tiggo-7-pro-side.svg',
       front: '/cars/chery-tiggo-7-pro-front.svg',
       top: '/cars/chery-tiggo-7-pro-top.svg',
-      photo: null,
+      photo: '/cars/photos/chery-tiggo-7-pro.jpg',
     },
   },
   {
@@ -418,7 +418,7 @@ export const CARS: Car[] = [
       side: '/cars/dacia-duster-side.svg',
       front: '/cars/dacia-duster-front.svg',
       top: '/cars/dacia-duster-top.svg',
-      photo: null,
+      photo: '/cars/photos/dacia-duster.jpg',
     },
   },
   {
@@ -448,7 +448,7 @@ export const CARS: Car[] = [
       side: '/cars/hyundai-i20-side.svg',
       front: '/cars/hyundai-i20-front.svg',
       top: '/cars/hyundai-i20-top.svg',
-      photo: null,
+      photo: '/cars/photos/hyundai-i20.jpg',
     },
   },
   {
@@ -478,7 +478,7 @@ export const CARS: Car[] = [
       side: '/cars/vw-golf-8-side.svg',
       front: '/cars/vw-golf-8-front.svg',
       top: '/cars/vw-golf-8-top.svg',
-      photo: null,
+      photo: '/cars/photos/vw-golf-8.jpg',
     },
   },
   {
@@ -508,7 +508,7 @@ export const CARS: Car[] = [
       side: '/cars/peugeot-2008-side.svg',
       front: '/cars/peugeot-2008-front.svg',
       top: '/cars/peugeot-2008-top.svg',
-      photo: null,
+      photo: '/cars/photos/peugeot-2008.jpg',
     },
   },
   {
@@ -538,7 +538,7 @@ export const CARS: Car[] = [
       side: '/cars/nissan-qashqai-side.svg',
       front: '/cars/nissan-qashqai-front.svg',
       top: '/cars/nissan-qashqai-top.svg',
-      photo: null,
+      photo: '/cars/photos/nissan-qashqai.jpg',
     },
   },
   {
@@ -568,7 +568,7 @@ export const CARS: Car[] = [
       side: '/cars/vw-tiguan-side.svg',
       front: '/cars/vw-tiguan-front.svg',
       top: '/cars/vw-tiguan-top.svg',
-      photo: null,
+      photo: '/cars/photos/vw-tiguan.jpg',
     },
   },
   {
@@ -598,7 +598,7 @@ export const CARS: Car[] = [
       side: '/cars/byd-atto-3-side.svg',
       front: '/cars/byd-atto-3-front.svg',
       top: '/cars/byd-atto-3-top.svg',
-      photo: null,
+      photo: '/cars/photos/byd-atto-3.jpg',
     },
   },
 ];

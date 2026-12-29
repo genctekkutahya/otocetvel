@@ -274,18 +274,10 @@ test('togg and fiat models register valid blueprint SVGs/PNGs and real photos on
     }
   }
 
-  const photoAssets = [
-    togg.assets.photo,
-    egea.assets.photo,
-    fastback.assets.photo,
-    grizzly.assets.photo,
-    clio.assets.photo,
-    clio6.assets.photo,
-    berlingo.assets.photo,
-  ];
-  for (const relPhoto of photoAssets) {
-    assert.ok(relPhoto);
-    const fullPath = path.join(process.cwd(), 'public', relPhoto.replace(/^\//, ''));
+  // Verify ALL 20 models have a valid real photograph on disk (> 15 KB)
+  for (const car of CARS) {
+    assert.ok(car.assets.photo, `Missing photo asset for ${car.slug}`);
+    const fullPath = path.join(process.cwd(), 'public', car.assets.photo.replace(/^\//, ''));
     assert.ok(fs.existsSync(fullPath), `Missing photo file: ${fullPath}`);
     assert.ok(
       fs.statSync(fullPath).size > 15 * 1024,
