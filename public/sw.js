@@ -1,4 +1,4 @@
-const CACHE_NAME = 'otocetvel-v4';
+const CACHE_NAME = 'otocetvel-v5';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -73,6 +73,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
   if (
+    url.pathname.startsWith('/_vercel/') ||
     url.pathname.startsWith('/api/') ||
     url.pathname === '/robots.txt' ||
     url.pathname === '/sitemap.xml' ||

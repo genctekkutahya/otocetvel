@@ -1,13 +1,13 @@
 import crypto from 'node:crypto';
 import { desc, eq, sql } from 'drizzle-orm';
-import { db } from './index.ts';
+import { getDb } from './index.js';
 import {
   comparisonStats,
   dailyVisitorKeys,
   dailyVisits,
   users,
   visitorSessions,
-} from './schema.ts';
+} from './schema.js';
 
 export interface PublicVisitorSummary {
   totalUniqueVisitors: number;
@@ -28,6 +28,69 @@ export interface AdminVisitorAnalytics extends PublicVisitorSummary {
     uniqueVisitors: number;
     pageViews: number;
   }>;
+}
+
+let schemaReadyPromise: Promise<void> | null = null;
+
+/**
+ * Ensures analytics tables and indexes exist (idempotent, runs once per warm runtime instance).
+ */
+export async function ensureAnalyticsSchema(): Promise<void> {
+  if (!schemaReadyPromise) {
+    const db = getDb();
+    schemaReadyPromise = (async () => {
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS users (
+          id SERIAL PRIMARY KEY,
+          uid TEXT NOT NULL UNIQUE,
+          email TEXT NOT NULL,
+          created_at TIMESTAMP NOT NULL DEFAULT NOW()
+        )
+      `);
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS visitor_sessions (
+          id SERIAL PRIMARY KEY,
+          visitor_hash TEXT NOT NULL UNIQUE,
+          first_visit_at TIMESTAMP NOT NULL DEFAULT NOW(),
+          last_visit_at TIMESTAMP NOT NULL DEFAULT NOW(),
+          visit_count INTEGER NOT NULL DEFAULT 1
+        )
+      `);
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS daily_visits (
+          date TEXT PRIMARY KEY,
+          page_views INTEGER NOT NULL DEFAULT 0,
+          unique_visitors INTEGER NOT NULL DEFAULT 0,
+          updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+        )
+      `);
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS daily_visitor_keys (
+          id SERIAL PRIMARY KEY,
+          date TEXT NOT NULL,
+          visitor_hash TEXT NOT NULL,
+          created_at TIMESTAMP NOT NULL DEFAULT NOW()
+        )
+      `);
+      await db.execute(sql`
+        CREATE UNIQUE INDEX IF NOT EXISTS daily_visitor_keys_date_hash_idx
+        ON daily_visitor_keys (date, visitor_hash)
+      `);
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS comparison_stats (
+          pair_key TEXT PRIMARY KEY,
+          car_a_slug TEXT NOT NULL,
+          car_b_slug TEXT NOT NULL,
+          count INTEGER NOT NULL DEFAULT 0,
+          last_compared_at TIMESTAMP NOT NULL DEFAULT NOW()
+        )
+      `);
+    })().catch((err) => {
+      schemaReadyPromise = null;
+      throw err;
+    });
+  }
+  await schemaReadyPromise;
 }
 
 /**
@@ -67,6 +130,8 @@ export function hashVisitorId(rawVisitorId: string): string {
 }
 
 export async function getOrCreateUser(uid: string, email: string) {
+  await ensureAnalyticsSchema();
+  const db = getDb();
   try {
     const result = await db
       .insert(users)
@@ -84,6 +149,8 @@ export async function getOrCreateUser(uid: string, email: string) {
 }
 
 export async function recordPageVisit(rawVisitorId: string): Promise<PublicVisitorSummary> {
+  await ensureAnalyticsSchema();
+  const db = getDb();
   const visitorHash = hashVisitorId(rawVisitorId);
   const today = getIstanbulDateKey();
 
@@ -143,6 +210,8 @@ export async function recordPageVisit(rawVisitorId: string): Promise<PublicVisit
 
 export async function recordComparisonPair(slugA: string, slugB: string): Promise<void> {
   if (slugA === slugB) return;
+  await ensureAnalyticsSchema();
+  const db = getDb();
   const { pairKey, carASlug, carBSlug } = buildComparisonPairKey(slugA, slugB);
 
   try {
@@ -168,6 +237,8 @@ export async function recordComparisonPair(slugA: string, slugB: string): Promis
 }
 
 export async function getPublicVisitorSummary(): Promise<PublicVisitorSummary> {
+  await ensureAnalyticsSchema();
+  const db = getDb();
   const today = getIstanbulDateKey();
 
   try {
@@ -195,7 +266,7 @@ export async function getPublicVisitorSummary(): Promise<PublicVisitorSummary> {
       })
       .from(comparisonStats)
       .orderBy(desc(comparisonStats.count))
-      .limit(3);
+      .limit(5);
 
     return {
       totalUniqueVisitors: totalVisitorsRow?.count ?? 0,
@@ -212,6 +283,8 @@ export async function getPublicVisitorSummary(): Promise<PublicVisitorSummary> {
 }
 
 export async function getAdminVisitorAnalytics(): Promise<AdminVisitorAnalytics> {
+  await ensureAnalyticsSchema();
+  const db = getDb();
   try {
     const summary = await getPublicVisitorSummary();
     const recentDays = await db

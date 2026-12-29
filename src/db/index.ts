@@ -1,54 +1,59 @@
+import { attachDatabasePool } from '@vercel/functions';
 import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
-import * as schema from './schema.ts';
+import * as schema from './schema.js';
 
 declare global {
   var _postgresPool: Pool | undefined;
   var _drizzleDb: NodePgDatabase<typeof schema> | undefined;
 }
 
-export function isDatabaseConfigured(): boolean {
-  return Boolean(process.env['DATABASE_URL'] || process.env['SQL_HOST']);
+function resolveConnectionString(): string | undefined {
+  return (
+    process.env['DATABASE_URL_POOLED'] ||
+    process.env['POSTGRES_URL'] ||
+    process.env['DATABASE_URL']
+  );
 }
 
-export const createPool = () => {
+export function isDatabaseConfigured(): boolean {
+  return Boolean(resolveConnectionString() || process.env['SQL_HOST']);
+}
+
+export function createPool(): Pool {
   if (!global._postgresPool) {
-    const connectionString = process.env['DATABASE_URL'];
+    const connectionString = resolveConnectionString();
     global._postgresPool = new Pool(
       connectionString
         ? {
             connectionString,
-            max: 10,
-            connectionTimeoutMillis: 15000,
+            max: 5,
+            connectionTimeoutMillis: 10000,
+            idleTimeoutMillis: 20000,
           }
         : {
             host: process.env['SQL_HOST'],
             user: process.env['SQL_USER'],
             password: process.env['SQL_PASSWORD'],
             database: process.env['SQL_DB_NAME'],
-            max: 10,
-            connectionTimeoutMillis: 15000,
+            max: 5,
+            connectionTimeoutMillis: 10000,
+            idleTimeoutMillis: 20000,
           }
     );
+
+    attachDatabasePool(global._postgresPool);
 
     global._postgresPool.on('error', (err) => {
       console.error('Unexpected error on idle SQL pool client:', err);
     });
   }
   return global._postgresPool;
-};
+}
 
-function getDb(): NodePgDatabase<typeof schema> {
+export function getDb(): NodePgDatabase<typeof schema> {
   if (!global._drizzleDb) {
     global._drizzleDb = drizzle(createPool(), { schema });
   }
   return global._drizzleDb;
 }
-
-export const db = new Proxy({} as NodePgDatabase<typeof schema>, {
-  get(_target, prop, receiver) {
-    const instance = getDb();
-    const value = Reflect.get(instance, prop, receiver);
-    return typeof value === 'function' ? value.bind(instance) : value;
-  },
-});

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Eye, Flame, LogIn, LogOut, ShieldCheck, Users, X } from 'lucide-react';
+import { Eye, Flame, KeyRound, LogIn, LogOut, ShieldCheck, Users, X } from 'lucide-react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import type { Car } from '../types/car';
 import { auth, authFetch, logOut, signInWithGoogle } from '../lib/firebase';
@@ -33,6 +33,7 @@ export interface VisitorStatsBarProps {
 }
 
 const VISITOR_STORAGE_KEY = 'otocetvel-visitor-id';
+const ADMIN_SESSION_KEY = 'otocetvel-admin-key';
 
 function getOrCreateVisitorId(): string {
   try {
@@ -49,6 +50,24 @@ function getOrCreateVisitorId(): string {
   } catch {
     return `sess_${Date.now().toString(36)}`;
   }
+}
+
+function getSavedAdminKey(): string {
+  try {
+    return window.sessionStorage.getItem(ADMIN_SESSION_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+function isFirebasePopupAuthorizedHost(): boolean {
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname.toLowerCase();
+  return (
+    host.endsWith('.run.app') ||
+    host.endsWith('.firebaseapp.com') ||
+    host.endsWith('.web.app')
+  );
 }
 
 function formatTrInt(value: number): string {
@@ -70,8 +89,10 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
   const [summary, setSummary] = useState<PublicVisitorSummary | null>(null);
   const [loadError, setLoadError] = useState<boolean>(false);
 
-  // Admin analytics modal state (Google Login via Firebase Auth)
+  // Admin analytics modal state (Admin Access Key or Firebase Auth on authorized hosts)
   const [user, setUser] = useState<User | null>(null);
+  const [savedAdminKey, setSavedAdminKey] = useState<string>(getSavedAdminKey);
+  const [adminKeyInput, setAdminKeyInput] = useState<string>('');
   const [showAdminModal, setShowAdminModal] = useState<boolean>(false);
   const [adminData, setAdminData] = useState<AdminVisitorAnalytics | null>(null);
   const [adminLoading, setAdminLoading] = useState<boolean>(false);
@@ -80,12 +101,15 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
   const hasRecordedVisitRef = useRef<boolean>(false);
   const lastTrackedPairRef = useRef<string>([carASlug, carBSlug].sort().join('|'));
 
+  const isAdminSignedIn = Boolean(savedAdminKey || user);
+  const canUseFirebasePopup = isFirebasePopupAuthorizedHost();
+
   const findCarName = (slug: string) => {
     const car = cars.find((c) => c.slug === slug);
     return car ? `${car.brand} ${car.model}` : slug;
   };
 
-  // Track auth state
+  // Track Firebase auth state
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
@@ -145,7 +169,44 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
       });
   }, [carASlug, carBSlug]);
 
-  const loadAdminAnalytics = async () => {
+  const loadAdminAnalyticsWithKey = async (key: string): Promise<boolean> => {
+    setAdminLoading(true);
+    setAdminError(null);
+    try {
+      const res = await fetch('/api/admin/stats', {
+        headers: { 'x-admin-key': key },
+      });
+      const payload = (await res.json()) as AdminVisitorAnalytics & { error?: string };
+      if (!res.ok) {
+        setAdminError(payload.error || 'Yönetici istatistikleri alınamadı.');
+        setAdminData(null);
+        if (res.status === 401) {
+          setSavedAdminKey('');
+          try {
+            window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
+          } catch {
+            // Ignore storage errors
+          }
+        }
+        return false;
+      }
+      setSavedAdminKey(key);
+      try {
+        window.sessionStorage.setItem(ADMIN_SESSION_KEY, key);
+      } catch {
+        // Ignore storage errors
+      }
+      setAdminData(payload);
+      return true;
+    } catch {
+      setAdminError('Yönetici raporu yüklenirken bir hata oluştu.');
+      return false;
+    } finally {
+      setAdminLoading(false);
+    }
+  };
+
+  const loadAdminAnalyticsWithFirebase = async () => {
     setAdminLoading(true);
     setAdminError(null);
     try {
@@ -166,8 +227,24 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
 
   const handleOpenAdmin = async () => {
     setShowAdminModal(true);
-    if (auth.currentUser) {
-      await loadAdminAnalytics();
+    setAdminError(null);
+    if (savedAdminKey) {
+      await loadAdminAnalyticsWithKey(savedAdminKey);
+    } else if (auth.currentUser) {
+      await loadAdminAnalyticsWithFirebase();
+    }
+  };
+
+  const handleAdminKeySubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = adminKeyInput.trim();
+    if (!trimmed) {
+      setAdminError('Lütfen yönetici erişim anahtarını girin.');
+      return;
+    }
+    const ok = await loadAdminAnalyticsWithKey(trimmed);
+    if (ok) {
+      setAdminKeyInput('');
     }
   };
 
@@ -176,7 +253,7 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
     setAdminLoading(true);
     try {
       await signInWithGoogle();
-      await loadAdminAnalytics();
+      await loadAdminAnalyticsWithFirebase();
     } catch {
       setAdminError('Google ile giriş iptal edildi veya tamamlanamadı.');
       setAdminLoading(false);
@@ -184,7 +261,16 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
   };
 
   const handleLogout = async () => {
-    await logOut();
+    setSavedAdminKey('');
+    setAdminKeyInput('');
+    try {
+      window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    if (auth.currentUser) {
+      await logOut();
+    }
     setAdminData(null);
     setAdminError(null);
   };
@@ -209,42 +295,42 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
       >
         <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5">
           <dl className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-1.5 text-xs">
-              <div className="inline-flex items-center gap-1.5">
-                <Users className="w-3.5 h-3.5 text-[#0057FF] shrink-0" aria-hidden="true" />
-                <dt className="text-[#717887]">Toplam Tekil</dt>
-                <dd
-                  data-testid="stat-total-visitors"
-                  className="font-mono tabular-nums text-sm font-semibold text-[#0F1115]"
-                >
-                  {summary ? formatTrInt(summary.totalUniqueVisitors) : '—'}
-                </dd>
-              </div>
+            <div className="inline-flex items-center gap-1.5">
+              <Users className="w-3.5 h-3.5 text-[#0057FF] shrink-0" aria-hidden="true" />
+              <dt className="text-[#717887]">Toplam Tekil</dt>
+              <dd
+                data-testid="stat-total-visitors"
+                className="font-mono tabular-nums text-sm font-semibold text-[#0F1115]"
+              >
+                {formatTrInt(summary.totalUniqueVisitors)}
+              </dd>
+            </div>
 
-              <span className="hidden sm:inline-block h-3.5 w-px bg-[#E4E7EC]" aria-hidden="true" />
+            <span className="hidden sm:inline-block h-3.5 w-px bg-[#E4E7EC]" aria-hidden="true" />
 
-              <div className="inline-flex items-center gap-1.5">
-                <Flame className="w-3.5 h-3.5 text-[#FF4D00] shrink-0" aria-hidden="true" />
-                <dt className="text-[#717887]">Bugün Tekil</dt>
-                <dd
-                  data-testid="stat-today-visitors"
-                  className="font-mono tabular-nums text-sm font-semibold text-[#0F1115]"
-                >
-                  {summary ? formatTrInt(summary.todayUniqueVisitors) : '—'}
-                </dd>
-              </div>
+            <div className="inline-flex items-center gap-1.5">
+              <Flame className="w-3.5 h-3.5 text-[#FF4D00] shrink-0" aria-hidden="true" />
+              <dt className="text-[#717887]">Bugün Tekil</dt>
+              <dd
+                data-testid="stat-today-visitors"
+                className="font-mono tabular-nums text-sm font-semibold text-[#0F1115]"
+              >
+                {formatTrInt(summary.todayUniqueVisitors)}
+              </dd>
+            </div>
 
-              <span className="hidden sm:inline-block h-3.5 w-px bg-[#E4E7EC]" aria-hidden="true" />
+            <span className="hidden sm:inline-block h-3.5 w-px bg-[#E4E7EC]" aria-hidden="true" />
 
-              <div className="inline-flex items-center gap-1.5">
-                <Eye className="w-3.5 h-3.5 text-[#717887] shrink-0" aria-hidden="true" />
-                <dt className="text-[#717887]">Görüntüleme</dt>
-                <dd
-                  data-testid="stat-total-views"
-                  className="font-mono tabular-nums text-sm font-semibold text-[#0F1115]"
-                >
-                  {formatTrInt(summary.totalPageViews)}
-                </dd>
-              </div>
+            <div className="inline-flex items-center gap-1.5">
+              <Eye className="w-3.5 h-3.5 text-[#717887] shrink-0" aria-hidden="true" />
+              <dt className="text-[#717887]">Görüntüleme</dt>
+              <dd
+                data-testid="stat-total-views"
+                className="font-mono tabular-nums text-sm font-semibold text-[#0F1115]"
+              >
+                {formatTrInt(summary.totalPageViews)}
+              </dd>
+            </div>
           </dl>
 
           <button
@@ -253,12 +339,12 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
             className="min-h-[34px] px-2.5 py-1 rounded-[4px] bg-white hover:bg-[#F5F6F8] border border-[#E4E7EC] hover:border-[#0F1115] text-xs font-medium text-[#525866] hover:text-[#0F1115] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
           >
             <ShieldCheck className="w-3.5 h-3.5 text-[#0057FF] shrink-0" aria-hidden="true" />
-            <span>{user ? 'Yönetici Raporu' : 'Yönetici Girişi'}</span>
+            <span>{isAdminSignedIn ? 'Yönetici Raporu' : 'Yönetici Girişi'}</span>
           </button>
         </div>
 
         {/* Slim Inline Popular Pairs Strip */}
-        {!loadError && summary && summary.topComparisons.length > 0 && (
+        {summary.topComparisons.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 text-xs">
             <span className="text-[11px] font-medium text-[#717887] mr-1">
               En Çok Kıyaslananlar:
@@ -312,27 +398,70 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
             </div>
 
             <div className="p-5 space-y-4">
-              {!user ? (
-                <div className="space-y-4 py-3 text-center">
+              {!isAdminSignedIn ? (
+                <div className="space-y-4 py-2">
                   <p className="text-sm text-[#525866]">
-                    Son 14 günlük günlük ziyaretçi grafiğini ve detaylı raporları görüntülemek için
-                    yönetici Google hesabınızla giriş yapın.
+                    Son 14 günlük tekil ziyaretçi ve sayfa görüntüleme raporunu açmak için yönetici
+                    erişim anahtarınızı girin.
                   </p>
-                  <button
-                    type="button"
-                    disabled={adminLoading}
-                    onClick={handleGoogleLogin}
-                    className="min-h-[42px] px-5 py-2.5 rounded-[4px] bg-[#0F1115] hover:bg-[#232730] disabled:opacity-60 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                  >
-                    <LogIn className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>{adminLoading ? 'Giriş yapılıyor...' : 'Google ile Yönetici Girişi'}</span>
-                  </button>
+
+                  <form onSubmit={handleAdminKeySubmit} className="space-y-3">
+                    <div className="relative">
+                      <KeyRound
+                        className="w-4 h-4 text-[#717887] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                        aria-hidden="true"
+                      />
+                      <input
+                        type="password"
+                        value={adminKeyInput}
+                        onChange={(e) => setAdminKeyInput(e.target.value)}
+                        placeholder="Yönetici erişim anahtarı"
+                        aria-label="Yönetici erişim anahtarı"
+                        autoComplete="current-password"
+                        className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-[4px] bg-white border border-[#D5DBE3] focus:border-[#0057FF] focus:outline-none text-sm font-mono text-[#0F1115] placeholder:text-[#8E96A5]"
+                      />
+                    </div>
+
+                    {adminError && (
+                      <div
+                        role="alert"
+                        className="rounded-[4px] bg-[#DC2626]/10 border border-[#DC2626]/30 px-3.5 py-2.5 text-xs text-[#DC2626]"
+                      >
+                        {adminError}
+                      </div>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={adminLoading}
+                      className="w-full min-h-[42px] px-5 py-2.5 rounded-[4px] bg-[#0F1115] hover:bg-[#232730] disabled:opacity-60 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    >
+                      <LogIn className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>{adminLoading ? 'Doğrulanıyor...' : 'Raporu Aç'}</span>
+                    </button>
+                  </form>
+
+                  {canUseFirebasePopup && (
+                    <div className="pt-2 border-t border-[#ECEFF3] text-center">
+                      <button
+                        type="button"
+                        disabled={adminLoading}
+                        onClick={handleGoogleLogin}
+                        className="min-h-[38px] px-4 py-2 rounded-[4px] bg-[#F5F6F8] hover:bg-[#EAEDF2] border border-[#D5DBE3] text-xs font-medium text-[#0F1115] inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                      >
+                        <span>Google ile Yönetici Girişi</span>
+                      </button>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <>
                   <div className="flex items-center justify-between gap-2 text-xs text-[#525866] pb-2 border-b border-[#ECEFF3]">
                     <span className="truncate">
-                      Oturum: <strong className="text-[#0F1115]">{user.email}</strong>
+                      Oturum:{' '}
+                      <strong className="text-[#0F1115]">
+                        {user?.email || 'Yönetici (Erişim Anahtarı)'}
+                      </strong>
                     </span>
                     <button
                       type="button"
@@ -404,9 +533,15 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
                         ) : (
                           <div className="space-y-2 max-h-52 overflow-y-auto pr-1">
                             {adminData.dailyHistory.map((day) => {
-                              const pct = Math.max(6, Math.round((day.pageViews / maxDailyViews) * 100));
+                              const pct = Math.max(
+                                6,
+                                Math.round((day.pageViews / maxDailyViews) * 100)
+                              );
                               return (
-                                <div key={day.date} className="grid grid-cols-12 items-center gap-2 text-xs">
+                                <div
+                                  key={day.date}
+                                  className="grid grid-cols-12 items-center gap-2 text-xs"
+                                >
                                   <span className="col-span-3 sm:col-span-2 font-mono tabular-nums text-[#525866]">
                                     {formatShortTrDate(day.date)}
                                   </span>
@@ -417,7 +552,8 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
                                     />
                                   </div>
                                   <span className="col-span-3 font-mono tabular-nums text-right text-[#0F1115]">
-                                    {formatTrInt(day.uniqueVisitors)} / {formatTrInt(day.pageViews)}
+                                    {formatTrInt(day.uniqueVisitors)} /{' '}
+                                    {formatTrInt(day.pageViews)}
                                   </span>
                                 </div>
                               );

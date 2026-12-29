@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/((?!api/|cars/|assets/|.*\\..*).*)",
+      "source": "/((?!_vercel/|api/|cars/|assets/|.*\\..*).*)",
       "destination": "/index.html"
     }
   ]

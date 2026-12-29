@@ -2,22 +2,20 @@ import 'dotenv/config';
 import express from 'express';
 import path from 'node:path';
 import { createServer as createViteServer } from 'vite';
-import { CARS } from './src/data/cars.ts';
+import { CARS } from './src/data/cars.js';
 import {
   getAdminVisitorAnalytics,
-  getOrCreateUser,
   getPublicVisitorSummary,
   recordComparisonPair,
   recordPageVisit,
-} from './src/db/analytics.ts';
-import { isDatabaseConfigured } from './src/db/index.ts';
-import { requireAuth, type AuthRequest } from './src/middleware/auth.ts';
+} from './src/db/analytics.js';
+import { isDatabaseConfigured } from './src/db/index.js';
+import { authorizeAdminRequest } from './src/lib/admin-auth.js';
 
 const PORT = Number(process.env['PORT']) || 3000;
 const IS_PROD = process.env['NODE_ENV'] === 'production';
 const VALID_CAR_SLUGS = new Set(CARS.map((c) => c.slug));
 const VISITOR_ID_PATTERN = /^[a-zA-Z0-9_-]{8,64}$/;
-const OWNER_ADMIN_EMAIL = (process.env['ADMIN_EMAIL'] || 'genctekkutahya@gmail.com').toLowerCase();
 
 // Simple bounded in-memory throttle for visit/comparison pings (prevents accidental double-fire bursts)
 const recentPings = new Map<string, number>();
@@ -130,20 +128,25 @@ async function startServer() {
     }
   });
 
-  // Protected Admin Analytics Endpoint (Firebase ID Token + Verified Owner Email Check)
-  app.get('/api/admin/stats', requireAuth, async (req: AuthRequest, res) => {
+  // Protected Admin Analytics Endpoint (Admin Access Key or Firebase ID Token)
+  app.get('/api/admin/stats', async (req, res) => {
     if (!isDatabaseConfigured()) {
       res.status(503).json({ configured: false });
       return;
     }
     try {
-      const uid = req.user!.uid;
-      const email = (req.user!.email ?? '').toLowerCase();
-      const emailVerified = req.user!.email_verified === true;
-      await getOrCreateUser(uid, email);
-
-      if (!email || !emailVerified || email !== OWNER_ADMIN_EMAIL) {
-        res.status(403).json({ error: 'Bu panele yalnızca site yöneticisi erişebilir.' });
+      const authResult = await authorizeAdminRequest(
+        {
+          authorization: req.headers.authorization,
+          adminKey:
+            typeof req.headers['x-admin-key'] === 'string'
+              ? req.headers['x-admin-key']
+              : undefined,
+        },
+        req.ip || 'unknown'
+      );
+      if (!authResult.ok) {
+        res.status(authResult.status).json({ error: authResult.error });
         return;
       }
 

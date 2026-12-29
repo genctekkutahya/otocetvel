@@ -382,3 +382,14 @@ test('SEO assets (Google verification, robots.txt, sitemap.xml) are properly pla
   }
 });
 
+test('verifyAdminAccessKey uses constant-time comparison and rejects empty/wrong keys', async () => {
+  const { verifyAdminAccessKey } = await import('../lib/admin-auth.ts');
+  assert.equal(verifyAdminAccessKey('secret-123', 'secret-123'), true);
+  assert.equal(verifyAdminAccessKey('  secret-123  ', 'secret-123'), true);
+  assert.equal(verifyAdminAccessKey('wrong-key', 'secret-123'), false);
+  assert.equal(verifyAdminAccessKey('', 'secret-123'), false);
+  assert.equal(verifyAdminAccessKey(null, 'secret-123'), false);
+  assert.equal(verifyAdminAccessKey('secret-123', ''), false);
+  assert.equal(verifyAdminAccessKey('secret-123', undefined), false);
+});
+
