@@ -1,4 +1,4 @@
-const CACHE_NAME = 'oto-olcu-v8';
+const CACHE_NAME = 'otocetvel-v1';
 const CORE_ASSETS = [
   '/',
   '/index.html',

@@ -32,7 +32,7 @@ export interface VisitorStatsBarProps {
   onSelectPair: (slugA: string, slugB: string) => void;
 }
 
-const VISITOR_STORAGE_KEY = 'oto-olcu-visitor-id';
+const VISITOR_STORAGE_KEY = 'otocetvel-visitor-id';
 
 function getOrCreateVisitorId(): string {
   try {

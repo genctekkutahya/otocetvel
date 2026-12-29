@@ -63,7 +63,7 @@ export function buildComparisonPairKey(slugA: string, slugB: string): {
  * Hashes visitor identifiers with SHA-256 so raw client IDs are never persisted directly.
  */
 export function hashVisitorId(rawVisitorId: string): string {
-  return crypto.createHash('sha256').update(`oto-olcu:v1:${rawVisitorId}`).digest('hex');
+  return crypto.createHash('sha256').update(`otocetvel:v1:${rawVisitorId}`).digest('hex');
 }
 
 export async function getOrCreateUser(uid: string, email: string) {

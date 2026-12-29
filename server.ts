@@ -153,11 +153,11 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`OtoÖlçü server listening on http://0.0.0.0:${PORT}`);
+    console.log(`OtoCetvel server listening on http://0.0.0.0:${PORT}`);
   });
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start OtoÖlçü server:', err);
+  console.error('Failed to start OtoCetvel server:', err);
   process.exit(1);
 });

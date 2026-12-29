@@ -23,7 +23,7 @@ import { DiffSummaryCards } from './components/DiffSummaryCards';
 import { VisitorStatsBar } from './components/VisitorStatsBar';
 import { OfflineIndicator } from './components/PWAInstallButton';
 
-const INTRO_HIDDEN_STORAGE_KEY = 'oto-olcu-intro-hidden';
+const INTRO_HIDDEN_STORAGE_KEY = 'otocetvel-intro-hidden';
 
 function getInitialIntroHidden(): boolean {
   if (typeof window === 'undefined') return false;

@@ -1,5 +1,5 @@
 /**
- * Pure coordinate & scan-line calculation helpers for the OtoÖlçü X-Ray intro showcase.
+ * Pure coordinate & scan-line calculation helpers for the OtoCetvel X-Ray intro showcase.
  * Keeps pixel-to-millimeter mapping deterministic and testable.
  */
 

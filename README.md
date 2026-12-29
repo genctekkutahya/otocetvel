@@ -1,19 +1,31 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# OtoCetvel — Görsel Araç Boyut Karşılaştırma
 
-# Run and deploy your AI Studio app
+Türkiye pazarına özel, **1:1 milimetre** hassasiyetinde görsel araç boyut, kaldırım yüksekliği, bagaj valiz kapasitesi ve garaj park yeri karşılaştırma uygulaması.
 
-This contains everything you need to run your app locally.
-https://ai.studio/apps/c428996b-e242-4fb5-9cbb-2c5cdfca6d5c
+- **Canlı Uygulama:** https://otocetvel.vercel.app
+- **GitHub Deposu:** https://github.com/genctekkutahya/otocetvel
 
-## Run Locally
+## Özellikler
 
-**Prerequisites:**  Node.js
+- **1:1 mm Teknik Çizim Karşılaştırması:** Yandan, önden ve üstten görünümlerde araçları üst üste veya yan yana bindirerek milimetre hassasiyetinde kıyaslama
+- **Garaj ve Kapı Açılma Testi:** Dar apartman, standart İSPARK/AVM ve özel garaj ölçülerinde ayna açık/katlı park ve sürücü kapısı açılma mesafesi analizi
+- **15 cm Kaldırım & Boy Referansı:** Yerden yükseklik kaldırım risk analizi ve ayarlanabilir insan silüeti karşılaştırması
+- **Gerçek Araç Fotoğrafları:** Yan yana ve kaydırmalı (bölünmüş) gerçek fotoğraf kıyaslaması
+- **1200×675 Teknik Pafta Çıktısı:** Aktif karşılaştırmayı yüksek çözünürlüklü PNG olarak indirme ve paylaşma
 
+## Yerel Kurulum
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+**Gereksinimler:** Node.js 20+
+
+```bash
+npm install
+npm run dev
+```
+
+## Doğrulama ve Derleme
+
+```bash
+node --import tsx --test src/utils/calculations.test.ts
+npm run lint
+npm run build
+```
