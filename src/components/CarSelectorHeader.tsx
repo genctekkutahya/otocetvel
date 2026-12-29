@@ -70,10 +70,34 @@ export const CarSelectorHeader: React.FC<CarSelectorHeaderProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-30 bg-[#F4F1EA]/95 backdrop-blur-md border-b border-[#DCD5C9]">
-        <div className="max-w-5xl mx-auto px-3.5 sm:px-6 py-2.5 flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-5">
-          {/* Brand Logo (OtoCetvel) */}
-          <div className="flex items-center justify-between md:block shrink-0">
+      {/* Mobile Brand Masthead (Scrolls naturally away so sticky chrome stays slim on phones) */}
+      <div className="md:hidden bg-white border-b border-[#ECEFF3]">
+        <div className="px-4 py-2 flex items-center justify-between gap-3">
+          <a
+            href="/"
+            onClick={(e) => e.preventDefault()}
+            aria-label="OtoCetvel by İsmail AKPINAR Ana Sayfa"
+            className="inline-flex flex-col items-end shrink-0"
+          >
+            <img
+              src="/otocetvel-logo.png"
+              alt="OtoCetvel"
+              className="h-6 w-auto object-contain select-none"
+              draggable={false}
+            />
+            <span className="font-signature italic font-semibold text-[11.5px] leading-none tracking-[0.03em] text-[#3F4552] mt-0.5 pr-0.5 select-none">
+              <span className="font-medium text-[#717887]">by</span>{' '}İsmail AKPINAR
+            </span>
+          </a>
+          <PWAInstallButton />
+        </div>
+      </div>
+
+      {/* Sticky Header: Desktop Full Bar + Mobile Slim 1-Row Dual Car Switcher */}
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E4E7EC]">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 py-2 md:py-2.5 flex items-center justify-between gap-2 md:gap-6">
+          {/* Desktop Brand Logo (OtoCetvel + Studio Signature) */}
+          <div className="hidden md:block shrink-0">
             <a
               href="/"
               onClick={(e) => e.preventDefault()}
@@ -83,30 +107,27 @@ export const CarSelectorHeader: React.FC<CarSelectorHeaderProps> = ({
               <img
                 src="/otocetvel-logo.png"
                 alt="OtoCetvel"
-                className="h-6 sm:h-7 md:h-7 w-auto object-contain select-none"
+                className="h-7 w-auto object-contain select-none"
                 draggable={false}
               />
-              <span className="font-signature italic font-semibold text-[12px] sm:text-[13px] leading-none tracking-[0.03em] text-[#44403C] mt-0.5 pr-0.5 select-none">
-                <span className="font-medium text-[#78716C]">by</span>{' '}İsmail AKPINAR
+              <span className="font-signature italic font-semibold text-[13px] leading-none tracking-[0.03em] text-[#3F4552] mt-0.5 pr-0.5 select-none">
+                <span className="font-medium text-[#717887]">by</span>{' '}İsmail AKPINAR
               </span>
             </a>
-            <div className="md:hidden">
-              <PWAInstallButton />
-            </div>
           </div>
 
           {/* Dual Vehicle Selector Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2 flex-1 md:flex-initial md:min-w-[460px] lg:min-w-[540px]">
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-1 md:flex-initial md:min-w-[480px] lg:min-w-[560px]">
             {/* Vehicle A Button */}
             <button
               type="button"
               onClick={() => setActiveTarget('a')}
               aria-label={`Araç A seç: ${carA.brand} ${carA.model}`}
-              className="flex-1 min-w-0 min-h-[42px] px-3 py-1.5 rounded-lg bg-[#FAF8F4] hover:bg-white border border-[#D6CFC2] hover:border-[#1E3A8A]/50 flex items-center justify-between gap-1.5 transition-colors text-left cursor-pointer"
+              className="flex-1 min-w-0 min-h-[44px] md:min-h-[42px] px-2.5 sm:px-3 py-1.5 rounded-[5px] md:rounded-[4px] bg-[#F5F6F8] hover:bg-white active:bg-[#EAEDF2] border border-[#E4E7EC] hover:border-[#0057FF] flex items-center justify-between gap-1.5 transition-colors text-left cursor-pointer"
             >
               <span className="flex items-center gap-2 min-w-0">
                 <span
-                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                  className="w-2 h-6 sm:h-2 rounded-[2px] shrink-0"
                   style={{ backgroundColor: COLOR_A }}
                   aria-hidden="true"
                 />
@@ -114,14 +135,22 @@ export const CarSelectorHeader: React.FC<CarSelectorHeaderProps> = ({
                   <img
                     src={carA.assets.photo}
                     alt=""
-                    className="hidden sm:block w-9 h-6 rounded object-cover border border-[#E4DDD0] shrink-0"
+                    className="hidden sm:block w-9 h-6 rounded-[2px] object-cover border border-[#E4E7EC] shrink-0"
                   />
                 )}
-                <span className="truncate text-xs sm:text-sm font-semibold text-[#1C1917]">
-                  {carA.brand} {carA.model}
+                <span className="min-w-0">
+                  <span className="sm:hidden block text-[10px] leading-none text-[#717887] font-medium truncate">
+                    {carA.brand}
+                  </span>
+                  <span className="sm:hidden block text-xs leading-tight font-bold text-[#0F1115] truncate mt-0.5">
+                    {carA.model}
+                  </span>
+                  <span className="hidden sm:block truncate text-sm font-semibold text-[#0F1115]">
+                    {carA.brand} {carA.model}
+                  </span>
                 </span>
               </span>
-              <ChevronDown className="w-3.5 h-3.5 text-[#78716C] shrink-0" aria-hidden="true" />
+              <ChevronDown className="w-3.5 h-3.5 text-[#717887] shrink-0" aria-hidden="true" />
             </button>
 
             {/* Swap Button */}
@@ -130,7 +159,7 @@ export const CarSelectorHeader: React.FC<CarSelectorHeaderProps> = ({
               onClick={onSwapCars}
               aria-label="Araçları Yer Değiştir"
               title="Yer Değiştir"
-              className="min-h-[42px] min-w-[42px] rounded-lg bg-[#FAF8F4] hover:bg-[#EDE8DF] border border-[#D6CFC2] flex items-center justify-center text-[#57534E] hover:text-[#1C1917] transition-colors shrink-0 cursor-pointer"
+              className="min-h-[44px] min-w-[44px] md:min-h-[42px] md:min-w-[42px] rounded-[5px] md:rounded-[4px] bg-white hover:bg-[#0F1115] active:bg-[#F5F6F8] border border-[#E4E7EC] hover:border-[#0F1115] flex items-center justify-center text-[#525866] hover:text-white transition-colors shrink-0 cursor-pointer"
             >
               <ArrowLeftRight className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -140,11 +169,11 @@ export const CarSelectorHeader: React.FC<CarSelectorHeaderProps> = ({
               type="button"
               onClick={() => setActiveTarget('b')}
               aria-label={`Araç B seç: ${carB.brand} ${carB.model}`}
-              className="flex-1 min-w-0 min-h-[42px] px-3 py-1.5 rounded-lg bg-[#FAF8F4] hover:bg-white border border-[#D6CFC2] hover:border-[#B84326]/50 flex items-center justify-between gap-1.5 transition-colors text-left cursor-pointer"
+              className="flex-1 min-w-0 min-h-[44px] md:min-h-[42px] px-2.5 sm:px-3 py-1.5 rounded-[5px] md:rounded-[4px] bg-[#F5F6F8] hover:bg-white active:bg-[#EAEDF2] border border-[#E4E7EC] hover:border-[#FF4D00] flex items-center justify-between gap-1.5 transition-colors text-left cursor-pointer"
             >
               <span className="flex items-center gap-2 min-w-0">
                 <span
-                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                  className="w-2 h-6 sm:h-2 rounded-[2px] shrink-0"
                   style={{ backgroundColor: COLOR_B }}
                   aria-hidden="true"
                 />
@@ -152,19 +181,27 @@ export const CarSelectorHeader: React.FC<CarSelectorHeaderProps> = ({
                   <img
                     src={carB.assets.photo}
                     alt=""
-                    className="hidden sm:block w-9 h-6 rounded object-cover border border-[#E4DDD0] shrink-0"
+                    className="hidden sm:block w-9 h-6 rounded-[2px] object-cover border border-[#E4E7EC] shrink-0"
                   />
                 )}
-                <span className="truncate text-xs sm:text-sm font-semibold text-[#1C1917]">
-                  {carB.brand} {carB.model}
+                <span className="min-w-0">
+                  <span className="sm:hidden block text-[10px] leading-none text-[#717887] font-medium truncate">
+                    {carB.brand}
+                  </span>
+                  <span className="sm:hidden block text-xs leading-tight font-bold text-[#0F1115] truncate mt-0.5">
+                    {carB.model}
+                  </span>
+                  <span className="hidden sm:block truncate text-sm font-semibold text-[#0F1115]">
+                    {carB.brand} {carB.model}
+                  </span>
                 </span>
               </span>
-              <ChevronDown className="w-3.5 h-3.5 text-[#78716C] shrink-0" aria-hidden="true" />
+              <ChevronDown className="w-3.5 h-3.5 text-[#717887] shrink-0" aria-hidden="true" />
             </button>
           </div>
 
-          {/* Right slot: Optional PWA install trigger */}
-          <div className="hidden sm:flex items-center shrink-0">
+          {/* Right slot: Desktop PWA install trigger */}
+          <div className="hidden md:flex items-center shrink-0">
             <PWAInstallButton />
           </div>
         </div>
@@ -176,21 +213,26 @@ export const CarSelectorHeader: React.FC<CarSelectorHeaderProps> = ({
           role="dialog"
           aria-modal="true"
           aria-labelledby="car-search-modal-title"
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1C1917]/45 backdrop-blur-xs sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0F1115]/50 backdrop-blur-xs sm:p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) setActiveTarget(null);
           }}
         >
-          <div className="w-full sm:max-w-lg rounded-t-2xl sm:rounded-xl bg-[#FAF8F4] border border-[#D6CFC2] shadow-2xl overflow-hidden flex flex-col max-h-[85dvh]">
+          <div className="w-full sm:max-w-lg rounded-t-2xl sm:rounded-[8px] bg-white border border-[#D5DBE3] shadow-2xl overflow-hidden flex flex-col max-h-[88dvh] pb-[env(safe-area-inset-bottom)]">
+            {/* Mobile Drag Handle */}
+            <div className="sm:hidden pt-2.5 pb-1 flex justify-center">
+              <span className="w-10 h-1 rounded-full bg-[#D5DBE3]" aria-hidden="true" />
+            </div>
+
             {/* Modal Header */}
-            <div className="px-4 sm:px-5 pt-4 pb-3 border-b border-[#E4DDD0] flex items-center justify-between gap-3">
+            <div className="px-4 sm:px-5 pt-2 sm:pt-4 pb-3 border-b border-[#E4E7EC] flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <span
-                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                  className="w-2.5 h-2.5 rounded-[2px] shrink-0"
                   style={{ backgroundColor: activeTarget === 'a' ? COLOR_A : COLOR_B }}
                   aria-hidden="true"
                 />
-                <h2 id="car-search-modal-title" className="text-base font-semibold text-[#1C1917]">
+                <h2 id="car-search-modal-title" className="text-base font-bold text-[#0F1115]">
                   {activeTarget === 'a' ? 'Araç A Seçimi' : 'Araç B Seçimi'}
                 </h2>
               </div>
@@ -198,17 +240,17 @@ export const CarSelectorHeader: React.FC<CarSelectorHeaderProps> = ({
                 type="button"
                 onClick={() => setActiveTarget(null)}
                 aria-label="Arama penceresini kapat"
-                className="min-h-[40px] min-w-[40px] rounded-lg flex items-center justify-center text-[#57534E] hover:text-[#1C1917] hover:bg-[#EDE8DF] transition-colors cursor-pointer"
+                className="min-h-[44px] min-w-[44px] rounded-[6px] flex items-center justify-center text-[#525866] hover:text-[#0F1115] hover:bg-[#F5F6F8] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Search Input + Body Type Filter */}
-            <div className="p-4 border-b border-[#E4DDD0] bg-[#F4F1EA] space-y-2.5">
+            <div className="p-3.5 sm:p-4 border-b border-[#E4E7EC] bg-[#F5F6F8] space-y-2.5">
               <div className="relative">
                 <Search
-                  className="w-4 h-4 text-[#78716C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  className="w-4 h-4 text-[#717887] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                   aria-hidden="true"
                 />
                 <input
@@ -216,16 +258,16 @@ export const CarSelectorHeader: React.FC<CarSelectorHeaderProps> = ({
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Araç Ara... (ör. Corolla, Tesla, Duster, Togg, Golf)"
+                  placeholder="Araç Ara... (ör. Corolla, Tesla, Duster, Togg)"
                   aria-label="Araç Ara"
-                  className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-lg bg-[#FAF8F4] border border-[#D6CFC2] focus:border-[#1E3A8A] focus:outline-none text-sm text-[#1C1917] placeholder:text-[#A8A29E]"
+                  className="w-full min-h-[46px] pl-10 pr-4 py-2 rounded-[6px] sm:rounded-[4px] bg-white border border-[#D5DBE3] focus:border-[#0057FF] focus:outline-none text-base sm:text-sm text-[#0F1115] placeholder:text-[#8E96A5]"
                 />
               </div>
 
               <div
                 role="group"
                 aria-label="Kasa Tipi Filtresi"
-                className="flex flex-wrap items-center gap-1.5"
+                className="flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 pb-0.5 sm:pb-0"
               >
                 {(
                   [
@@ -243,10 +285,10 @@ export const CarSelectorHeader: React.FC<CarSelectorHeaderProps> = ({
                       type="button"
                       aria-pressed={active}
                       onClick={() => setBodyFilter(item.id)}
-                      className={`min-h-[30px] px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
+                      className={`min-h-[36px] sm:min-h-[30px] px-3 sm:px-2.5 py-1 rounded-[5px] sm:rounded-[4px] text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         active
-                          ? 'bg-[#1E3A8A] border-[#1E3A8A] text-[#FAF8F4]'
-                          : 'bg-[#FAF8F4] border-[#D6CFC2] text-[#57534E] hover:text-[#1C1917] hover:border-[#A8A29E]'
+                          ? 'bg-[#0F1115] border-[#0F1115] text-white'
+                          : 'bg-white border-[#D5DBE3] text-[#525866] hover:text-[#0F1115] hover:border-[#0F1115]'
                       }`}
                     >
                       {item.label}
@@ -257,13 +299,13 @@ export const CarSelectorHeader: React.FC<CarSelectorHeaderProps> = ({
             </div>
 
             {/* Results List */}
-            <div className="overflow-y-auto divide-y divide-[#EAE4D9]">
+            <div className="overflow-y-auto divide-y divide-[#ECEFF3]">
               {filteredCars.length === 0 ? (
                 <div className="px-5 py-10 text-center space-y-1.5">
-                  <p className="text-sm font-medium text-[#44403C]">
+                  <p className="text-sm font-medium text-[#0F1115]">
                     “{query}” için eşleşen araç bulunamadı.
                   </p>
-                  <p className="text-xs text-[#78716C]">
+                  <p className="text-xs text-[#717887]">
                     Marka, model, segment veya takma ad (ör. tipo, yerli, clio) ile deneyin.
                   </p>
                 </div>
@@ -277,12 +319,12 @@ export const CarSelectorHeader: React.FC<CarSelectorHeaderProps> = ({
                       onClick={() => handleChoose(car)}
                       className={`w-full px-4 sm:px-5 py-3 min-h-[64px] flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-[#1E3A8A]/[0.06]'
-                          : 'hover:bg-[#F4F1EA] active:bg-[#EDE8DF]'
+                          ? 'bg-[#0057FF]/[0.05]'
+                          : 'hover:bg-[#F5F6F8] active:bg-[#ECEFF3]'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-14 h-9 rounded-md overflow-hidden bg-white border border-[#E4DDD0] flex items-center justify-center shrink-0">
+                        <div className="w-14 h-9 rounded-[4px] overflow-hidden bg-white border border-[#E4E7EC] flex items-center justify-center shrink-0">
                           {car.assets.photo ? (
                             <img
                               src={car.assets.photo}
@@ -291,20 +333,20 @@ export const CarSelectorHeader: React.FC<CarSelectorHeaderProps> = ({
                               className="w-full h-full object-cover"
                             />
                           ) : (
-                            <CarFront className="w-4 h-4 text-[#A8A29E]" aria-hidden="true" />
+                            <CarFront className="w-4 h-4 text-[#8E96A5]" aria-hidden="true" />
                           )}
                         </div>
                         <div className="min-w-0 space-y-0.5">
                           <div className="flex items-center gap-2">
-                            <span className="text-sm sm:text-base font-semibold text-[#1C1917] truncate">
+                            <span className="text-sm sm:text-base font-semibold text-[#0F1115] truncate">
                               {car.brand} {car.model}
                             </span>
                             {isSelected && (
-                              <Check className="w-4 h-4 text-[#1E3A8A] shrink-0" aria-hidden="true" />
+                              <Check className="w-4 h-4 text-[#0057FF] shrink-0" aria-hidden="true" />
                             )}
                           </div>
-                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#78716C]">
-                            <span className="font-medium text-[#57534E]">{car.segment}</span>
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#717887]">
+                            <span className="font-medium text-[#525866]">{car.segment}</span>
                             <span aria-hidden="true">·</span>
                             <span className="font-mono tabular-nums">{car.years}</span>
                             <span aria-hidden="true">·</span>
@@ -314,10 +356,10 @@ export const CarSelectorHeader: React.FC<CarSelectorHeaderProps> = ({
                       </div>
 
                       <div className="text-right shrink-0 font-mono tabular-nums">
-                        <div className="text-sm font-semibold text-[#1C1917]">
+                        <div className="text-sm font-semibold text-[#0F1115]">
                           {formatCm(car.dimensions.length_mm)}
                         </div>
-                        <div className="text-[11px] text-[#78716C]">
+                        <div className="text-[11px] text-[#717887]">
                           {car.dimensions.length_mm} mm
                         </div>
                       </div>

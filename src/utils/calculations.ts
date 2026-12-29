@@ -1,14 +1,11 @@
 import type {
   Car,
-  CurbEvaluation,
   GarageClearanceResult,
   GarageFitStatus,
-  RampBreakoverEvaluation,
   SideAlignment,
   ViewMode,
 } from '../types/car';
 
-export const CURB_HEIGHT_MM = 150;
 export const RIGHT_WALL_GAP_MM = 150;
 export const DEFAULT_GARAGE_WIDTH_CM = 240;
 export const DEFAULT_GARAGE_LENGTH_CM = 500;
@@ -83,39 +80,6 @@ export function filterCars(cars: Car[], query: string): Car[] {
     );
     return tokens.every((token) => haystack.includes(token));
   });
-}
-
-/**
- * Evaluates a vehicle's ground clearance against the 150 mm Turkish curb/speedbump reference.
- */
-export function evaluateCurbClearance(groundClearanceMm: number): CurbEvaluation {
-  const deltaMm = groundClearanceMm - CURB_HEIGHT_MM;
-  if (groundClearanceMm < CURB_HEIGHT_MM) {
-    return { status: 'risk', label: 'Sürtme Riski', deltaMm };
-  }
-  if (groundClearanceMm <= CURB_HEIGHT_MM + 10) {
-    return { status: 'borderline', label: 'Sınırda', deltaMm };
-  }
-  return { status: 'comfortable', label: 'Rahat', deltaMm };
-}
-
-/**
- * Evaluates geometric ramp breakover angle (karın açısı) from ground clearance and wheelbase:
- * theta = 2 * atan(2 * GC / WB) in degrees.
- */
-export function evaluateRampBreakover(
-  groundClearanceMm: number,
-  wheelbaseMm: number
-): RampBreakoverEvaluation {
-  const rad = 2 * Math.atan((2 * groundClearanceMm) / Math.max(1, wheelbaseMm));
-  const angleDeg = Math.round(((rad * 180) / Math.PI) * 10) / 10;
-  if (angleDeg < 12.0) {
-    return { angleDeg, status: 'risk', label: 'Rampa Dikkat' };
-  }
-  if (angleDeg <= 14.0) {
-    return { angleDeg, status: 'borderline', label: 'Normal' };
-  }
-  return { angleDeg, status: 'comfortable', label: 'Avantajlı' };
 }
 
 /**

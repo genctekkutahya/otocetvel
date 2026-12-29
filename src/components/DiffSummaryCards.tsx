@@ -33,12 +33,7 @@ const SuitcaseIcon: React.FC<{ variant: 'large' | 'cabin'; color: string }> = ({
 }) => {
   if (variant === 'large') {
     return (
-      <svg
-        className="w-6 h-8 shrink-0"
-        viewBox="0 0 28 36"
-        fill="none"
-        aria-hidden="true"
-      >
+      <svg className="w-6 h-8 shrink-0" viewBox="0 0 28 36" fill="none" aria-hidden="true">
         <path
           d="M10 7V4.5C10 3.67 10.67 3 11.5 3H16.5C17.33 3 18 3.67 18 4.5V7"
           stroke={color}
@@ -50,9 +45,9 @@ const SuitcaseIcon: React.FC<{ variant: 'large' | 'cabin'; color: string }> = ({
           y="7.5"
           width="21"
           height="24.5"
-          rx="3.5"
+          rx="3"
           fill={color}
-          fillOpacity="0.12"
+          fillOpacity="0.1"
           stroke={color}
           strokeWidth="1.6"
         />
@@ -65,12 +60,7 @@ const SuitcaseIcon: React.FC<{ variant: 'large' | 'cabin'; color: string }> = ({
   }
 
   return (
-    <svg
-      className="w-5 h-6 shrink-0"
-      viewBox="0 0 22 30"
-      fill="none"
-      aria-hidden="true"
-    >
+    <svg className="w-5 h-6 shrink-0" viewBox="0 0 22 30" fill="none" aria-hidden="true">
       <path
         d="M8 6V3.8C8 3.36 8.36 3 8.8 3H13.2C13.64 3 14 3.36 14 3.8V6"
         stroke={color}
@@ -82,9 +72,9 @@ const SuitcaseIcon: React.FC<{ variant: 'large' | 'cabin'; color: string }> = ({
         y="6.5"
         width="16"
         height="19.5"
-        rx="3"
+        rx="2.5"
         fill={color}
-        fillOpacity="0.11"
+        fillOpacity="0.09"
         stroke={color}
         strokeWidth="1.5"
       />
@@ -185,65 +175,73 @@ export const DiffSummaryCards: React.FC<DiffSummaryCardsProps> = ({ carA, carB }
   const maxTrunk = Math.max(pA.trunk_liters, pB.trunk_liters, 600);
 
   return (
-    <section aria-labelledby="diff-cards-heading" className="space-y-3">
+    <section
+      id="metrics-section"
+      aria-labelledby="diff-cards-heading"
+      className="scroll-mt-16 md:scroll-mt-24 space-y-3.5"
+    >
       {/* Unboxed Editorial Section Header */}
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2
           id="diff-cards-heading"
-          className="text-base sm:text-lg font-semibold tracking-tight text-[#1C1917]"
+          className="text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#0F1115]"
         >
           Teknik Ölçü Cetveli
         </h2>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#57534E]">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525866]">
           <span className="inline-flex items-center gap-1.5">
             <span
-              className="w-2 h-2 rounded-full shrink-0"
+              className="w-2 h-2 rounded-[2px] shrink-0"
               style={{ backgroundColor: COLOR_A }}
               aria-hidden="true"
             />
-            <span className="font-medium text-[#1C1917]">{carA.brand} {carA.model}</span>
+            <span className="font-medium text-[#0F1115]">
+              {carA.brand} {carA.model}
+            </span>
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span
-              className="w-2 h-2 rounded-full shrink-0"
+              className="w-2 h-2 rounded-[2px] shrink-0"
               style={{ backgroundColor: COLOR_B }}
               aria-hidden="true"
             />
-            <span className="font-medium text-[#1C1917]">{carB.brand} {carB.model}</span>
+            <span className="font-medium text-[#0F1115]">
+              {carB.brand} {carB.model}
+            </span>
           </span>
         </div>
       </div>
 
-      {/* Single Unified Architectural Comparison Ruler / Ledger */}
-      <div className="rounded-xl bg-[#FAF8F4] border border-[#D6CFC2] overflow-hidden">
+      {/* Swiss Studio Metric Ledger */}
+      <div className="rounded-[6px] bg-white border border-[#E4E7EC] overflow-hidden">
         {/* Column Header Bar */}
-        <div className="hidden sm:grid sm:grid-cols-12 items-center gap-4 px-5 py-2.5 bg-[#EFECE3]/75 border-b border-[#DCD5C9] text-[11px] font-medium uppercase tracking-wider text-[#78716C]">
+        <div className="hidden sm:grid sm:grid-cols-12 items-center gap-4 px-5 py-2.5 bg-[#F5F6F8] border-b border-[#E4E7EC] text-[11px] font-mono text-[#717887]">
           <span className="col-span-3">Ölçü Kalemi</span>
           <span className="col-span-7">Oransal Karşılaştırma</span>
           <span className="col-span-2 text-right">Fark (B − A)</span>
         </div>
 
         {/* 7 Unified Ruler Rows */}
-        <div className="divide-y divide-[#E7E1D6]">
+        <div className="divide-y divide-[#ECEFF3]">
           {metrics.map((m) => {
             const pctA = Math.max(8, Math.min(100, (m.valA / m.maxScale) * 100));
             const pctB = Math.max(8, Math.min(100, (m.valB / m.maxScale) * 100));
 
             const diffColor =
               m.diffNumber === 0
-                ? 'text-[#78716C]'
+                ? 'text-[#717887]'
                 : m.diffNumber > 0
-                  ? 'text-[#B84326]'
-                  : 'text-[#1E3A8A]';
+                  ? 'text-[#FF4D00]'
+                  : 'text-[#0057FF]';
 
             return (
               <div
                 key={m.id}
-                className="px-4 sm:px-5 py-3 sm:py-3.5 grid grid-cols-1 sm:grid-cols-12 items-center gap-2 sm:gap-4 hover:bg-[#F4F1EA]/55 transition-colors"
+                className="px-4 sm:px-5 py-3 sm:py-3.5 grid grid-cols-1 sm:grid-cols-12 items-center gap-2 sm:gap-4 hover:bg-[#F8F9FB] transition-colors"
               >
                 {/* Metric Name + Mobile Delta */}
                 <div className="sm:col-span-3 flex items-baseline justify-between gap-2">
-                  <span className="text-xs sm:text-sm font-medium text-[#1C1917]">
+                  <span className="text-xs sm:text-sm font-medium text-[#0F1115]">
                     {m.label}
                   </span>
                   <span
@@ -258,17 +256,17 @@ export const DiffSummaryCards: React.FC<DiffSummaryCardsProps> = ({ carA, carB }
                   {/* Car A Line */}
                   <div className="flex items-center gap-2.5">
                     <span
-                      className="w-1.5 h-1.5 rounded-full shrink-0"
+                      className="w-1.5 h-1.5 rounded-[1px] shrink-0"
                       style={{ backgroundColor: COLOR_A }}
                       aria-hidden="true"
                     />
-                    <div className="flex-1 h-1.5 rounded-full bg-[#EAE4D9] overflow-hidden">
+                    <div className="flex-1 h-1.5 rounded-full bg-[#ECEFF3] overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all duration-300"
                         style={{ width: `${pctA}%`, backgroundColor: COLOR_A }}
                       />
                     </div>
-                    <span className="w-[74px] text-right font-mono tabular-nums text-xs font-semibold text-[#1E3A8A] whitespace-nowrap shrink-0">
+                    <span className="w-[74px] text-right font-mono tabular-nums text-xs font-semibold text-[#0057FF] whitespace-nowrap shrink-0">
                       {m.formattedA}
                     </span>
                   </div>
@@ -276,17 +274,17 @@ export const DiffSummaryCards: React.FC<DiffSummaryCardsProps> = ({ carA, carB }
                   {/* Car B Line */}
                   <div className="flex items-center gap-2.5">
                     <span
-                      className="w-1.5 h-1.5 rounded-full shrink-0"
+                      className="w-1.5 h-1.5 rounded-[1px] shrink-0"
                       style={{ backgroundColor: COLOR_B }}
                       aria-hidden="true"
                     />
-                    <div className="flex-1 h-1.5 rounded-full bg-[#EAE4D9] overflow-hidden">
+                    <div className="flex-1 h-1.5 rounded-full bg-[#ECEFF3] overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all duration-300"
                         style={{ width: `${pctB}%`, backgroundColor: COLOR_B }}
                       />
                     </div>
-                    <span className="w-[74px] text-right font-mono tabular-nums text-xs font-semibold text-[#B84326] whitespace-nowrap shrink-0">
+                    <span className="w-[74px] text-right font-mono tabular-nums text-xs font-semibold text-[#FF4D00] whitespace-nowrap shrink-0">
                       {m.formattedB}
                     </span>
                   </div>
@@ -306,67 +304,61 @@ export const DiffSummaryCards: React.FC<DiffSummaryCardsProps> = ({ carA, carB }
         </div>
 
         {/* Integrated Trunk Volume & Suitcase Capacity Strip */}
-        <div
-          aria-labelledby="trunk-card-heading"
-          className="border-t border-[#D6CFC2] bg-[#F4F1EA]/40"
-        >
-          <div className="px-4 sm:px-5 py-3 border-b border-[#E7E1D6] space-y-0.5">
+        <div aria-labelledby="trunk-card-heading" className="border-t border-[#E4E7EC] bg-[#F5F6F8]">
+          <div className="px-4 sm:px-5 py-3 border-b border-[#E4E7EC] space-y-0.5">
             <div className="flex items-baseline justify-between gap-2">
-              <h3
-                id="trunk-card-heading"
-                className="text-sm font-semibold text-[#1C1917]"
-              >
+              <h3 id="trunk-card-heading" className="text-sm font-bold text-[#0F1115]">
                 Bagaj Hacmi &amp; Valiz Kapasitesi
               </h3>
               <span
                 className={`font-mono tabular-nums text-xs sm:text-sm font-semibold whitespace-nowrap ${
                   trunkDiff === 0
-                    ? 'text-[#78716C]'
+                    ? 'text-[#717887]'
                     : trunkDiff > 0
-                      ? 'text-[#B84326]'
-                      : 'text-[#1E3A8A]'
+                      ? 'text-[#FF4D00]'
+                      : 'text-[#0057FF]'
                 }`}
               >
                 {formatDiffLiters(trunkDiff)}
               </span>
             </div>
-            <p className="text-xs text-[#78716C]">
+            <p className="text-xs text-[#525866]">
               Tatil ve günlük kullanım için tahmini büyük boy ve kabin boy valiz yerleşimi
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#E7E1D6]">
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#E4E7EC]">
             {[
               { car: carA, color: COLOR_A, pct: (pA.trunk_liters / maxTrunk) * 100 },
               { car: carB, color: COLOR_B, pct: (pB.trunk_liters / maxTrunk) * 100 },
             ].map(({ car, color, pct }) => (
-              <div key={car.id} className="px-4 sm:px-5 py-3.5 space-y-2.5 bg-[#FAF8F4]">
+              <div key={car.id} className="px-4 sm:px-5 py-3.5 space-y-2.5 bg-white">
                 <div className="flex items-baseline justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <span
-                      className="w-2 h-2 rounded-full shrink-0"
+                      className="w-2 h-2 rounded-[2px] shrink-0"
                       style={{ backgroundColor: color }}
                       aria-hidden="true"
                     />
-                    <span className="text-xs sm:text-sm font-semibold text-[#1C1917] truncate">
+                    <span className="text-xs sm:text-sm font-semibold text-[#0F1115] truncate">
                       {car.brand} {car.model}
                     </span>
                   </div>
                   <div className="flex items-baseline gap-2 shrink-0">
                     {car.practical.frunk_liters ? (
-                      <span className="px-1.5 py-0.5 rounded bg-[#1E3A8A]/10 border border-[#1E3A8A]/25 font-mono text-[10px] font-semibold text-[#1E3A8A] whitespace-nowrap">
+                      <span className="px-1.5 py-0.5 rounded-[3px] bg-[#0057FF]/8 border border-[#0057FF]/25 font-mono text-[10px] font-semibold text-[#0057FF] whitespace-nowrap">
                         +{car.practical.frunk_liters} L Ön Bagaj
                       </span>
                     ) : null}
-                    <span className="font-mono tabular-nums text-base sm:text-lg font-bold text-[#1C1917] whitespace-nowrap">
+                    <span className="font-mono tabular-nums text-base sm:text-lg font-bold text-[#0F1115] whitespace-nowrap">
                       {car.practical.trunk_liters}{' '}
-                      <span className="text-xs font-medium text-[#78716C]">L</span>
+                      <span className="text-xs font-medium text-[#717887]">L</span>
                     </span>
                   </div>
                 </div>
 
-                {/* Volume Proportional Ink Bar */}
-                <div className="h-1.5 rounded-full bg-[#EAE4D9] overflow-hidden">
+                {/* Volume Proportional Bar */}
+                <div className="h-1.5 rounded-full bg-[#ECEFF3] overflow-hidden">
                   <div
                     className="h-full rounded-full transition-all duration-300"
                     style={{ width: `${Math.max(10, Math.min(100, pct))}%`, backgroundColor: color }}
@@ -388,9 +380,9 @@ export const DiffSummaryCards: React.FC<DiffSummaryCardsProps> = ({ carA, carB }
                     ))}
                   </div>
 
-                  <div className="text-xs text-[#57534E] font-mono tabular-nums">
+                  <div className="text-xs text-[#525866] font-mono tabular-nums">
                     <span>{car.practical.large_suitcases} Büyük Valiz</span>
-                    <span className="text-[#A8A29E] mx-1.5" aria-hidden="true">
+                    <span className="text-[#CBD2DC] mx-1.5" aria-hidden="true">
                       ·
                     </span>
                     <span>{car.practical.cabin_suitcases} Kabin Valizi</span>
@@ -398,7 +390,7 @@ export const DiffSummaryCards: React.FC<DiffSummaryCardsProps> = ({ carA, carB }
                 </div>
 
                 {car.practical.trunk_note && (
-                  <p className="text-[11px] text-[#78716C] leading-snug pt-0.5">
+                  <p className="text-[11px] text-[#717887] leading-snug pt-0.5">
                     {car.practical.trunk_note}
                   </p>
                 )}

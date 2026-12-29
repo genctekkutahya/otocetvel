@@ -48,12 +48,12 @@ export async function generateComparisonPngBlob({
     throw new Error('Canvas 2D bağlamı oluşturulamadı.');
   }
 
-  // 1. Warm Archival Paper Canvas
-  ctx.fillStyle = '#F4F1EA';
+  // 1. Crisp Swiss Studio White Canvas
+  ctx.fillStyle = '#FFFFFF';
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
-  // Subtle background millimeter paper grid
-  ctx.strokeStyle = 'rgba(210, 201, 185, 0.45)';
+  // Subtle background engineering millimeter grid
+  ctx.strokeStyle = 'rgba(213, 219, 227, 0.45)';
   ctx.lineWidth = 1;
   for (let x = 0; x <= WIDTH; x += 40) {
     ctx.beginPath();
@@ -69,45 +69,41 @@ export async function generateComparisonPngBlob({
   }
 
   // 2. Top Header Strip
-  ctx.fillStyle = '#FAF8F4';
+  ctx.fillStyle = '#F8F9FB';
   ctx.fillRect(0, 0, WIDTH, 92);
-  ctx.strokeStyle = '#DCD5C9';
+  ctx.strokeStyle = '#E4E7EC';
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(0, 92);
   ctx.lineTo(WIDTH, 92);
   ctx.stroke();
 
-  // Vehicle A Title (Deep Architectural Navy Ink)
-  ctx.fillStyle = '#1E3A8A';
-  ctx.beginPath();
-  ctx.arc(44, 46, 7, 0, Math.PI * 2);
-  ctx.fill();
+  // Vehicle A Title (Cobalt Blue)
+  ctx.fillStyle = '#0057FF';
+  ctx.fillRect(38, 39, 13, 13);
 
-  ctx.font = '700 24px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillStyle = '#1C1917';
+  ctx.font = '700 24px "Bricolage Grotesque", "DM Sans", system-ui, sans-serif';
+  ctx.fillStyle = '#0F1115';
   const titleA = `${carA.brand} ${carA.model}`;
   ctx.fillText(titleA, 64, 54);
 
   const widthA = ctx.measureText(titleA).width;
-  ctx.font = '500 18px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillStyle = '#78716C';
+  ctx.font = '500 18px "DM Sans", system-ui, sans-serif';
+  ctx.fillStyle = '#717887';
   ctx.fillText('—', 64 + widthA + 18, 53);
 
-  // Vehicle B Title (Brick Red Ink)
-  const bDotX = 64 + widthA + 62;
-  ctx.fillStyle = '#B84326';
-  ctx.beginPath();
-  ctx.arc(bDotX, 46, 7, 0, Math.PI * 2);
-  ctx.fill();
+  // Vehicle B Title (Signal Orange)
+  const bDotX = 64 + widthA + 56;
+  ctx.fillStyle = '#FF4D00';
+  ctx.fillRect(bDotX, 39, 13, 13);
 
-  ctx.font = '700 24px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillStyle = '#1C1917';
-  ctx.fillText(`${carB.brand} ${carB.model}`, bDotX + 20, 54);
+  ctx.font = '700 24px "Bricolage Grotesque", "DM Sans", system-ui, sans-serif';
+  ctx.fillStyle = '#0F1115';
+  ctx.fillText(`${carB.brand} ${carB.model}`, bDotX + 24, 54);
 
   // Active View Label (top right)
   ctx.font = '500 14px "JetBrains Mono", monospace';
-  ctx.fillStyle = '#57534E';
+  ctx.fillStyle = '#525866';
   ctx.textAlign = 'right';
   ctx.fillText(VIEW_LABELS[view], WIDTH - 36, 52);
   ctx.textAlign = 'left';
@@ -119,9 +115,9 @@ export async function generateComparisonPngBlob({
   const stageH = 446;
 
   // Drafting Sheet container
-  ctx.fillStyle = '#FAF8F4';
+  ctx.fillStyle = '#FFFFFF';
   ctx.fillRect(stageX, stageY, stageW, stageH);
-  ctx.strokeStyle = '#DCD5C9';
+  ctx.strokeStyle = '#E4E7EC';
   ctx.lineWidth = 1.5;
   ctx.strokeRect(stageX, stageY, stageW, stageH);
 
@@ -178,9 +174,9 @@ export async function generateComparisonPngBlob({
 
   // 4. Bottom Stats Strip
   const footerY = 574;
-  ctx.fillStyle = '#FAF8F4';
+  ctx.fillStyle = '#F8F9FB';
   ctx.fillRect(0, footerY, WIDTH, HEIGHT - footerY);
-  ctx.strokeStyle = '#DCD5C9';
+  ctx.strokeStyle = '#E4E7EC';
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(0, footerY);
@@ -213,16 +209,16 @@ export async function generateComparisonPngBlob({
   const colW = 248;
   stats.forEach((stat, idx) => {
     const x = 36 + idx * colW;
-    ctx.font = '600 12px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.fillStyle = '#78716C';
+    ctx.font = '600 12px "DM Sans", system-ui, sans-serif';
+    ctx.fillStyle = '#717887';
     ctx.fillText(stat.label, x, footerY + 34);
 
     ctx.font = '600 15px "JetBrains Mono", monospace';
-    ctx.fillStyle = '#1C1917';
+    ctx.fillStyle = '#0F1115';
     ctx.fillText(stat.values, x, footerY + 58);
 
     ctx.font = '600 13px "JetBrains Mono", monospace';
-    ctx.fillStyle = stat.diff.startsWith('+') ? '#B84326' : '#1E3A8A';
+    ctx.fillStyle = stat.diff.startsWith('+') ? '#FF4D00' : '#0057FF';
     ctx.fillText(stat.diff, x, footerY + 80);
   });
 
@@ -245,15 +241,15 @@ export async function generateComparisonPngBlob({
 
   ctx.textAlign = 'right';
   if (!drewBrandLogo) {
-    ctx.font = '700 20px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.fillStyle = '#1C1917';
+    ctx.font = '700 20px "Bricolage Grotesque", system-ui, sans-serif';
+    ctx.fillStyle = '#0F1115';
     ctx.fillText('OtoCetvel', WIDTH - 36, footerY + 40);
   }
   ctx.font = 'italic 600 14px "Cormorant Garamond", Georgia, serif';
-  ctx.fillStyle = '#44403C';
+  ctx.fillStyle = '#3F4552';
   ctx.fillText('by İsmail AKPINAR', WIDTH - 36, footerY + 59);
   ctx.font = '500 11px "JetBrains Mono", monospace';
-  ctx.fillStyle = '#78716C';
+  ctx.fillStyle = '#717887';
   ctx.fillText('1:1 mm Mimari Teknik Pafta', WIDTH - 36, footerY + 80);
   ctx.textAlign = 'left';
 

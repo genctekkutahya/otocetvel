@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Download, ScanLine, Share2 } from 'lucide-react';
+import { Check, Download, Image as ImageIcon, Share2 } from 'lucide-react';
 import type { Car, LayoutMode, SideAlignment, TopVehicle, ViewMode } from './types/car';
 import { CARS, DEFAULT_CAR_A_SLUG, DEFAULT_CAR_B_SLUG, getCarBySlug } from './data/cars';
 import {
@@ -21,8 +21,11 @@ import { VerdictSummaryCard } from './components/VerdictSummaryCard';
 import { GaragePanel } from './components/GaragePanel';
 import { VehiclePhotoComparison } from './components/VehiclePhotoComparison';
 import { DiffSummaryCards } from './components/DiffSummaryCards';
+import { EditorialDuelCards, type DuelScenario } from './components/EditorialDuelCards';
+import { VehicleScaleExplorer } from './components/VehicleScaleExplorer';
 import { VisitorStatsBar } from './components/VisitorStatsBar';
 import { OfflineIndicator } from './components/PWAInstallButton';
+import { MobileBottomNav, type MobileNavSection } from './components/MobileBottomNav';
 
 const INTRO_HIDDEN_STORAGE_KEY = 'otocetvel-intro-hidden';
 
@@ -72,7 +75,6 @@ export default function App() {
   // Practical life reference layers
   const [showHuman, setShowHuman] = useState<boolean>(false);
   const [humanHeightCm, setHumanHeightCm] = useState<number>(DEFAULT_HUMAN_HEIGHT_CM);
-  const [showCurb, setShowCurb] = useState<boolean>(false);
 
   // Garage test state
   const [garageWidthCm, setGarageWidthCm] = useState<number>(DEFAULT_GARAGE_WIDTH_CM);
@@ -82,6 +84,7 @@ export default function App() {
   // Export & Share feedback state
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
+  const [activeMobileSection, setActiveMobileSection] = useState<MobileNavSection>('stage');
 
   const stageSvgRef = useRef<SVGSVGElement | null>(null);
   const stageSectionRef = useRef<HTMLDivElement | null>(null);
@@ -122,7 +125,7 @@ export default function App() {
       const bLen = (carB.dimensions.length_mm / 10).toFixed(1).replace('.', ',');
       metaDescEl.setAttribute(
         'content',
-        `${carA.brand} ${carA.model} (${aLen} cm, ${carA.practical.trunk_liters} L bagaj) ile ${carB.brand} ${carB.model} (${bLen} cm, ${carB.practical.trunk_liters} L bagaj) modellerini 1:1 ölçekte, kaldırım ve garaj testiyle karşılaştırın.`
+        `${carA.brand} ${carA.model} (${aLen} cm, ${carA.practical.trunk_liters} L bagaj) ile ${carB.brand} ${carB.model} (${bLen} cm, ${carB.practical.trunk_liters} L bagaj) modellerini 1:1 ölçekte, bagaj ve garaj testiyle karşılaştırın.`
       );
     }
   }, [
@@ -203,6 +206,43 @@ export default function App() {
     scrollToComparisonStage();
   };
 
+  const handleLaunchDuelScenario = (scenario: DuelScenario) => {
+    setCarA(getCarBySlug(scenario.slugA, DEFAULT_CAR_A_SLUG));
+    setCarB(getCarBySlug(scenario.slugB, DEFAULT_CAR_B_SLUG));
+    setView(scenario.view);
+    if (scenario.garageWidthCm) setGarageWidthCm(scenario.garageWidthCm);
+    if (scenario.garageLengthCm) setGarageLengthCm(scenario.garageLengthCm);
+    window.requestAnimationFrame(() => {
+      scrollToComparisonStage();
+    });
+  };
+
+  const handleAssignFromAtlas = (target: 'a' | 'b', car: Car) => {
+    if (target === 'a') {
+      setCarA(car);
+    } else {
+      setCarB(car);
+    }
+    setActiveMobileSection('stage');
+    scrollToComparisonStage();
+  };
+
+  const handleMobileNavigate = (section: MobileNavSection) => {
+    setActiveMobileSection(section);
+    if (section === 'stage') {
+      if (view === 'top') setView('side');
+      window.requestAnimationFrame(() => scrollToComparisonStage());
+      return;
+    }
+    if (section === 'garage') {
+      setView('top');
+      window.requestAnimationFrame(() => scrollToComparisonStage());
+      return;
+    }
+    const targetId = section === 'metrics' ? 'metrics-section' : 'scale-atlas-section';
+    document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   const handleDownloadPng = async () => {
     if (!stageSvgRef.current || isExporting) return;
     setIsExporting(true);
@@ -250,7 +290,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[#F4F1EA] text-[#1C1917]">
+    <div className="min-h-dvh flex flex-col bg-white text-[#0F1115] pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:pb-0">
       {/* Sticky Dual Vehicle Selector */}
       <CarSelectorHeader
         cars={CARS}
@@ -261,152 +301,169 @@ export default function App() {
         onSwapCars={handleSwapCars}
       />
 
-      {/* Main Drafting Sheet Container */}
-      <main className="flex-1 w-full max-w-5xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-6 sm:space-y-8">
-        {/* Interactive Real Photo <-> CAD Blueprint X-Ray Intro Hero */}
+      {/* Main Swiss Studio Editorial Container */}
+      <main className="flex-1 w-full max-w-6xl mx-auto px-3.5 sm:px-6 py-5 sm:py-8 space-y-9 sm:space-y-12">
+        {/* Swiss Automotive Broadsheet Welcome Spread */}
         {!introHidden && (
           <IntroXRayHero
             onStartCompare={scrollToComparisonStage}
             onOpenGarageTest={handleOpenGarageTest}
             onDismiss={handleDismissIntro}
+            onSelectMatchup={handleSelectPopularPair}
           />
         )}
 
-        {/* Quick One-Tap Popular Turkish Comparisons */}
-        <div
-          aria-label="Popüler Karşılaştırmalar"
-          className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1"
-        >
-          <span className="text-[11px] font-medium text-[#78716C] whitespace-nowrap shrink-0 mr-1">
-            Popüler:
-          </span>
-          {POPULAR_MATCHUPS.map((item) => {
-            const isActive =
-              (carA.slug === item.aSlug && carB.slug === item.bSlug) ||
-              (carA.slug === item.bSlug && carB.slug === item.aSlug);
-            return (
-              <button
-                key={`${item.aSlug}-${item.bSlug}`}
-                type="button"
-                onClick={() => handleSelectPopularPair(item.aSlug, item.bSlug)}
-                className={`min-h-[30px] px-2.5 py-1 rounded-full text-xs font-medium border whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                  isActive
-                    ? 'bg-[#1E3A8A] border-[#1E3A8A] text-[#FAF8F4]'
-                    : 'bg-[#FAF8F4] border-[#D6CFC2] text-[#44403C] hover:border-[#1E3A8A]/50 hover:text-[#1E3A8A]'
-                }`}
-              >
-                {item.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Active Pairing Heading + Re-open Intro Toggle */}
-        <div
-          ref={stageSectionRef}
-          className="scroll-mt-20 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2"
-        >
-          <div>
-            <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-[#1C1917] text-balance">
-              OtoCetvel · {carA.brand} {carA.model} ve {carB.brand} {carB.model}
-            </h1>
-            <p className="text-xs sm:text-sm text-[#57534E] mt-0.5">
-              {carA.segment} ({carA.years}) · {carB.segment} ({carB.years})
-            </p>
+        {/* Active Comparison Stage Block */}
+        <div className="space-y-5">
+          {/* Quick One-Tap Popular Turkish Comparisons */}
+          <div
+            aria-label="Popüler Karşılaştırmalar"
+            className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1"
+          >
+            <span className="text-[11px] font-mono font-medium text-[#717887] whitespace-nowrap shrink-0 mr-1">
+              Popüler:
+            </span>
+            {POPULAR_MATCHUPS.map((item) => {
+              const isActive =
+                (carA.slug === item.aSlug && carB.slug === item.bSlug) ||
+                (carA.slug === item.bSlug && carB.slug === item.aSlug);
+              return (
+                <button
+                  key={`${item.aSlug}-${item.bSlug}`}
+                  type="button"
+                  onClick={() => handleSelectPopularPair(item.aSlug, item.bSlug)}
+                  className={`min-h-[32px] px-2.5 py-1 rounded-[4px] text-xs font-medium border whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    isActive
+                      ? 'bg-[#0F1115] border-[#0F1115] text-white'
+                      : 'bg-[#F8F9FB] border-[#E4E7EC] text-[#525866] hover:border-[#0057FF] hover:text-[#0057FF]'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
           </div>
 
-          {introHidden && (
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handleShowIntro}
-                className="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#FAF8F4] hover:bg-[#EFECE3] border border-[#D6CFC2] text-xs font-medium text-[#1E3A8A] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-              >
-                <ScanLine className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>X-Ray Tanıtımı Göster</span>
-              </button>
+          {/* Active Pairing Heading + Re-open Intro Toggle */}
+          <div
+            id="comparison-stage"
+            ref={stageSectionRef}
+            className="scroll-mt-16 md:scroll-mt-24 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2"
+          >
+            <div>
+              <h1 className="text-xl sm:text-[26px] font-bold tracking-[-0.025em] text-[#0F1115] text-balance">
+                {carA.brand} {carA.model}{' '}
+                <span className="text-[#8E96A5] font-normal">/</span>{' '}
+                {carB.brand} {carB.model}
+              </h1>
+              <p className="text-xs sm:text-sm text-[#525866] mt-0.5 font-mono tabular-nums">
+                {carA.segment} ({carA.years}) · {carB.segment} ({carB.years})
+              </p>
             </div>
+
+            {introHidden && (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleShowIntro}
+                  className="min-h-[36px] px-3 py-1.5 rounded-[4px] bg-white hover:bg-[#F5F6F8] border border-[#E4E7EC] hover:border-[#0F1115] text-xs font-medium text-[#0F1115] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <ImageIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Kapak Bölümünü Göster</span>
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Millimeter-Accurate Visual Stage + Reference Layers */}
+          <ComparisonStage
+            svgRef={stageSvgRef}
+            carA={carA}
+            carB={carB}
+            view={view}
+            onViewChange={setView}
+            layoutMode={layoutMode}
+            onLayoutModeChange={setLayoutMode}
+            overlayOpacity={overlayOpacity}
+            onOverlayOpacityChange={setOverlayOpacity}
+            topVehicle={topVehicle}
+            onToggleTopVehicle={() => setTopVehicle((prev) => (prev === 'a' ? 'b' : 'a'))}
+            sideAlignment={sideAlignment}
+            onSideAlignmentChange={setSideAlignment}
+            showHuman={showHuman}
+            onToggleHuman={() => setShowHuman((prev) => !prev)}
+            humanHeightCm={humanHeightCm}
+            onHumanHeightChange={setHumanHeightCm}
+            garageWidthCm={garageWidthCm}
+            garageLengthCm={garageLengthCm}
+            mirrorsFolded={mirrorsFolded}
+            onToggleMirrorsFolded={() => setMirrorsFolded((prev) => !prev)}
+          />
+
+          {/* Garage & Door-Clearance Analyzer (Active in Üstten / Garaj View) */}
+          {view === 'top' && (
+            <GaragePanel
+              carA={carA}
+              carB={carB}
+              garageWidthCm={garageWidthCm}
+              garageLengthCm={garageLengthCm}
+              onGarageWidthChange={setGarageWidthCm}
+              onGarageLengthChange={setGarageLengthCm}
+              mirrorsFolded={mirrorsFolded}
+              onMirrorsFoldedChange={setMirrorsFolded}
+            />
           )}
-        </div>
 
-        {/* Millimeter-Accurate Visual Stage + Reference Layers */}
-        <ComparisonStage
-          svgRef={stageSvgRef}
-          carA={carA}
-          carB={carB}
-          view={view}
-          onViewChange={setView}
-          layoutMode={layoutMode}
-          onLayoutModeChange={setLayoutMode}
-          overlayOpacity={overlayOpacity}
-          onOverlayOpacityChange={setOverlayOpacity}
-          topVehicle={topVehicle}
-          onToggleTopVehicle={() => setTopVehicle((prev) => (prev === 'a' ? 'b' : 'a'))}
-          sideAlignment={sideAlignment}
-          onSideAlignmentChange={setSideAlignment}
-          showHuman={showHuman}
-          onToggleHuman={() => setShowHuman((prev) => !prev)}
-          humanHeightCm={humanHeightCm}
-          onHumanHeightChange={setHumanHeightCm}
-          showCurb={showCurb}
-          onToggleCurb={() => setShowCurb((prev) => !prev)}
-          garageWidthCm={garageWidthCm}
-          garageLengthCm={garageLengthCm}
-          mirrorsFolded={mirrorsFolded}
-          onToggleMirrorsFolded={() => setMirrorsFolded((prev) => !prev)}
-        />
-
-        {/* Smart Plain-Turkish Automotive Summary Card */}
-        <VerdictSummaryCard
-          carA={carA}
-          carB={carB}
-          garageWidthCm={garageWidthCm}
-          garageLengthCm={garageLengthCm}
-          mirrorsFolded={mirrorsFolded}
-        />
-
-        {/* Garage & Door-Clearance Analyzer (Active in Üstten / Garaj View) */}
-        {view === 'top' && (
-          <GaragePanel
+          {/* Plain-Turkish Dimension & Usage Verdict Card */}
+          <VerdictSummaryCard
             carA={carA}
             carB={carB}
             garageWidthCm={garageWidthCm}
             garageLengthCm={garageLengthCm}
-            onGarageWidthChange={setGarageWidthCm}
-            onGarageLengthChange={setGarageLengthCm}
             mirrorsFolded={mirrorsFolded}
-            onMirrorsFoldedChange={setMirrorsFolded}
           />
-        )}
+        </div>
 
-        {/* Unified Architectural Comparison Ruler & Trunk Estimator */}
+        {/* Unified Swiss Metric Comparison Ledger & Suitcase Estimator */}
         <DiffSummaryCards carA={carA} carB={carB} />
 
         {/* Real Vehicle Studio Photography Comparison */}
         <VehiclePhotoComparison carA={carA} carB={carB} />
+
+        {/* Interactive Editorial Real-Life Duels */}
+        <EditorialDuelCards onLaunchScenario={handleLaunchDuelScenario} />
+
+        {/* Interactive All-35-Models Turkey Dimension Atlas */}
+        <VehicleScaleExplorer
+          cars={CARS}
+          carA={carA}
+          carB={carB}
+          onAssignCarA={(car) => handleAssignFromAtlas('a', car)}
+          onAssignCarB={(car) => handleAssignFromAtlas('b', car)}
+        />
 
         {/* Slim Bottom Utility Ribbons: PNG Export/Share + Visitor Stats */}
         <div className="space-y-4 pt-2">
           {/* Thin PNG Export & Share Strip */}
           <section
             aria-label="Görsel İndir ve Paylaş"
-            className="border-t border-[#DCD5C9] pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+            className="border-t border-[#E4E7EC] pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
           >
             <div className="space-y-0.5">
-              <p className="text-sm font-semibold text-[#1C1917]">
+              <p className="text-sm font-bold text-[#0F1115]">
                 1200×675 Teknik Pafta Çıktısı
               </p>
-              <p className="text-xs text-[#78716C]">
+              <p className="text-xs text-[#525866]">
                 Aktif görünümü ve temel ölçü farklarını yüksek çözünürlüklü PNG olarak indirin veya paylaşın.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="w-full sm:w-auto flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 shrink-0">
               <button
                 type="button"
                 disabled={isExporting}
                 onClick={handleDownloadPng}
-                className="min-h-[40px] px-3.5 py-2 rounded-lg bg-[#1E3A8A] hover:bg-[#1E40AF] disabled:opacity-60 text-[#FAF8F4] font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
+                className="min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-[5px] sm:rounded-[4px] bg-[#0F1115] hover:bg-[#232730] disabled:opacity-60 text-white font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>
@@ -418,7 +475,7 @@ export default function App() {
                 type="button"
                 disabled={isExporting}
                 onClick={handleShare}
-                className="min-h-[40px] px-3.5 py-2 rounded-lg bg-[#FAF8F4] hover:bg-[#EFECE3] disabled:opacity-60 border border-[#D6CFC2] text-[#1C1917] font-medium text-xs inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
+                className="min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-[5px] sm:rounded-[4px] bg-white hover:bg-[#F5F6F8] disabled:opacity-60 border border-[#D5DBE3] hover:border-[#0F1115] text-[#0F1115] font-medium text-xs inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
               >
                 <Share2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>Paylaş</span>
@@ -429,7 +486,7 @@ export default function App() {
           {feedbackMessage && (
             <div
               role="status"
-              className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#15803D]/10 border border-[#15803D]/30 text-xs text-[#15803D]"
+              className="flex items-center gap-2 px-3.5 py-2 rounded-[4px] bg-[#15803D]/10 border border-[#15803D]/30 text-xs text-[#15803D]"
             >
               <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{feedbackMessage}</span>
@@ -446,13 +503,22 @@ export default function App() {
         </div>
       </main>
 
-      {/* Quiet Archival Footer */}
-      <footer className="mt-8 border-t border-[#DCD5C9] py-5">
-        <div className="max-w-5xl mx-auto px-3.5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#78716C]">
+      {/* Quiet Swiss Studio Footer */}
+      <footer className="mt-10 border-t border-[#E4E7EC] bg-[#F8F9FB] py-5">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#525866]">
           <span>OtoCetvel — Türkiye Pazarı Görsel Araç Boyut Karşılaştırma</span>
-          <span className="font-mono tabular-nums">1 SVG Birimi = 1 mm · Üretici Teknik Verileri</span>
+          <span className="font-mono tabular-nums text-[#717887]">
+            1 SVG Birimi = 1 mm · Üretici Teknik Verileri
+          </span>
         </div>
       </footer>
+
+      {/* Mobile Thumb-Zone Bottom Navigation Dock */}
+      <MobileBottomNav
+        activeSection={activeMobileSection}
+        activeView={view}
+        onNavigate={handleMobileNavigate}
+      />
 
       <OfflineIndicator />
     </div>

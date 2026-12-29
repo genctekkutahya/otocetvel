@@ -3,7 +3,6 @@ import { Compass } from 'lucide-react';
 import type { Car } from '../types/car';
 import {
   calculateGarageClearance,
-  evaluateCurbClearance,
   formatCm,
   formatDiffLiters,
 } from '../utils/calculations';
@@ -39,7 +38,6 @@ export const VerdictSummaryCard: React.FC<VerdictSummaryCardProps> = ({
 
   const garA = calculateGarageClearance(carA, garageWidthCm, garageLengthCm, mirrorsFolded);
   const garB = calculateGarageClearance(carB, garageWidthCm, garageLengthCm, mirrorsFolded);
-  const curbB = evaluateCurbClearance(carB.dimensions.ground_clearance_mm);
 
   const lengthPhrase = describeDelta(lengthDiffMm, 'uzun', 'kısa');
   const widthPhrase = describeDelta(mirrorWidthDiffMm, 'geniş', 'dar');
@@ -55,7 +53,7 @@ export const VerdictSummaryCard: React.FC<VerdictSummaryCardProps> = ({
   const gcPhrase =
     Math.abs(gcDiffMm) < 5
       ? `yerden yükseklikte aynı seviyede (${formatCm(carB.dimensions.ground_clearance_mm)})`
-      : `kasislerde ${formatCm(Math.abs(gcDiffMm))} daha ${gcDiffMm > 0 ? 'yüksekte' : 'alçakta'} (${curbB.label.toLocaleLowerCase('tr-TR')})`;
+      : `yerden yükseklikte ${formatCm(Math.abs(gcDiffMm))} daha ${gcDiffMm > 0 ? 'yüksek' : 'alçak'} (${formatCm(carB.dimensions.ground_clearance_mm)})`;
 
   const frunkExtra = carB.practical.frunk_liters
     ? ` (+${carB.practical.frunk_liters} L ön bagaj dahil)`
@@ -69,38 +67,38 @@ export const VerdictSummaryCard: React.FC<VerdictSummaryCardProps> = ({
     <section
       aria-label="Kısa Uzman Özeti"
       data-testid="verdict-summary-card"
-      className="rounded-xl bg-[#FAF8F4] border border-[#D6CFC2] px-4 sm:px-5 py-3.5 sm:py-4 space-y-2"
+      className="rounded-[6px] bg-[#F8F9FB] border border-[#E4E7EC] px-4 sm:px-5 py-3.5 sm:py-4 space-y-2"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1E3A8A]">
+        <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold text-[#0057FF]">
           <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span>Hızlı Boyut &amp; Kullanım Özeti</span>
         </div>
-        <div className="flex items-center gap-2 text-[11px] font-mono text-[#78716C]">
-          <span className="inline-flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: COLOR_A }} aria-hidden="true" />
+        <div className="flex items-center gap-2 text-[11px] font-mono text-[#717887]">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-[2px]" style={{ backgroundColor: COLOR_A }} aria-hidden="true" />
             <span>Referans: {carA.model}</span>
           </span>
           <span aria-hidden="true">→</span>
-          <span className="inline-flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: COLOR_B }} aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-[2px]" style={{ backgroundColor: COLOR_B }} aria-hidden="true" />
             <span>Hedef: {carB.model}</span>
           </span>
         </div>
       </div>
 
-      <p className="text-xs sm:text-sm text-[#44403C] leading-relaxed">
-        <strong className="text-[#1C1917]">
+      <p className="text-xs sm:text-sm text-[#525866] leading-relaxed">
+        <strong className="text-[#0F1115]">
           {carB.brand} {carB.model}
         </strong>
         , {carA.brand} {carA.model} modeline göre{' '}
-        <strong className="font-mono text-[#1C1917]">{lengthPhrase}</strong> ve aynalar dahil{' '}
-        <strong className="font-mono text-[#1C1917]">{widthPhrase}</strong>.{' '}
-        <span className="font-mono">
+        <strong className="font-mono text-[#0F1115]">{lengthPhrase}</strong> ve aynalar dahil{' '}
+        <strong className="font-mono text-[#0F1115]">{widthPhrase}</strong>.{' '}
+        <span className="font-mono text-[#0F1115]">
           {Math.round(garageWidthCm)}×{Math.round(garageLengthCm)} cm
         </span>{' '}
         garajda sürücü kapı açılma payı{' '}
-        <strong className="font-mono text-[#1C1917]">
+        <strong className="font-mono text-[#0F1115]">
           {formatCm(garA.driverDoorClearanceMm)} → {formatCm(garB.driverDoorClearanceMm)}
         </strong>{' '}
         şeklinde {doorTrend}; {gcPhrase} ve {trunkPhrase}.

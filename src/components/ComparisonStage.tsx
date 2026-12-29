@@ -5,7 +5,6 @@ import {
   CarFront,
   ParkingSquare,
   UserRound,
-  AlertTriangle,
   FlipHorizontal2,
 } from 'lucide-react';
 import type {
@@ -16,18 +15,15 @@ import type {
   ViewMode,
 } from '../types/car';
 import {
-  CURB_HEIGHT_MM,
   RIGHT_WALL_GAP_MM,
   computeSideOverlayX,
-  evaluateCurbClearance,
-  evaluateRampBreakover,
   formatCm,
   formatDiffCm,
 } from '../utils/calculations';
 import { CarBlueprintSvg } from './CarBlueprintSvg';
 
-export const COLOR_A = '#1E3A8A'; // Lacivert Teknik Mürekkep
-export const COLOR_B = '#B84326'; // Kiremit Kırmızısı Düzeltme Kalemi
+export const COLOR_A = '#0057FF'; // Kobalt Mavi Mühendislik Mürekkebi
+export const COLOR_B = '#FF4D00'; // Sinyal Turuncusu Referans Çizgisi
 
 export interface ComparisonStageProps {
   svgRef: React.RefObject<SVGSVGElement | null>;
@@ -47,8 +43,6 @@ export interface ComparisonStageProps {
   onToggleHuman: () => void;
   humanHeightCm: number;
   onHumanHeightChange: (cm: number) => void;
-  showCurb: boolean;
-  onToggleCurb: () => void;
   garageWidthCm: number;
   garageLengthCm: number;
   mirrorsFolded: boolean;
@@ -83,9 +77,9 @@ const HumanSilhouette: React.FC<{ x: number; groundY: number; heightMm: number }
         cx={x}
         cy={headCy}
         r={headR}
-        fill="#57534E"
+        fill="#475569"
         fillOpacity={0.14}
-        stroke="#57534E"
+        stroke="#475569"
         strokeWidth={1.5}
         vectorEffect="non-scaling-stroke"
       />
@@ -114,9 +108,9 @@ const HumanSilhouette: React.FC<{ x: number; groundY: number; heightMm: number }
           Q ${(x - shoulderHalfW).toFixed(1)} ${(shoulderY + 10).toFixed(1)} ${(x - shoulderHalfW * 0.35).toFixed(1)} ${(topY + h * 0.13).toFixed(1)}
           Z
         `}
-        fill="#57534E"
+        fill="#475569"
         fillOpacity={0.12}
-        stroke="#57534E"
+        stroke="#475569"
         strokeWidth={1.4}
         strokeLinejoin="round"
         vectorEffect="non-scaling-stroke"
@@ -127,7 +121,7 @@ const HumanSilhouette: React.FC<{ x: number; groundY: number; heightMm: number }
         y1={topY}
         x2={x - shoulderHalfW * 1.55}
         y2={groundY}
-        stroke="#78716C"
+        stroke="#64748B"
         strokeWidth={1.1}
         strokeDasharray="4 4"
         vectorEffect="non-scaling-stroke"
@@ -137,7 +131,7 @@ const HumanSilhouette: React.FC<{ x: number; groundY: number; heightMm: number }
         y1={topY}
         x2={x - shoulderHalfW * 1.25}
         y2={topY}
-        stroke="#57534E"
+        stroke="#475569"
         strokeWidth={1.3}
         vectorEffect="non-scaling-stroke"
       />
@@ -174,24 +168,12 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
   onToggleHuman,
   humanHeightCm,
   onHumanHeightChange,
-  showCurb,
-  onToggleCurb,
   garageWidthCm,
   garageLengthCm,
   mirrorsFolded,
   onToggleMirrorsFolded,
 }) => {
   const humanHeightMm = humanHeightCm * 10;
-  const curbA = evaluateCurbClearance(carA.dimensions.ground_clearance_mm);
-  const curbB = evaluateCurbClearance(carB.dimensions.ground_clearance_mm);
-  const rampA = evaluateRampBreakover(
-    carA.dimensions.ground_clearance_mm,
-    carA.dimensions.wheelbase_mm
-  );
-  const rampB = evaluateRampBreakover(
-    carB.dimensions.ground_clearance_mm,
-    carB.dimensions.wheelbase_mm
-  );
 
   const garageWidthMm = Math.round(Math.max(100, garageWidthCm) * 10);
   const garageLengthMm = Math.round(Math.max(250, garageLengthCm) * 10);
@@ -274,16 +256,16 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                 <path
                   d="M 100 0 L 100 500 M 200 0 L 200 500 M 300 0 L 300 500 M 400 0 L 400 500 M 0 100 L 500 100 M 0 200 L 500 200 M 0 300 L 500 300 M 0 400 L 500 400"
                   fill="none"
-                  stroke="#E5DEC9"
-                  strokeOpacity={0.75}
+                  stroke="#EAEDF2"
+                  strokeOpacity={0.9}
                   strokeWidth={0.6}
                   vectorEffect="non-scaling-stroke"
                 />
                 <path
                   d="M 500 0 L 0 0 0 500"
                   fill="none"
-                  stroke="#D2C8B4"
-                  strokeOpacity={0.9}
+                  stroke="#D5DBE3"
+                  strokeOpacity={0.95}
                   strokeWidth={1}
                   vectorEffect="non-scaling-stroke"
                 />
@@ -298,7 +280,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
               y1={GROUND_Y}
               x2={vbWidth - 60}
               y2={GROUND_Y}
-              stroke="#78716C"
+              stroke="#64748B"
               strokeWidth={1.6}
               vectorEffect="non-scaling-stroke"
             />
@@ -312,77 +294,12 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                   y1={GROUND_Y}
                   x2={tx}
                   y2={GROUND_Y + 45}
-                  stroke="#A8A29E"
+                  stroke="#94A3B8"
                   strokeWidth={1}
                   vectorEffect="non-scaling-stroke"
                 />
               );
             })}
-
-            {/* Optional 150 mm Curb / Speedbump Reference */}
-            {showCurb && (
-              <g>
-                <line
-                  x1={80}
-                  y1={GROUND_Y - CURB_HEIGHT_MM}
-                  x2={vbWidth - 80}
-                  y2={GROUND_Y - CURB_HEIGHT_MM}
-                  stroke="#BE123C"
-                  strokeWidth={1.4}
-                  strokeDasharray="8 6"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <path
-                  d={`
-                    M ${(carAX + carA.dimensions.length_mm * 0.42).toFixed(1)} ${GROUND_Y}
-                    L ${(carAX + carA.dimensions.length_mm * 0.42 + 65).toFixed(1)} ${GROUND_Y - CURB_HEIGHT_MM}
-                    L ${(carAX + carA.dimensions.length_mm * 0.42 + 435).toFixed(1)} ${GROUND_Y - CURB_HEIGHT_MM}
-                    L ${(carAX + carA.dimensions.length_mm * 0.42 + 500).toFixed(1)} ${GROUND_Y}
-                    Z
-                  `}
-                  fill="#BE123C"
-                  fillOpacity={0.16}
-                  stroke="#BE123C"
-                  strokeWidth={1.4}
-                  vectorEffect="non-scaling-stroke"
-                />
-                {layoutMode === 'side-by-side' && (
-                  <path
-                    d={`
-                      M ${(carBX + carB.dimensions.length_mm * 0.42).toFixed(1)} ${GROUND_Y}
-                      L ${(carBX + carB.dimensions.length_mm * 0.42 + 65).toFixed(1)} ${GROUND_Y - CURB_HEIGHT_MM}
-                      L ${(carBX + carB.dimensions.length_mm * 0.42 + 435).toFixed(1)} ${GROUND_Y - CURB_HEIGHT_MM}
-                      L ${(carBX + carB.dimensions.length_mm * 0.42 + 500).toFixed(1)} ${GROUND_Y}
-                      Z
-                    `}
-                    fill="#BE123C"
-                    fillOpacity={0.16}
-                    stroke="#BE123C"
-                    strokeWidth={1.4}
-                    vectorEffect="non-scaling-stroke"
-                  />
-                )}
-                <rect
-                  x={dimRightX + 45}
-                  y={GROUND_Y - CURB_HEIGHT_MM - 125}
-                  width={840}
-                  height={150}
-                  rx={24}
-                  fill="#FAF8F4"
-                  fillOpacity={0.94}
-                />
-                <text
-                  x={dimRightX + 65}
-                  y={GROUND_Y - CURB_HEIGHT_MM - 18}
-                  fill="#BE123C"
-                  fontSize={96}
-                  fontFamily="'JetBrains Mono', monospace"
-                  fontWeight="600"
-                >
-                  15 cm Kaldırım
-                </text>
-              </g>
-            )}
 
             {/* Optional Human Silhouette standing flush on GROUND_Y */}
             {showHuman && <HumanSilhouette x={humanX} groundY={GROUND_Y} heightMm={humanHeightMm} />}
@@ -399,7 +316,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                   y1={GROUND_Y + 130}
                   x2={carsAnchorX + maxLen}
                   y2={GROUND_Y + 130}
-                  stroke="#78716C"
+                  stroke="#64748B"
                   strokeWidth={1.2}
                   vectorEffect="non-scaling-stroke"
                 />
@@ -408,7 +325,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                   y1={GROUND_Y + 85}
                   x2={carsAnchorX}
                   y2={GROUND_Y + 175}
-                  stroke="#78716C"
+                  stroke="#64748B"
                   strokeWidth={1.2}
                   vectorEffect="non-scaling-stroke"
                 />
@@ -417,7 +334,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                   y1={GROUND_Y + 85}
                   x2={carsAnchorX + maxLen}
                   y2={GROUND_Y + 175}
-                  stroke="#78716C"
+                  stroke="#64748B"
                   strokeWidth={1.2}
                   vectorEffect="non-scaling-stroke"
                 />
@@ -425,15 +342,15 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                   x={carsAnchorX + maxLen / 2}
                   y={GROUND_Y + 265}
                   textAnchor="middle"
-                  fill="#1C1917"
+                  fill="#0F1115"
                   fontSize={125}
                   fontFamily="'JetBrains Mono', monospace"
                   fontWeight="600"
                 >
                   <tspan fill={COLOR_A}>{formatCm(carA.dimensions.length_mm)}</tspan>
-                  <tspan fill="#A8A29E">  /  </tspan>
+                  <tspan fill="#94A3B8">  /  </tspan>
                   <tspan fill={COLOR_B}>{formatCm(carB.dimensions.length_mm)}</tspan>
-                  <tspan fill="#57534E"> ({formatDiffCm(lengthDiffMm)})</tspan>
+                  <tspan fill="#475569"> ({formatDiffCm(lengthDiffMm)})</tspan>
                 </text>
 
                 {/* Height callout on right */}
@@ -442,7 +359,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                   y1={GROUND_Y - Math.max(carA.dimensions.height_mm, carB.dimensions.height_mm)}
                   x2={dimRightX}
                   y2={GROUND_Y}
-                  stroke="#78716C"
+                  stroke="#64748B"
                   strokeWidth={1.2}
                   vectorEffect="non-scaling-stroke"
                 />
@@ -487,7 +404,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                 <text
                   x={dimRightX + 60}
                   y={GROUND_Y - Math.max(carA.dimensions.height_mm, carB.dimensions.height_mm) / 2 + 235}
-                  fill="#57534E"
+                  fill="#475569"
                   fontSize={105}
                   fontFamily="'JetBrains Mono', monospace"
                 >
@@ -589,16 +506,16 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                 <path
                   d="M 100 0 L 100 500 M 200 0 L 200 500 M 300 0 L 300 500 M 400 0 L 400 500 M 0 100 L 500 100 M 0 200 L 500 200 M 0 300 L 500 300 M 0 400 L 500 400"
                   fill="none"
-                  stroke="#E5DEC9"
-                  strokeOpacity={0.75}
+                  stroke="#EAEDF2"
+                  strokeOpacity={0.9}
                   strokeWidth={0.6}
                   vectorEffect="non-scaling-stroke"
                 />
                 <path
                   d="M 500 0 L 0 0 0 500"
                   fill="none"
-                  stroke="#D2C8B4"
-                  strokeOpacity={0.9}
+                  stroke="#D5DBE3"
+                  strokeOpacity={0.95}
                   strokeWidth={1}
                   vectorEffect="non-scaling-stroke"
                 />
@@ -613,71 +530,10 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
               y1={GROUND_Y}
               x2={vbWidth - 60}
               y2={GROUND_Y}
-              stroke="#78716C"
+              stroke="#64748B"
               strokeWidth={1.6}
               vectorEffect="non-scaling-stroke"
             />
-
-            {/* Optional 150 mm Curb Reference */}
-            {showCurb && (
-              <g>
-                <line
-                  x1={80}
-                  y1={GROUND_Y - CURB_HEIGHT_MM}
-                  x2={vbWidth - 80}
-                  y2={GROUND_Y - CURB_HEIGHT_MM}
-                  stroke="#BE123C"
-                  strokeWidth={1.4}
-                  strokeDasharray="8 6"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <rect
-                  x={centerAX - 240}
-                  y={GROUND_Y - CURB_HEIGHT_MM}
-                  width={480}
-                  height={CURB_HEIGHT_MM}
-                  rx={20}
-                  fill="#BE123C"
-                  fillOpacity={0.16}
-                  stroke="#BE123C"
-                  strokeWidth={1.4}
-                  vectorEffect="non-scaling-stroke"
-                />
-                {layoutMode === 'side-by-side' && (
-                  <rect
-                    x={centerBX - 240}
-                    y={GROUND_Y - CURB_HEIGHT_MM}
-                    width={480}
-                    height={CURB_HEIGHT_MM}
-                    rx={20}
-                    fill="#BE123C"
-                    fillOpacity={0.16}
-                    stroke="#BE123C"
-                    strokeWidth={1.4}
-                    vectorEffect="non-scaling-stroke"
-                  />
-                )}
-                <rect
-                  x={dimRightX + 45}
-                  y={GROUND_Y - CURB_HEIGHT_MM - 125}
-                  width={840}
-                  height={150}
-                  rx={24}
-                  fill="#FAF8F4"
-                  fillOpacity={0.94}
-                />
-                <text
-                  x={dimRightX + 65}
-                  y={GROUND_Y - CURB_HEIGHT_MM - 18}
-                  fill="#BE123C"
-                  fontSize={92}
-                  fontFamily="'JetBrains Mono', monospace"
-                  fontWeight="600"
-                >
-                  15 cm Kaldırım
-                </text>
-              </g>
-            )}
 
             {/* Human Silhouette */}
             {showHuman && <HumanSilhouette x={humanX} groundY={GROUND_Y} heightMm={humanHeightMm} />}
@@ -693,7 +549,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                   y1={GROUND_Y + 130}
                   x2={centerAX + maxW / 2}
                   y2={GROUND_Y + 130}
-                  stroke="#78716C"
+                  stroke="#64748B"
                   strokeWidth={1.2}
                   vectorEffect="non-scaling-stroke"
                 />
@@ -702,7 +558,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                   y1={GROUND_Y + 85}
                   x2={centerAX - maxW / 2}
                   y2={GROUND_Y + 175}
-                  stroke="#78716C"
+                  stroke="#64748B"
                   strokeWidth={1.2}
                   vectorEffect="non-scaling-stroke"
                 />
@@ -711,7 +567,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                   y1={GROUND_Y + 85}
                   x2={centerAX + maxW / 2}
                   y2={GROUND_Y + 175}
-                  stroke="#78716C"
+                  stroke="#64748B"
                   strokeWidth={1.2}
                   vectorEffect="non-scaling-stroke"
                 />
@@ -719,15 +575,15 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                   x={centerAX}
                   y={GROUND_Y + 270}
                   textAnchor="middle"
-                  fill="#1C1917"
+                  fill="#0F1115"
                   fontSize={112}
                   fontFamily="'JetBrains Mono', monospace"
                   fontWeight="600"
                 >
                   <tspan fill={COLOR_A}>{formatCm(wA)}</tspan>
-                  <tspan fill="#A8A29E"> / </tspan>
+                  <tspan fill="#94A3B8"> / </tspan>
                   <tspan fill={COLOR_B}>{formatCm(wB)}</tspan>
-                  <tspan fill="#57534E"> ({formatDiffCm(widthDiffMm)})</tspan>
+                  <tspan fill="#475569"> ({formatDiffCm(widthDiffMm)})</tspan>
                 </text>
 
                 {/* Height callout on right */}
@@ -736,7 +592,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                   y1={GROUND_Y - Math.max(carA.dimensions.height_mm, carB.dimensions.height_mm)}
                   x2={dimRightX}
                   y2={GROUND_Y}
-                  stroke="#78716C"
+                  stroke="#64748B"
                   strokeWidth={1.2}
                   vectorEffect="non-scaling-stroke"
                 />
@@ -763,7 +619,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                 <text
                   x={dimRightX + 55}
                   y={GROUND_Y - Math.max(carA.dimensions.height_mm, carB.dimensions.height_mm) / 2 + 225}
-                  fill="#57534E"
+                  fill="#475569"
                   fontSize={96}
                   fontFamily="'JetBrains Mono', monospace"
                 >
@@ -832,9 +688,9 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
             y={boxY}
             width={garageWidthMm}
             height={garageLengthMm}
-            fill="#EFECE3"
-            fillOpacity={0.8}
-            stroke="#78716C"
+            fill="#F5F6F8"
+            fillOpacity={0.85}
+            stroke="#717887"
             strokeWidth={2}
             strokeDasharray="10 6"
             vectorEffect="non-scaling-stroke"
@@ -845,7 +701,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
             y1={boxY}
             x2={boxX + garageWidthMm - RIGHT_WALL_GAP_MM}
             y2={boxY + garageLengthMm}
-            stroke="#A8A29E"
+            stroke="#94A3B8"
             strokeWidth={1}
             strokeOpacity={0.8}
             strokeDasharray="4 6"
@@ -869,7 +725,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
             y1={boxY + garageLengthMm + 135}
             x2={boxX + garageWidthMm}
             y2={boxY + garageLengthMm + 135}
-            stroke="#78716C"
+            stroke="#64748B"
             strokeWidth={1.3}
             vectorEffect="non-scaling-stroke"
           />
@@ -878,7 +734,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
             y1={boxY + garageLengthMm + 85}
             x2={boxX}
             y2={boxY + garageLengthMm + 185}
-            stroke="#78716C"
+            stroke="#64748B"
             strokeWidth={1.3}
             vectorEffect="non-scaling-stroke"
           />
@@ -887,7 +743,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
             y1={boxY + garageLengthMm + 85}
             x2={boxX + garageWidthMm}
             y2={boxY + garageLengthMm + 185}
-            stroke="#78716C"
+            stroke="#64748B"
             strokeWidth={1.3}
             vectorEffect="non-scaling-stroke"
           />
@@ -895,7 +751,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
             x={bayCenterX}
             y={boxY + garageLengthMm + 300}
             textAnchor="middle"
-            fill="#57534E"
+            fill="#475569"
             fontSize={135}
             fontFamily="'JetBrains Mono', monospace"
             fontWeight="600"
@@ -937,16 +793,16 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
               <path
                 d="M 100 0 L 100 500 M 200 0 L 200 500 M 300 0 L 300 500 M 400 0 L 400 500 M 0 100 L 500 100 M 0 200 L 500 200 M 0 300 L 500 300 M 0 400 L 500 400"
                 fill="none"
-                stroke="#E5DEC9"
-                strokeOpacity={0.75}
+                stroke="#EAEDF2"
+                strokeOpacity={0.9}
                 strokeWidth={0.6}
                 vectorEffect="non-scaling-stroke"
               />
               <path
                 d="M 500 0 L 0 0 0 500"
                 fill="none"
-                stroke="#D2C8B4"
-                strokeOpacity={0.9}
+                stroke="#D5DBE3"
+                strokeOpacity={0.95}
                 strokeWidth={1}
                 vectorEffect="non-scaling-stroke"
               />
@@ -982,7 +838,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                     y1={bayTopY}
                     x2={dimX}
                     y2={bayTopY + garageLengthMm}
-                    stroke="#78716C"
+                    stroke="#64748B"
                     strokeWidth={1.3}
                     vectorEffect="non-scaling-stroke"
                   />
@@ -991,7 +847,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                     y1={bayTopY}
                     x2={dimX + 45}
                     y2={bayTopY}
-                    stroke="#78716C"
+                    stroke="#64748B"
                     strokeWidth={1.3}
                     vectorEffect="non-scaling-stroke"
                   />
@@ -1000,7 +856,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                     y1={bayTopY + garageLengthMm}
                     x2={dimX + 45}
                     y2={bayTopY + garageLengthMm}
-                    stroke="#78716C"
+                    stroke="#64748B"
                     strokeWidth={1.3}
                     vectorEffect="non-scaling-stroke"
                   />
@@ -1008,7 +864,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                     x={dimX + 125}
                     y={bayTopY + garageLengthMm / 2}
                     textAnchor="middle"
-                    fill="#57534E"
+                    fill="#475569"
                     fontSize={135}
                     fontFamily="'JetBrains Mono', monospace"
                     fontWeight="600"
@@ -1035,7 +891,7 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
         <div
           role="tablist"
           aria-label="Görünüm Açısı"
-          className="grid grid-cols-3 sm:inline-flex p-1 rounded-lg bg-[#EAE4D9] border border-[#DCD5C9]"
+          className="grid grid-cols-3 sm:inline-flex p-1 rounded-[6px] bg-[#F5F6F8] border border-[#E4E7EC]"
         >
           {(
             [
@@ -1052,10 +908,10 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                 type="button"
                 aria-selected={active}
                 onClick={() => onViewChange(id)}
-                className={`min-h-[38px] px-3 sm:px-4 py-1.5 rounded-md text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`min-h-[44px] sm:min-h-[38px] px-2.5 sm:px-4 py-1.5 rounded-[5px] sm:rounded-[4px] text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
-                    ? 'bg-[#FAF8F4] text-[#1C1917] shadow-2xs ring-1 ring-[#D6CFC2]'
-                    : 'text-[#57534E] hover:text-[#1C1917]'
+                    ? 'bg-white text-[#0F1115] shadow-2xs ring-1 ring-[#D5DBE3]'
+                    : 'text-[#525866] hover:text-[#0F1115]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -1069,16 +925,16 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
         <div
           role="group"
           aria-label="Yerleşim Modu"
-          className="grid grid-cols-2 sm:inline-flex p-1 rounded-lg bg-[#EAE4D9] border border-[#DCD5C9]"
+          className="grid grid-cols-2 sm:inline-flex p-1 rounded-[6px] bg-[#F5F6F8] border border-[#E4E7EC]"
         >
           <button
             type="button"
             aria-pressed={layoutMode === 'overlay'}
             onClick={() => onLayoutModeChange('overlay')}
-            className={`min-h-[38px] px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`min-h-[44px] sm:min-h-[38px] px-3.5 py-1.5 rounded-[5px] sm:rounded-[4px] text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               layoutMode === 'overlay'
-                ? 'bg-[#FAF8F4] text-[#1E3A8A] shadow-2xs ring-1 ring-[#D6CFC2]'
-                : 'text-[#57534E] hover:text-[#1C1917]'
+                ? 'bg-white text-[#0057FF] shadow-2xs ring-1 ring-[#D5DBE3]'
+                : 'text-[#525866] hover:text-[#0F1115]'
             }`}
           >
             <Layers className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -1088,10 +944,10 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
             type="button"
             aria-pressed={layoutMode === 'side-by-side'}
             onClick={() => onLayoutModeChange('side-by-side')}
-            className={`min-h-[38px] px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`min-h-[44px] sm:min-h-[38px] px-3.5 py-1.5 rounded-[5px] sm:rounded-[4px] text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               layoutMode === 'side-by-side'
-                ? 'bg-[#FAF8F4] text-[#1E3A8A] shadow-2xs ring-1 ring-[#D6CFC2]'
-                : 'text-[#57534E] hover:text-[#1C1917]'
+                ? 'bg-white text-[#0057FF] shadow-2xs ring-1 ring-[#D5DBE3]'
+                : 'text-[#525866] hover:text-[#0F1115]'
             }`}
           >
             <FlipHorizontal2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -1101,30 +957,30 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
       </div>
 
       {/* Master Millimeter Drafting Sheet */}
-      <div className="relative rounded-xl bg-[#FAF8F4] border border-[#D6CFC2] overflow-hidden">
+      <div className="relative rounded-[6px] bg-white border border-[#E4E7EC] overflow-hidden">
         {/* Top Legend Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[#E5DEC9] bg-[#FAF8F4] text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[#E4E7EC] bg-[#F8F9FB] text-xs">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-[#1C1917]">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#1E3A8A] shrink-0" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#0F1115]">
+              <span className="w-2.5 h-2.5 rounded-[2px] bg-[#0057FF] shrink-0" aria-hidden="true" />
               <span>
                 {carA.brand} {carA.model}
               </span>
             </span>
-            <span className="inline-flex items-center gap-1.5 font-semibold text-[#1C1917]">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#B84326] shrink-0" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#0F1115]">
+              <span className="w-2.5 h-2.5 rounded-[2px] bg-[#FF4D00] shrink-0" aria-hidden="true" />
               <span>
                 {carB.brand} {carB.model}
               </span>
             </span>
           </div>
-          <span className="font-mono tabular-nums text-[11px] text-[#78716C]">
+          <span className="font-mono tabular-nums text-[11px] text-[#717887]">
             Ölçek 1:1 mm · Izgara 10 cm / 50 cm
           </span>
         </div>
 
         {/* SVG Viewport */}
-        <div className="w-full flex items-center justify-center p-2 sm:p-4 bg-[#FAF8F4]">
+        <div className="w-full flex items-center justify-center p-1 sm:p-4 bg-white">
           <svg
             ref={svgRef}
             data-testid="comparison-svg"
@@ -1140,13 +996,13 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
 
         {/* Overlay Controls Bar (Visible in Üst Üste mode) */}
         {layoutMode === 'overlay' && (
-          <div className="px-4 py-2.5 border-t border-[#E5DEC9] bg-[#F4F1EA]/70 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div className="px-3.5 sm:px-4 py-3 sm:py-2.5 border-t border-[#E4E7EC] bg-[#F8F9FB] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             {/* Opacity + Bring to Front */}
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-2.5 flex-1 min-w-[180px] sm:flex-initial">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3">
+              <div className="flex items-center gap-2.5 flex-1 min-w-0 sm:flex-initial">
                 <label
                   htmlFor="overlay-opacity-slider"
-                  className="text-xs font-medium text-[#57534E] whitespace-nowrap"
+                  className="text-xs font-medium text-[#525866] whitespace-nowrap"
                 >
                   Opaklık
                 </label>
@@ -1158,9 +1014,9 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                   step={5}
                   value={overlayOpacity}
                   onChange={(e) => onOverlayOpacityChange(Number(e.target.value))}
-                  className="cad-slider w-28 sm:w-36"
+                  className="cad-slider flex-1 sm:flex-initial sm:w-36"
                 />
-                <span className="font-mono tabular-nums text-xs text-[#1C1917] font-medium w-9 text-right">
+                <span className="font-mono tabular-nums text-xs text-[#0F1115] font-medium w-9 text-right">
                   %{overlayOpacity}
                 </span>
               </div>
@@ -1168,10 +1024,10 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
               <button
                 type="button"
                 onClick={onToggleTopVehicle}
-                className="min-h-[36px] px-3 py-1 rounded-md bg-[#FAF8F4] hover:bg-[#EDE8DF] border border-[#D6CFC2] text-xs font-medium text-[#1C1917] inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="min-h-[42px] sm:min-h-[36px] px-3 py-1.5 sm:py-1 rounded-[5px] sm:rounded-[4px] bg-white hover:bg-[#F5F6F8] border border-[#D5DBE3] hover:border-[#0F1115] text-xs font-medium text-[#0F1115] inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span
-                  className="w-2 h-2 rounded-full shrink-0"
+                  className="w-2 h-2 rounded-[2px] shrink-0"
                   style={{ backgroundColor: topVehicle === 'a' ? COLOR_A : COLOR_B }}
                   aria-hidden="true"
                 />
@@ -1184,13 +1040,13 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
             {/* Side Alignment Selector (Side view only) */}
             {view === 'side' && (
               <div className="flex items-center gap-2">
-                <span className="text-xs text-[#78716C] whitespace-nowrap hidden sm:inline">
+                <span className="text-xs text-[#717887] whitespace-nowrap hidden sm:inline">
                   Hizalama:
                 </span>
                 <div
                   role="group"
                   aria-label="Yatay Hizalama"
-                  className="grid grid-cols-3 sm:inline-flex flex-1 sm:flex-initial p-0.5 rounded-md bg-[#EAE4D9] border border-[#DCD5C9]"
+                  className="grid grid-cols-3 sm:inline-flex flex-1 sm:flex-initial p-1 sm:p-0.5 rounded-[5px] sm:rounded-[4px] bg-[#EAEDF2] border border-[#D5DBE3]"
                 >
                   {(
                     [
@@ -1204,10 +1060,10 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                       type="button"
                       aria-pressed={sideAlignment === id}
                       onClick={() => onSideAlignmentChange(id)}
-                      className={`min-h-[32px] px-2.5 py-1 rounded-sm text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                      className={`min-h-[38px] sm:min-h-[32px] px-2 sm:px-2.5 py-1 rounded-[4px] sm:rounded-[3px] text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                         sideAlignment === id
-                          ? 'bg-[#FAF8F4] text-[#1C1917] shadow-2xs'
-                          : 'text-[#57534E] hover:text-[#1C1917]'
+                          ? 'bg-white text-[#0F1115] shadow-2xs'
+                          : 'text-[#525866] hover:text-[#0F1115]'
                       }`}
                     >
                       {label}
@@ -1219,15 +1075,15 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
 
             {/* Quick Mirror Fold Toggle inside Front view */}
             {view === 'front' && (
-              <div className="flex items-center gap-1.5">
+              <div className="grid grid-cols-2 sm:flex items-center gap-1.5">
                 <button
                   type="button"
                   aria-pressed={!mirrorsFolded}
                   onClick={() => mirrorsFolded && onToggleMirrorsFolded()}
-                  className={`min-h-[32px] px-2.5 py-1 rounded-md text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`min-h-[40px] sm:min-h-[32px] px-2.5 py-1 rounded-[5px] sm:rounded-[4px] text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
                     !mirrorsFolded
-                      ? 'bg-[#1E3A8A]/10 border-[#1E3A8A]/40 text-[#1E3A8A]'
-                      : 'bg-[#FAF8F4] border-[#D6CFC2] text-[#57534E] hover:text-[#1C1917]'
+                      ? 'bg-[#0057FF]/10 border-[#0057FF]/40 text-[#0057FF]'
+                      : 'bg-white border-[#D5DBE3] text-[#525866] hover:text-[#0F1115]'
                   }`}
                 >
                   Aynalar Açık
@@ -1236,10 +1092,10 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                   type="button"
                   aria-pressed={mirrorsFolded}
                   onClick={() => !mirrorsFolded && onToggleMirrorsFolded()}
-                  className={`min-h-[32px] px-2.5 py-1 rounded-md text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`min-h-[40px] sm:min-h-[32px] px-2.5 py-1 rounded-[5px] sm:rounded-[4px] text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
                     mirrorsFolded
-                      ? 'bg-[#1E3A8A]/10 border-[#1E3A8A]/40 text-[#1E3A8A]'
-                      : 'bg-[#FAF8F4] border-[#D6CFC2] text-[#57534E] hover:text-[#1C1917]'
+                      ? 'bg-[#0057FF]/10 border-[#0057FF]/40 text-[#0057FF]'
+                      : 'bg-white border-[#D5DBE3] text-[#525866] hover:text-[#0F1115]'
                   }`}
                 >
                   Aynalar Katlı
@@ -1252,47 +1108,37 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
 
       {/* Practical Life Reference Layer Toggles */}
       <div className="space-y-2.5">
-        <div className="flex flex-wrap items-center gap-2">
+        <div
+          className={
+            view !== 'top'
+              ? 'grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2'
+              : 'flex items-center gap-2'
+          }
+        >
           {view !== 'top' && (
-            <>
-              <button
-                type="button"
-                aria-pressed={showHuman}
-                onClick={onToggleHuman}
-                className={`min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border inline-flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer ${
-                  showHuman
-                    ? 'bg-[#1E3A8A]/10 border-[#1E3A8A]/45 text-[#1E3A8A]'
-                    : 'bg-[#FAF8F4] border-[#D6CFC2] text-[#44403C] hover:border-[#A8A29E] hover:text-[#1C1917]'
-                }`}
-              >
-                <UserRound className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>İnsan Referansı</span>
-              </button>
-
-              <button
-                type="button"
-                aria-pressed={showCurb}
-                onClick={onToggleCurb}
-                className={`min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border inline-flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer ${
-                  showCurb
-                    ? 'bg-[#BE123C]/10 border-[#BE123C]/45 text-[#BE123C]'
-                    : 'bg-[#FAF8F4] border-[#D6CFC2] text-[#44403C] hover:border-[#A8A29E] hover:text-[#1C1917]'
-                }`}
-              >
-                <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>15 cm Kaldırım / Kasis</span>
-              </button>
-            </>
+            <button
+              type="button"
+              aria-pressed={showHuman}
+              onClick={onToggleHuman}
+              className={`min-h-[44px] sm:min-h-[40px] px-3 sm:px-3.5 py-1.5 rounded-[5px] sm:rounded-[4px] text-xs sm:text-sm font-medium border inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer ${
+                showHuman
+                  ? 'bg-[#0057FF]/8 border-[#0057FF] text-[#0057FF]'
+                  : 'bg-white border-[#E4E7EC] text-[#525866] hover:border-[#0F1115] hover:text-[#0F1115]'
+              }`}
+            >
+              <UserRound className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>İnsan Referansı</span>
+            </button>
           )}
 
           <button
             type="button"
             aria-pressed={view === 'top'}
             onClick={() => onViewChange(view === 'top' ? 'side' : 'top')}
-            className={`min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border inline-flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer ${
+            className={`min-h-[44px] sm:min-h-[40px] px-3 sm:px-3.5 py-1.5 rounded-[5px] sm:rounded-[4px] text-xs sm:text-sm font-medium border inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer ${
               view === 'top'
-                ? 'bg-[#B84326]/10 border-[#B84326]/45 text-[#B84326]'
-                : 'bg-[#FAF8F4] border-[#D6CFC2] text-[#44403C] hover:border-[#A8A29E] hover:text-[#1C1917]'
+                ? 'w-full sm:w-auto bg-[#FF4D00]/8 border-[#FF4D00] text-[#FF4D00]'
+                : 'bg-white border-[#E4E7EC] text-[#525866] hover:border-[#0F1115] hover:text-[#0F1115]'
             }`}
           >
             <ParkingSquare className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -1302,15 +1148,15 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
 
         {/* Compact Human Height Slider */}
         {view !== 'top' && showHuman && (
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-[#FAF8F4] border border-[#DCD5C9]">
-            <div className="flex items-center gap-2 text-xs sm:text-sm text-[#1C1917]">
-              <UserRound className="w-4 h-4 text-[#1E3A8A] shrink-0" aria-hidden="true" />
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-[4px] bg-[#F5F6F8] border border-[#E4E7EC]">
+            <div className="flex items-center gap-2 text-xs sm:text-sm text-[#0F1115]">
+              <UserRound className="w-4 h-4 text-[#0057FF] shrink-0" aria-hidden="true" />
               <label htmlFor="human-height-slider" className="font-medium">
                 İnsan Boyu Referansı
               </label>
             </div>
             <div className="flex items-center gap-3 flex-1 sm:flex-initial justify-end min-w-[200px]">
-              <span className="font-mono text-xs text-[#78716C] tabular-nums">150</span>
+              <span className="font-mono text-xs text-[#717887] tabular-nums">150</span>
               <input
                 id="human-height-slider"
                 type="range"
@@ -1321,73 +1167,11 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
                 onChange={(e) => onHumanHeightChange(Number(e.target.value))}
                 className="cad-slider flex-1 sm:w-44"
               />
-              <span className="font-mono text-xs text-[#78716C] tabular-nums">205</span>
-              <span className="font-mono tabular-nums text-sm font-semibold text-[#1E3A8A] min-w-[60px] text-right">
+              <span className="font-mono text-xs text-[#717887] tabular-nums">205</span>
+              <span className="font-mono tabular-nums text-sm font-semibold text-[#0057FF] min-w-[60px] text-right">
                 {humanHeightCm} cm
               </span>
             </div>
-          </div>
-        )}
-
-        {/* Compact Curb Clearance & Ramp Breakover Comparison Strip */}
-        {view !== 'top' && showCurb && (
-          <div
-            data-testid="curb-comparison-summary"
-            className="flex flex-col gap-2 px-4 py-3 rounded-lg bg-[#FAF8F4] border border-[#BE123C]/30 text-xs sm:text-sm"
-          >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <span className="font-medium text-[#BE123C]">
-                15,0 cm Kaldırım / Kasis &amp; Rampa Karın Açısı
-              </span>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono tabular-nums">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#1E3A8A]" aria-hidden="true" />
-                  <span className="text-[#1C1917]">
-                    {carA.model}: {formatCm(carA.dimensions.ground_clearance_mm)}
-                  </span>
-                  <span
-                    className={
-                      curbA.status === 'comfortable'
-                        ? 'text-[#15803D] font-semibold'
-                        : curbA.status === 'borderline'
-                          ? 'text-[#B45309] font-semibold'
-                          : 'text-[#BE123C] font-semibold'
-                    }
-                  >
-                    ({curbA.label})
-                  </span>
-                  <span className="text-[11px] text-[#78716C]">
-                    · Karın {rampA.angleDeg.toFixed(1).replace('.', ',')}°
-                  </span>
-                </span>
-                <span className="text-[#D6CFC2] hidden sm:inline" aria-hidden="true">
-                  |
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#B84326]" aria-hidden="true" />
-                  <span className="text-[#1C1917]">
-                    {carB.model}: {formatCm(carB.dimensions.ground_clearance_mm)}
-                  </span>
-                  <span
-                    className={
-                      curbB.status === 'comfortable'
-                        ? 'text-[#15803D] font-semibold'
-                        : curbB.status === 'borderline'
-                          ? 'text-[#B45309] font-semibold'
-                          : 'text-[#BE123C] font-semibold'
-                    }
-                  >
-                    ({curbB.label})
-                  </span>
-                  <span className="text-[11px] text-[#78716C]">
-                    · Karın {rampB.angleDeg.toFixed(1).replace('.', ',')}°
-                  </span>
-                </span>
-              </div>
-            </div>
-            <p className="text-[11px] text-[#78716C]">
-              Uzun aks mesafeli araçlarda (ör. 289 cm elektrikli platformlar) dik AVM otopark rampalarında karın açısı belirleyicidir.
-            </p>
           </div>
         )}
       </div>

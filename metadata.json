@@ -1,1 +1,6 @@
-{"name":"OtoCetvel","description":"Türkiye pazarına özel milimetre hassasiyetinde görsel araç boyut, kaldırım, bagaj ve garaj karşılaştırma uygulaması.","requestFramePermissions":[],"majorCapabilities":["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]}
+{
+  "name": "OtoCetvel",
+  "description": "Türkiye pazarına özel milimetre hassasiyetinde görsel araç boyut, bagaj ve garaj karşılaştırma uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

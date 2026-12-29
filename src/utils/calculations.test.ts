@@ -7,8 +7,6 @@ import {
   buildUrlSearch,
   calculateGarageClearance,
   computeSideOverlayX,
-  evaluateCurbClearance,
-  evaluateRampBreakover,
   filterCars,
   formatCm,
   formatDiffCm,
@@ -94,28 +92,6 @@ test('filterCars searches brand, model, segment, and Turkish aliases', () => {
     );
     assert.ok(car.dimensions.height_mm > 1200 && car.dimensions.ground_clearance_mm >= 100);
   }
-});
-
-test('evaluateCurbClearance and evaluateRampBreakover classify vehicles accurately', () => {
-  assert.equal(evaluateCurbClearance(142).status, 'risk');
-  assert.equal(evaluateCurbClearance(150).status, 'borderline');
-  assert.equal(evaluateCurbClearance(150).label, 'Sınırda');
-  assert.equal(evaluateCurbClearance(192).status, 'comfortable');
-  assert.equal(evaluateCurbClearance(192).label, 'Rahat');
-
-  // Low sedan with long wheelbase -> risk (< 12 deg)
-  const civicRamp = evaluateRampBreakover(134, 2735);
-  assert.equal(civicRamp.status, 'risk');
-  assert.ok(civicRamp.angleDeg > 10 && civicRamp.angleDeg < 12);
-
-  // Long wheelbase EV SUV (167 mm, 2890 mm) -> borderline (12..14 deg)
-  const modelYRamp = evaluateRampBreakover(167, 2890);
-  assert.equal(modelYRamp.status, 'borderline');
-
-  // High ground clearance Duster (209 mm, 2657 mm) -> comfortable (> 14 deg)
-  const dusterRamp = evaluateRampBreakover(209, 2657);
-  assert.equal(dusterRamp.status, 'comfortable');
-  assert.ok(dusterRamp.angleDeg > 17);
 });
 
 test('calculateGarageClearance computes exact millimeter margins and statuses', () => {

@@ -10,8 +10,6 @@ export type TopVehicle = 'a' | 'b';
 
 export type GarageFitStatus = 'comfortable' | 'tight' | 'no_fit';
 
-export type CurbStatus = 'risk' | 'borderline' | 'comfortable';
-
 export interface CarDimensions {
   length_mm: number;
   width_mm: number;
@@ -67,16 +65,4 @@ export interface GarageClearanceResult {
   fitsWidth: boolean;
   status: GarageFitStatus;
   statusLabel: string;
-}
-
-export interface CurbEvaluation {
-  status: CurbStatus;
-  label: string;
-  deltaMm: number;
-}
-
-export interface RampBreakoverEvaluation {
-  angleDeg: number;
-  status: CurbStatus;
-  label: string;
 }

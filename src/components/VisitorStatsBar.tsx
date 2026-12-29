@@ -201,46 +201,46 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
 
   return (
     <>
-      {/* Slim Archival Bottom Visitor Ribbon */}
+      {/* Slim Swiss Bottom Visitor Ribbon */}
       <section
         aria-label="Ziyaretçi İstatistikleri"
         data-testid="visitor-stats-bar"
-        className="border-t border-[#DCD5C9] pt-4 space-y-2.5"
+        className="border-t border-[#E4E7EC] pt-4 space-y-2.5"
       >
         <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5">
           <dl className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-1.5 text-xs">
               <div className="inline-flex items-center gap-1.5">
-                <Users className="w-3.5 h-3.5 text-[#1E3A8A] shrink-0" aria-hidden="true" />
-                <dt className="text-[#78716C]">Toplam Tekil</dt>
+                <Users className="w-3.5 h-3.5 text-[#0057FF] shrink-0" aria-hidden="true" />
+                <dt className="text-[#717887]">Toplam Tekil</dt>
                 <dd
                   data-testid="stat-total-visitors"
-                  className="font-mono tabular-nums text-sm font-semibold text-[#1C1917]"
+                  className="font-mono tabular-nums text-sm font-semibold text-[#0F1115]"
                 >
-                  {formatTrInt(summary.totalUniqueVisitors)}
+                  {summary ? formatTrInt(summary.totalUniqueVisitors) : '—'}
                 </dd>
               </div>
 
-              <span className="hidden sm:inline-block h-3.5 w-px bg-[#DCD5C9]" aria-hidden="true" />
+              <span className="hidden sm:inline-block h-3.5 w-px bg-[#E4E7EC]" aria-hidden="true" />
 
               <div className="inline-flex items-center gap-1.5">
-                <Flame className="w-3.5 h-3.5 text-[#B84326] shrink-0" aria-hidden="true" />
-                <dt className="text-[#78716C]">Bugün Tekil</dt>
+                <Flame className="w-3.5 h-3.5 text-[#FF4D00] shrink-0" aria-hidden="true" />
+                <dt className="text-[#717887]">Bugün Tekil</dt>
                 <dd
                   data-testid="stat-today-visitors"
-                  className="font-mono tabular-nums text-sm font-semibold text-[#1C1917]"
+                  className="font-mono tabular-nums text-sm font-semibold text-[#0F1115]"
                 >
-                  {formatTrInt(summary.todayUniqueVisitors)}
+                  {summary ? formatTrInt(summary.todayUniqueVisitors) : '—'}
                 </dd>
               </div>
 
-              <span className="hidden sm:inline-block h-3.5 w-px bg-[#DCD5C9]" aria-hidden="true" />
+              <span className="hidden sm:inline-block h-3.5 w-px bg-[#E4E7EC]" aria-hidden="true" />
 
               <div className="inline-flex items-center gap-1.5">
-                <Eye className="w-3.5 h-3.5 text-[#78716C] shrink-0" aria-hidden="true" />
-                <dt className="text-[#78716C]">Görüntüleme</dt>
+                <Eye className="w-3.5 h-3.5 text-[#717887] shrink-0" aria-hidden="true" />
+                <dt className="text-[#717887]">Görüntüleme</dt>
                 <dd
                   data-testid="stat-total-views"
-                  className="font-mono tabular-nums text-sm font-semibold text-[#1C1917]"
+                  className="font-mono tabular-nums text-sm font-semibold text-[#0F1115]"
                 >
                   {formatTrInt(summary.totalPageViews)}
                 </dd>
@@ -250,9 +250,9 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
           <button
             type="button"
             onClick={handleOpenAdmin}
-            className="min-h-[34px] px-2.5 py-1 rounded-lg bg-[#FAF8F4] hover:bg-[#EFECE3] border border-[#D6CFC2] text-xs font-medium text-[#44403C] hover:text-[#1C1917] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
+            className="min-h-[34px] px-2.5 py-1 rounded-[4px] bg-white hover:bg-[#F5F6F8] border border-[#E4E7EC] hover:border-[#0F1115] text-xs font-medium text-[#525866] hover:text-[#0F1115] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-[#1E3A8A] shrink-0" aria-hidden="true" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#0057FF] shrink-0" aria-hidden="true" />
             <span>{user ? 'Yönetici Raporu' : 'Yönetici Girişi'}</span>
           </button>
         </div>
@@ -260,7 +260,7 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
         {/* Slim Inline Popular Pairs Strip */}
         {!loadError && summary && summary.topComparisons.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="text-[11px] font-medium text-[#78716C] mr-1">
+            <span className="text-[11px] font-medium text-[#717887] mr-1">
               En Çok Kıyaslananlar:
             </span>
             {summary.topComparisons.map((pair) => (
@@ -268,12 +268,12 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
                 key={`${pair.carASlug}-${pair.carBSlug}`}
                 type="button"
                 onClick={() => onSelectPair(pair.carASlug, pair.carBSlug)}
-                className="min-h-[28px] px-2 py-0.5 rounded-md bg-[#FAF8F4] hover:bg-[#EFECE3] border border-[#E5DEC9] hover:border-[#1E3A8A]/45 text-[11px] text-[#44403C] hover:text-[#1E3A8A] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="min-h-[28px] px-2 py-0.5 rounded-[4px] bg-[#F5F6F8] hover:bg-white border border-[#E4E7EC] hover:border-[#0057FF] text-[11px] text-[#525866] hover:text-[#0057FF] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <span className="truncate max-w-[190px]">
                   {findCarName(pair.carASlug)} / {findCarName(pair.carBSlug)}
                 </span>
-                <span className="font-mono tabular-nums text-[10px] text-[#78716C]">
+                <span className="font-mono tabular-nums text-[10px] text-[#717887]">
                   {formatTrInt(pair.count)}
                 </span>
               </button>
@@ -282,22 +282,22 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
         )}
       </section>
 
-      {/* Protected Owner Analytics Modal (Warm Archival Sheet) */}
+      {/* Protected Owner Analytics Modal */}
       {showAdminModal && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="admin-analytics-title"
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1C1917]/45 backdrop-blur-xs sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0F1115]/50 backdrop-blur-xs sm:p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowAdminModal(false);
           }}
         >
-          <div className="w-full sm:max-w-xl rounded-t-2xl sm:rounded-2xl bg-[#FAF8F4] border border-[#D6CFC2] shadow-2xl overflow-hidden text-[#1C1917]">
-            <div className="px-5 py-4 border-b border-[#DCD5C9] flex items-center justify-between gap-3">
+          <div className="w-full sm:max-w-xl rounded-t-xl sm:rounded-[8px] bg-white border border-[#D5DBE3] shadow-2xl overflow-hidden text-[#0F1115]">
+            <div className="px-5 py-4 border-b border-[#E4E7EC] flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#1E3A8A] shrink-0" aria-hidden="true" />
-                <h3 id="admin-analytics-title" className="text-base font-semibold text-[#1C1917]">
+                <ShieldCheck className="w-4 h-4 text-[#0057FF] shrink-0" aria-hidden="true" />
+                <h3 id="admin-analytics-title" className="text-base font-bold text-[#0F1115]">
                   Yönetici Ziyaretçi Raporu
                 </h3>
               </div>
@@ -305,7 +305,7 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
                 type="button"
                 onClick={() => setShowAdminModal(false)}
                 aria-label="Rapor penceresini kapat"
-                className="min-h-[38px] min-w-[38px] rounded-lg flex items-center justify-center text-[#57534E] hover:text-[#1C1917] hover:bg-[#EFECE3] cursor-pointer"
+                className="min-h-[38px] min-w-[38px] rounded-[4px] flex items-center justify-center text-[#525866] hover:text-[#0F1115] hover:bg-[#F5F6F8] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -314,7 +314,7 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
             <div className="p-5 space-y-4">
               {!user ? (
                 <div className="space-y-4 py-3 text-center">
-                  <p className="text-sm text-[#57534E]">
+                  <p className="text-sm text-[#525866]">
                     Son 14 günlük günlük ziyaretçi grafiğini ve detaylı raporları görüntülemek için
                     yönetici Google hesabınızla giriş yapın.
                   </p>
@@ -322,7 +322,7 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
                     type="button"
                     disabled={adminLoading}
                     onClick={handleGoogleLogin}
-                    className="min-h-[42px] px-5 py-2.5 rounded-xl bg-[#1E3A8A] hover:bg-[#1E40AF] disabled:opacity-60 text-[#FAF8F4] font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    className="min-h-[42px] px-5 py-2.5 rounded-[4px] bg-[#0F1115] hover:bg-[#232730] disabled:opacity-60 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
                     <LogIn className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>{adminLoading ? 'Giriş yapılıyor...' : 'Google ile Yönetici Girişi'}</span>
@@ -330,14 +330,14 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
                 </div>
               ) : (
                 <>
-                  <div className="flex items-center justify-between gap-2 text-xs text-[#57534E] pb-2 border-b border-[#E7E1D6]">
+                  <div className="flex items-center justify-between gap-2 text-xs text-[#525866] pb-2 border-b border-[#ECEFF3]">
                     <span className="truncate">
-                      Oturum: <strong className="text-[#1C1917]">{user.email}</strong>
+                      Oturum: <strong className="text-[#0F1115]">{user.email}</strong>
                     </span>
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="min-h-[34px] px-2.5 py-1 rounded-lg bg-[#F4F1EA] hover:bg-[#EAE4D9] border border-[#D6CFC2] text-[#1C1917] inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                      className="min-h-[34px] px-2.5 py-1 rounded-[4px] bg-[#F5F6F8] hover:bg-[#EAEDF2] border border-[#D5DBE3] text-[#0F1115] inline-flex items-center gap-1.5 cursor-pointer shrink-0"
                     >
                       <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Çıkış Yap</span>
@@ -345,7 +345,7 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
                   </div>
 
                   {adminLoading && (
-                    <p className="text-xs text-[#78716C] py-6 text-center">
+                    <p className="text-xs text-[#717887] py-6 text-center">
                       Günlük ziyaretçi verileri yükleniyor...
                     </p>
                   )}
@@ -353,7 +353,7 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
                   {adminError && (
                     <div
                       role="alert"
-                      className="rounded-xl bg-[#BE123C]/10 border border-[#BE123C]/30 px-4 py-3 text-xs text-[#BE123C]"
+                      className="rounded-[4px] bg-[#DC2626]/10 border border-[#DC2626]/30 px-4 py-3 text-xs text-[#DC2626]"
                     >
                       {adminError}
                     </div>
@@ -362,43 +362,43 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
                   {adminData && !adminLoading && (
                     <div className="space-y-4">
                       <dl className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                        <div className="rounded-xl bg-[#F4F1EA] border border-[#DCD5C9] p-3">
-                          <dt className="text-[11px] text-[#78716C]">Toplam Tekil</dt>
-                          <dd className="mt-1 font-mono tabular-nums text-base font-bold text-[#1C1917]">
+                        <div className="rounded-[4px] bg-[#F5F6F8] border border-[#E4E7EC] p-3">
+                          <dt className="text-[11px] text-[#717887]">Toplam Tekil</dt>
+                          <dd className="mt-1 font-mono tabular-nums text-base font-bold text-[#0F1115]">
                             {formatTrInt(adminData.totalUniqueVisitors)}
                           </dd>
                         </div>
-                        <div className="rounded-xl bg-[#F4F1EA] border border-[#DCD5C9] p-3">
-                          <dt className="text-[11px] text-[#78716C]">Toplam Gösterim</dt>
-                          <dd className="mt-1 font-mono tabular-nums text-base font-bold text-[#1C1917]">
+                        <div className="rounded-[4px] bg-[#F5F6F8] border border-[#E4E7EC] p-3">
+                          <dt className="text-[11px] text-[#717887]">Toplam Gösterim</dt>
+                          <dd className="mt-1 font-mono tabular-nums text-base font-bold text-[#0F1115]">
                             {formatTrInt(adminData.totalPageViews)}
                           </dd>
                         </div>
-                        <div className="rounded-xl bg-[#F4F1EA] border border-[#DCD5C9] p-3">
-                          <dt className="text-[11px] text-[#78716C]">Bugün Tekil</dt>
-                          <dd className="mt-1 font-mono tabular-nums text-base font-bold text-[#1E3A8A]">
+                        <div className="rounded-[4px] bg-[#F5F6F8] border border-[#E4E7EC] p-3">
+                          <dt className="text-[11px] text-[#717887]">Bugün Tekil</dt>
+                          <dd className="mt-1 font-mono tabular-nums text-base font-bold text-[#0057FF]">
                             {formatTrInt(adminData.todayUniqueVisitors)}
                           </dd>
                         </div>
-                        <div className="rounded-xl bg-[#F4F1EA] border border-[#DCD5C9] p-3">
-                          <dt className="text-[11px] text-[#78716C]">Bugün Gösterim</dt>
-                          <dd className="mt-1 font-mono tabular-nums text-base font-bold text-[#B84326]">
+                        <div className="rounded-[4px] bg-[#F5F6F8] border border-[#E4E7EC] p-3">
+                          <dt className="text-[11px] text-[#717887]">Bugün Gösterim</dt>
+                          <dd className="mt-1 font-mono tabular-nums text-base font-bold text-[#FF4D00]">
                             {formatTrInt(adminData.todayPageViews)}
                           </dd>
                         </div>
                       </dl>
 
                       {/* 14-day Daily Bar Breakdown */}
-                      <div className="rounded-xl bg-[#F4F1EA] border border-[#DCD5C9] p-4 space-y-3">
+                      <div className="rounded-[4px] bg-[#F5F6F8] border border-[#E4E7EC] p-4 space-y-3">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-semibold text-[#1C1917]">Son 14 Günlük Trafik</span>
-                          <span className="font-mono text-[11px] text-[#78716C]">
+                          <span className="font-semibold text-[#0F1115]">Son 14 Günlük Trafik</span>
+                          <span className="font-mono text-[11px] text-[#717887]">
                             Tekil / Gösterim
                           </span>
                         </div>
 
                         {adminData.dailyHistory.length === 0 ? (
-                          <p className="text-xs text-[#78716C] py-4 text-center">
+                          <p className="text-xs text-[#717887] py-4 text-center">
                             Henüz günlük geçmiş kaydı oluşmadı.
                           </p>
                         ) : (
@@ -407,16 +407,16 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
                               const pct = Math.max(6, Math.round((day.pageViews / maxDailyViews) * 100));
                               return (
                                 <div key={day.date} className="grid grid-cols-12 items-center gap-2 text-xs">
-                                  <span className="col-span-3 sm:col-span-2 font-mono tabular-nums text-[#57534E]">
+                                  <span className="col-span-3 sm:col-span-2 font-mono tabular-nums text-[#525866]">
                                     {formatShortTrDate(day.date)}
                                   </span>
-                                  <div className="col-span-6 sm:col-span-7 h-2 rounded-full bg-[#E5DEC9] overflow-hidden">
+                                  <div className="col-span-6 sm:col-span-7 h-2 rounded-full bg-[#E4E7EC] overflow-hidden">
                                     <div
-                                      className="h-full rounded-full bg-[#1E3A8A]"
+                                      className="h-full rounded-full bg-[#0057FF]"
                                       style={{ width: `${pct}%` }}
                                     />
                                   </div>
-                                  <span className="col-span-3 font-mono tabular-nums text-right text-[#1C1917]">
+                                  <span className="col-span-3 font-mono tabular-nums text-right text-[#0F1115]">
                                     {formatTrInt(day.uniqueVisitors)} / {formatTrInt(day.pageViews)}
                                   </span>
                                 </div>
