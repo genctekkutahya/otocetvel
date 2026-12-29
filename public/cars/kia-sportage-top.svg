@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="4515" viewBox="0 0 2080 4515">
+  <!-- Side Mirrors (Outer Span = 2080 mm) -->
+  <path d="M 115.5 1264.2 L 18 1298.2 C 4 1310.2, 8 1390.2, 34 1396.2 L 117.5 1378.2 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <path d="M 1964.5 1264.2 L 2062.0 1298.2 C 2076.0 1310.2, 2072.0 1390.2, 2046.0 1396.2 L 1962.5 1378.2 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <!-- Main Top Plan Body Contour (kia-sportage, 1865 x 4515 mm) -->
+  <path d="M 424.5 32 Q 1040.0 -2, 1655.5 32 C 1953.8 78, 1972.5 260, 1972.5 1535.1 L 1972.5 3521.7 C 1972.5 4345.0, 1935.2 4467.0, 1692.8 4493.0 Q 1040.0 4517.0, 387.2 4493.0 C 144.8 4467.0, 107.5 4345.0, 107.5 3521.7 L 107.5 1535.1 C 107.5 260, 126.1 78, 424.5 32 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" />
+  <!-- Front Windshield -->
+  <path d="M 256.7 1083.6 Q 1040.0 1025.6, 1823.3 1083.6 L 1748.7 1670.5 Q 1040.0 1640.5, 331.3 1670.5 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Roof Panel -->
+  <path d="M 331.3 1670.5 Q 1040.0 1640.5, 1748.7 1670.5 L 1711.4 3566.9 Q 1040.0 3590.9, 368.6 3566.9 Z" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Rear Glass -->
+  <path d="M 387.2 3566.9 Q 1040.0 3590.9, 1692.8 3566.9 L 1786.0 4198.9 Q 1040.0 4226.9, 294.0 4198.9 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <!-- Hood Lines -->
+  <path d="M 350.0 95 L 294.0 1063.6 M 1730.0 95 L 1786.0 1063.6" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-opacity="0.45" />
+  <line x1="387.2" y1="1730.5" x2="368.6" y2="3526.9" stroke="#FFFFFF" stroke-width="12" stroke-opacity="0.65" stroke-linecap="round" />
+  <line x1="1692.8" y1="1730.5" x2="1711.4" y2="3526.9" stroke="#FFFFFF" stroke-width="12" stroke-opacity="0.65" stroke-linecap="round" />
+</svg>

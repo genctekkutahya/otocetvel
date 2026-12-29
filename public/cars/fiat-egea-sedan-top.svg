@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2002" height="4532" viewBox="0 0 2002 4532">
+  <!-- Side Mirrors (Outer Span = 2002 mm) -->
+  <path d="M 113.0 1314.3 L 18 1348.3 C 4 1360.3, 8 1440.3, 34 1446.3 L 115.0 1428.3 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <path d="M 1889.0 1314.3 L 1984.0 1348.3 C 1998.0 1360.3, 1994.0 1440.3, 1968.0 1446.3 L 1887.0 1428.3 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <!-- Main Top Plan Body Contour (fiat-egea-sedan, 1792 x 4532 mm) -->
+  <path d="M 409.6 32 Q 1001.0 -2, 1592.4 32 C 1879.1 78, 1897.0 260, 1897.0 1540.9 L 1897.0 3535.0 C 1897.0 4362.0, 1861.2 4484.0, 1628.2 4510.0 Q 1001.0 4534.0, 373.8 4510.0 C 140.8 4484.0, 105.0 4362.0, 105.0 3535.0 L 105.0 1540.9 C 105.0 260, 122.9 78, 409.6 32 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" />
+  <!-- Front Windshield -->
+  <path d="M 248.4 1087.7 Q 1001.0 1029.7, 1753.6 1087.7 L 1682.0 1676.8 Q 1001.0 1646.8, 320.0 1676.8 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Roof Panel -->
+  <path d="M 320.0 1676.8 Q 1001.0 1646.8, 1682.0 1676.8 L 1646.1 3081.8 Q 1001.0 3105.8, 355.9 3081.8 Z" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Rear Glass -->
+  <path d="M 373.8 3081.8 Q 1001.0 3105.8, 1628.2 3081.8 L 1717.8 3806.9 Q 1001.0 3834.9, 284.2 3806.9 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <!-- Hood Lines -->
+  <path d="M 338.0 95 L 284.2 1067.7 M 1664.0 95 L 1717.8 1067.7" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-opacity="0.45" />
+
+</svg>

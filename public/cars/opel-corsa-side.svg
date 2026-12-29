@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="4061" height="1435" viewBox="0 0 4061 1435">
+  <!-- Body mass & outer contour (opel-corsa, 4061 x 1435 mm, WB 2538 mm, GC 138 mm) -->
+  <path d="M 335.4 1297 L 24 1265.0 L 10 774.9 C 8 459.2, 284.3 186.6, 649.8 12 L 2274.2 8 C 2384.2 14, 2940.1 589.4, 3005.1 623.4 L 3857.9 683.4 Q 4056.0 826.0, 4057.0 861.0 L 4045.0 1273.0 Q 4033.0 1297, 3573.3 1297 L 3573.3 1297 A 350.0 350.0 0 0 0 2873.3 1297 L 1035.3 1297 A 350.0 350.0 0 0 0 335.4 1297 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" stroke-linecap="round" />
+
+  <!-- Greenhouse & Pillars -->
+  <path d="M 609.1 564.3 L 694.8 122.0 L 2260.2 114.8 L 2961.1 604.3 Z" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <line x1="1766.5" y1="122.0" x2="1746.5" y2="594.3" stroke="#FFFFFF" stroke-width="18" stroke-opacity="0.86" />
+  <line x1="1746.5" y1="594.3" x2="1734.5" y2="1277.0" stroke="#FFFFFF" stroke-width="9" stroke-opacity="0.52" />
+  <!-- Mirror & Handles -->
+  <rect x="2900.1" y="546.3" width="96" height="52" rx="18" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="13" />
+  <rect x="1801.5" y="650.3" width="110" height="22" rx="11" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-opacity="0.72" />
+  <rect x="1551.5" y="644.3" width="110" height="22" rx="11" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-opacity="0.72" />
+  <!-- Character Line & Lamps -->
+  <line x1="324.9" y1="670.3" x2="3695.5" y2="686.3" stroke="#FFFFFF" stroke-width="10" stroke-opacity="0.46" />
+  <path d="M 3695.5 686.4 L 4000.1 831.0 L 3918.9 879.0 L 3634.6 857.0 Z" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" />
+  <path d="M 28 598.3 L 264.0 602.3 L 223.4 670.3 L 18 664.3 Z" fill="#FFFFFF" fill-opacity="0.20" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" />
+  <!-- Precision Wheels (Exact Wheelbase = 2538 mm) -->
+  <g>
+    <circle cx="685.4" cy="1127.0" r="308.0" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-width="18" />
+    <circle cx="685.4" cy="1127.0" r="258.7" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.45" />
+    <circle cx="685.4" cy="1127.0" r="206.4" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-width="14" stroke-opacity="0.92" />
+    <circle cx="685.4" cy="1127.0" r="141.7" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-opacity="0.32" stroke-dasharray="18 14" />
+    <line x1="685.4" y1="1074.6" x2="685.4" y2="920.6" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.82" stroke-linecap="round" />
+    <line x1="696.2" y1="1075.8" x2="728.3" y2="925.1" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.55" stroke-linecap="round" />
+    <line x1="735.1" y1="1110.8" x2="881.6" y2="1063.2" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.82" stroke-linecap="round" />
+    <line x1="737.4" y1="1121.5" x2="890.6" y2="1105.4" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.55" stroke-linecap="round" />
+    <line x1="716.1" y1="1169.4" x2="806.6" y2="1293.9" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.82" stroke-linecap="round" />
+    <line x1="706.6" y1="1174.8" x2="769.3" y2="1315.5" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.55" stroke-linecap="round" />
+    <line x1="654.6" y1="1169.4" x2="564.1" y2="1293.9" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.82" stroke-linecap="round" />
+    <line x1="646.4" y1="1162.0" x2="532.0" y2="1265.1" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.55" stroke-linecap="round" />
+    <line x1="635.6" y1="1110.8" x2="489.1" y2="1063.2" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.82" stroke-linecap="round" />
+    <line x1="640.0" y1="1100.8" x2="506.6" y2="1023.8" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.55" stroke-linecap="round" />
+    <circle cx="685.4" cy="1127.0" r="52.4" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="10" />
+    <circle cx="685.4" cy="1127.0" r="18.3" fill="#FFFFFF" fill-opacity="0.85" />
+    <circle cx="3223.3" cy="1127.0" r="308.0" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-width="18" />
+    <circle cx="3223.3" cy="1127.0" r="258.7" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.45" />
+    <circle cx="3223.3" cy="1127.0" r="206.4" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-width="14" stroke-opacity="0.92" />
+    <circle cx="3223.3" cy="1127.0" r="141.7" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-opacity="0.32" stroke-dasharray="18 14" />
+    <line x1="3223.3" y1="1074.6" x2="3223.3" y2="920.6" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.82" stroke-linecap="round" />
+    <line x1="3234.2" y1="1075.8" x2="3266.3" y2="925.1" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.55" stroke-linecap="round" />
+    <line x1="3273.1" y1="1110.8" x2="3419.6" y2="1063.2" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.82" stroke-linecap="round" />
+    <line x1="3275.4" y1="1121.5" x2="3428.6" y2="1105.4" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.55" stroke-linecap="round" />
+    <line x1="3254.1" y1="1169.4" x2="3344.6" y2="1293.9" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.82" stroke-linecap="round" />
+    <line x1="3244.6" y1="1174.8" x2="3307.3" y2="1315.5" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.55" stroke-linecap="round" />
+    <line x1="3192.6" y1="1169.4" x2="3102.1" y2="1293.9" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.82" stroke-linecap="round" />
+    <line x1="3184.4" y1="1162.0" x2="3070.0" y2="1265.1" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.55" stroke-linecap="round" />
+    <line x1="3173.6" y1="1110.8" x2="3027.1" y2="1063.2" stroke="#FFFFFF" stroke-width="11" stroke-opacity="0.82" stroke-linecap="round" />
+    <line x1="3178.0" y1="1100.8" x2="3044.6" y2="1023.8" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.55" stroke-linecap="round" />
+    <circle cx="3223.3" cy="1127.0" r="52.4" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="10" />
+    <circle cx="3223.3" cy="1127.0" r="18.3" fill="#FFFFFF" fill-opacity="0.85" />
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2115" height="4510" viewBox="0 0 2115 4510">
+  <!-- Side Mirrors (Outer Span = 2115 mm) -->
+  <path d="M 133.0 1262.8 L 18 1296.8 C 4 1308.8, 8 1388.8, 34 1394.8 L 135.0 1376.8 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <path d="M 1982.0 1262.8 L 2097.0 1296.8 C 2111.0 1308.8, 2107.0 1388.8, 2081.0 1394.8 L 1980.0 1376.8 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <!-- Main Top Plan Body Contour (hyundai-tucson, 1865 x 4510 mm) -->
+  <path d="M 442.0 32 Q 1057.5 -2, 1673.0 32 C 1971.3 78, 1990.0 260, 1990.0 1533.4 L 1990.0 3517.8 C 1990.0 4340.0, 1952.7 4462.0, 1710.2 4488.0 Q 1057.5 4512.0, 404.8 4488.0 C 162.3 4462.0, 125.0 4340.0, 125.0 3517.8 L 125.0 1533.4 C 125.0 260, 143.6 78, 442.0 32 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" />
+  <!-- Front Windshield -->
+  <path d="M 274.2 1082.4 Q 1057.5 1024.4, 1840.8 1082.4 L 1766.2 1668.7 Q 1057.5 1638.7, 348.8 1668.7 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Roof Panel -->
+  <path d="M 348.8 1668.7 Q 1057.5 1638.7, 1766.2 1668.7 L 1728.9 3562.9 Q 1057.5 3586.9, 386.1 3562.9 Z" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Rear Glass -->
+  <path d="M 404.8 3562.9 Q 1057.5 3586.9, 1710.2 3562.9 L 1803.5 4194.3 Q 1057.5 4222.3, 311.5 4194.3 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <!-- Hood Lines -->
+  <path d="M 367.5 95 L 311.5 1062.4 M 1747.5 95 L 1803.5 1062.4" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-opacity="0.45" />
+  <line x1="404.8" y1="1728.7" x2="386.1" y2="3522.9" stroke="#FFFFFF" stroke-width="12" stroke-opacity="0.65" stroke-linecap="round" />
+  <line x1="1710.2" y1="1728.7" x2="1728.9" y2="3522.9" stroke="#FFFFFF" stroke-width="12" stroke-opacity="0.65" stroke-linecap="round" />
+</svg>

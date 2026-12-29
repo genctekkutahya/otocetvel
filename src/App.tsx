@@ -17,6 +17,7 @@ import {
 import { CarSelectorHeader } from './components/CarSelectorHeader';
 import { IntroXRayHero } from './components/IntroXRayHero';
 import { ComparisonStage } from './components/ComparisonStage';
+import { VerdictSummaryCard } from './components/VerdictSummaryCard';
 import { GaragePanel } from './components/GaragePanel';
 import { VehiclePhotoComparison } from './components/VehiclePhotoComparison';
 import { DiffSummaryCards } from './components/DiffSummaryCards';
@@ -25,9 +26,21 @@ import { OfflineIndicator } from './components/PWAInstallButton';
 
 const INTRO_HIDDEN_STORAGE_KEY = 'otocetvel-intro-hidden';
 
+const POPULAR_MATCHUPS: Array<{ label: string; aSlug: string; bSlug: string }> = [
+  { label: 'Togg T10X ↔ Tesla Model Y', aSlug: 'togg-t10x', bSlug: 'tesla-model-y' },
+  { label: 'Egea Sedan ↔ Corolla Sedan', aSlug: 'fiat-egea-sedan', bSlug: 'toyota-corolla-sedan' },
+  { label: 'Corolla ↔ Megane Sedan', aSlug: 'toyota-corolla-sedan', bSlug: 'renault-megane-sedan' },
+  { label: 'Honda Civic ↔ Corolla', aSlug: 'honda-civic-sedan', bSlug: 'toyota-corolla-sedan' },
+  { label: 'Tucson ↔ Sportage', aSlug: 'hyundai-tucson', bSlug: 'kia-sportage' },
+  { label: 'Duster ↔ Qashqai', aSlug: 'dacia-duster', bSlug: 'nissan-qashqai' },
+  { label: 'Tiggo 8 Pro ↔ BYD Seal U', aSlug: 'chery-tiggo-8-pro', bSlug: 'byd-seal-u' },
+  { label: 'Berlingo ↔ Tourneo Courier', aSlug: 'citroen-berlingo', bSlug: 'ford-tourneo-courier' },
+];
+
 function getInitialIntroHidden(): boolean {
   if (typeof window === 'undefined') return false;
   try {
+    if (window.location.pathname.startsWith('/karsilastir/')) return true;
     const params = new URLSearchParams(window.location.search);
     if (params.get('autostart') === '1') return true;
     return window.localStorage.getItem(INTRO_HIDDEN_STORAGE_KEY) === '1';
@@ -39,7 +52,12 @@ function getInitialIntroHidden(): boolean {
 export default function App() {
   const initialUrl =
     typeof window !== 'undefined'
-      ? parseUrlState(window.location.search, DEFAULT_CAR_A_SLUG, DEFAULT_CAR_B_SLUG)
+      ? parseUrlState(
+          window.location.search,
+          DEFAULT_CAR_A_SLUG,
+          DEFAULT_CAR_B_SLUG,
+          window.location.pathname
+        )
       : { aSlug: DEFAULT_CAR_A_SLUG, bSlug: DEFAULT_CAR_B_SLUG, view: 'side' as ViewMode };
 
   const [carA, setCarA] = useState<Car>(() => getCarBySlug(initialUrl.aSlug, DEFAULT_CAR_A_SLUG));
@@ -68,19 +86,68 @@ export default function App() {
   const stageSvgRef = useRef<SVGSVGElement | null>(null);
   const stageSectionRef = useRef<HTMLDivElement | null>(null);
 
-  // Sync URL query params (?a=...&b=...&view=...) without reloading
+  // Sync URL, canonical link, and dynamic document metadata for SEO
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const nextSearch = buildUrlSearch(carA.slug, carB.slug, view);
-    if (window.location.search !== nextSearch) {
-      window.history.replaceState(null, '', `${window.location.pathname}${nextSearch}`);
+    document.title = `${carA.brand} ${carA.model} vs ${carB.brand} ${carB.model} Boyut Karşılaştırma — OtoCetvel`;
+
+    const isSeoComparisonPath = window.location.pathname.startsWith('/karsilastir/');
+    if (isSeoComparisonPath) {
+      const nextPath = `/karsilastir/${carA.slug}-vs-${carB.slug}`;
+      const nextSearch = view !== 'side' ? `?view=${view}` : '';
+      const nextUrl = `${nextPath}${nextSearch}`;
+      if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
+        window.history.replaceState(null, '', nextUrl);
+      }
+    } else {
+      const nextSearch = buildUrlSearch(carA.slug, carB.slug, view);
+      if (window.location.search !== nextSearch) {
+        window.history.replaceState(null, '', `${window.location.pathname}${nextSearch}`);
+      }
     }
-  }, [carA.slug, carB.slug, view]);
+
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) {
+      canonicalEl.setAttribute(
+        'href',
+        isSeoComparisonPath
+          ? `https://otocetvel.vercel.app/karsilastir/${carA.slug}-vs-${carB.slug}`
+          : 'https://otocetvel.vercel.app/'
+      );
+    }
+
+    const metaDescEl = document.querySelector('meta[name="description"]');
+    if (metaDescEl) {
+      const aLen = (carA.dimensions.length_mm / 10).toFixed(1).replace('.', ',');
+      const bLen = (carB.dimensions.length_mm / 10).toFixed(1).replace('.', ',');
+      metaDescEl.setAttribute(
+        'content',
+        `${carA.brand} ${carA.model} (${aLen} cm, ${carA.practical.trunk_liters} L bagaj) ile ${carB.brand} ${carB.model} (${bLen} cm, ${carB.practical.trunk_liters} L bagaj) modellerini 1:1 ölçekte, kaldırım ve garaj testiyle karşılaştırın.`
+      );
+    }
+  }, [
+    carA.brand,
+    carA.dimensions.length_mm,
+    carA.practical.trunk_liters,
+    carA.model,
+    carA.slug,
+    carB.brand,
+    carB.dimensions.length_mm,
+    carB.practical.trunk_liters,
+    carB.model,
+    carB.slug,
+    view,
+  ]);
 
   // Listen to browser back/forward navigation
   useEffect(() => {
     const handlePopState = () => {
-      const parsed = parseUrlState(window.location.search, DEFAULT_CAR_A_SLUG, DEFAULT_CAR_B_SLUG);
+      const parsed = parseUrlState(
+        window.location.search,
+        DEFAULT_CAR_A_SLUG,
+        DEFAULT_CAR_B_SLUG,
+        window.location.pathname
+      );
       setCarA(getCarBySlug(parsed.aSlug, DEFAULT_CAR_A_SLUG));
       setCarB(getCarBySlug(parsed.bSlug, DEFAULT_CAR_B_SLUG));
       setView(parsed.view);
@@ -205,6 +272,35 @@ export default function App() {
           />
         )}
 
+        {/* Quick One-Tap Popular Turkish Comparisons */}
+        <div
+          aria-label="Popüler Karşılaştırmalar"
+          className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1"
+        >
+          <span className="text-[11px] font-medium text-[#78716C] whitespace-nowrap shrink-0 mr-1">
+            Popüler:
+          </span>
+          {POPULAR_MATCHUPS.map((item) => {
+            const isActive =
+              (carA.slug === item.aSlug && carB.slug === item.bSlug) ||
+              (carA.slug === item.bSlug && carB.slug === item.aSlug);
+            return (
+              <button
+                key={`${item.aSlug}-${item.bSlug}`}
+                type="button"
+                onClick={() => handleSelectPopularPair(item.aSlug, item.bSlug)}
+                className={`min-h-[30px] px-2.5 py-1 rounded-full text-xs font-medium border whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  isActive
+                    ? 'bg-[#1E3A8A] border-[#1E3A8A] text-[#FAF8F4]'
+                    : 'bg-[#FAF8F4] border-[#D6CFC2] text-[#44403C] hover:border-[#1E3A8A]/50 hover:text-[#1E3A8A]'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+
         {/* Active Pairing Heading + Re-open Intro Toggle */}
         <div
           ref={stageSectionRef}
@@ -258,6 +354,15 @@ export default function App() {
           garageLengthCm={garageLengthCm}
           mirrorsFolded={mirrorsFolded}
           onToggleMirrorsFolded={() => setMirrorsFolded((prev) => !prev)}
+        />
+
+        {/* Smart Plain-Turkish Automotive Summary Card */}
+        <VerdictSummaryCard
+          carA={carA}
+          carB={carB}
+          garageWidthCm={garageWidthCm}
+          garageLengthCm={garageLengthCm}
+          mirrorsFolded={mirrorsFolded}
         />
 
         {/* Garage & Door-Clearance Analyzer (Active in Üstten / Garaj View) */}

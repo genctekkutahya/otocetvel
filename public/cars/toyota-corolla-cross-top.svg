@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2040" height="4460" viewBox="0 0 2040 4460">
+  <!-- Side Mirrors (Outer Span = 2040 mm) -->
+  <path d="M 115.5 1248.8 L 18 1282.8 C 4 1294.8, 8 1374.8, 34 1380.8 L 117.5 1362.8 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <path d="M 1924.5 1248.8 L 2022.0 1282.8 C 2036.0 1294.8, 2032.0 1374.8, 2006.0 1380.8 L 1922.5 1362.8 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <!-- Main Top Plan Body Contour (toyota-corolla-cross, 1825 x 4460 mm) -->
+  <path d="M 417.8 32 Q 1020.0 -2, 1622.2 32 C 1914.2 78, 1932.5 260, 1932.5 1516.4 L 1932.5 3478.8 C 1932.5 4290.0, 1896.0 4412.0, 1658.8 4438.0 Q 1020.0 4462.0, 381.2 4438.0 C 144.0 4412.0, 107.5 4290.0, 107.5 3478.8 L 107.5 1516.4 C 107.5 260, 125.8 78, 417.8 32 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" />
+  <!-- Front Windshield -->
+  <path d="M 253.5 1070.4 Q 1020.0 1012.4, 1786.5 1070.4 L 1713.5 1650.2 Q 1020.0 1620.2, 326.5 1650.2 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Roof Panel -->
+  <path d="M 326.5 1650.2 Q 1020.0 1620.2, 1713.5 1650.2 L 1677.0 3523.4 Q 1020.0 3547.4, 363.0 3523.4 Z" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Rear Glass -->
+  <path d="M 381.2 3523.4 Q 1020.0 3547.4, 1658.8 3523.4 L 1750.0 4147.8 Q 1020.0 4175.8, 290.0 4147.8 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <!-- Hood Lines -->
+  <path d="M 344.8 95 L 290.0 1050.4 M 1695.2 95 L 1750.0 1050.4" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-opacity="0.45" />
+  <line x1="381.2" y1="1710.2" x2="363.0" y2="3483.4" stroke="#FFFFFF" stroke-width="12" stroke-opacity="0.65" stroke-linecap="round" />
+  <line x1="1658.8" y1="1710.2" x2="1677.0" y2="3483.4" stroke="#FFFFFF" stroke-width="12" stroke-opacity="0.65" stroke-linecap="round" />
+</svg>

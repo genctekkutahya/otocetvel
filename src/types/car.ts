@@ -26,6 +26,8 @@ export interface CarPractical {
   turning_circle_m: number;
   large_suitcases: number;
   cabin_suitcases: number;
+  frunk_liters?: number;
+  trunk_note?: string;
 }
 
 export interface CarAssets {
@@ -71,4 +73,10 @@ export interface CurbEvaluation {
   status: CurbStatus;
   label: string;
   deltaMm: number;
+}
+
+export interface RampBreakoverEvaluation {
+  angleDeg: number;
+  status: CurbStatus;
+  label: string;
 }

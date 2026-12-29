@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1988" height="4053" viewBox="0 0 1988 4053">
+  <!-- Side Mirrors (Outer Span = 1988 mm) -->
+  <path d="M 138.0 1134.8 L 18 1168.8 C 4 1180.8, 8 1260.8, 34 1266.8 L 140.0 1248.8 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <path d="M 1850.0 1134.8 L 1970.0 1168.8 C 1984.0 1180.8, 1980.0 1260.8, 1954.0 1266.8 L 1848.0 1248.8 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <!-- Main Top Plan Body Contour (renault-clio-5, 1728 x 4053 mm) -->
+  <path d="M 423.8 32 Q 994.0 -2, 1564.2 32 C 1840.7 78, 1858.0 260, 1858.0 1378.0 L 1858.0 3161.3 C 1858.0 3883.0, 1823.4 4005.0, 1598.8 4031.0 Q 994.0 4055.0, 389.2 4031.0 C 164.6 4005.0, 130.0 3883.0, 130.0 3161.3 L 130.0 1378.0 C 130.0 260, 147.3 78, 423.8 32 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" />
+  <!-- Front Windshield -->
+  <path d="M 268.2 972.7 Q 994.0 914.7, 1719.8 972.7 L 1650.6 1499.6 Q 994.0 1469.6, 337.4 1499.6 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Roof Panel -->
+  <path d="M 337.4 1499.6 Q 994.0 1469.6, 1650.6 1499.6 L 1616.1 2999.2 Q 994.0 3023.2, 371.9 2999.2 Z" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Rear Glass -->
+  <path d="M 389.2 2999.2 Q 994.0 3023.2, 1598.8 2999.2 L 1685.2 3769.3 Q 994.0 3797.3, 302.8 3769.3 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <!-- Hood Lines -->
+  <path d="M 354.6 95 L 302.8 952.7 M 1633.4 95 L 1685.2 952.7" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-opacity="0.45" />
+
+</svg>

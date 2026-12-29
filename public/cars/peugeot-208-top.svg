@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1960" height="4055" viewBox="0 0 1960 4055">
+  <!-- Side Mirrors (Outer Span = 1960 mm) -->
+  <path d="M 115.5 1135.4 L 18 1169.4 C 4 1181.4, 8 1261.4, 34 1267.4 L 117.5 1249.4 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <path d="M 1844.5 1135.4 L 1942.0 1169.4 C 1956.0 1181.4, 1952.0 1261.4, 1926.0 1267.4 L 1842.5 1249.4 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <!-- Main Top Plan Body Contour (peugeot-208, 1745 x 4055 mm) -->
+  <path d="M 404.1 32 Q 980.0 -2, 1555.8 32 C 1835.0 78, 1852.5 260, 1852.5 1378.7 L 1852.5 3162.9 C 1852.5 3885.0, 1817.6 4007.0, 1590.8 4033.0 Q 980.0 4057.0, 369.2 4033.0 C 142.4 4007.0, 107.5 3885.0, 107.5 3162.9 L 107.5 1378.7 C 107.5 260, 125.0 78, 404.1 32 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" />
+  <!-- Front Windshield -->
+  <path d="M 247.1 973.2 Q 980.0 915.2, 1712.9 973.2 L 1643.1 1500.3 Q 980.0 1470.3, 316.9 1500.3 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Roof Panel -->
+  <path d="M 316.9 1500.3 Q 980.0 1470.3, 1643.1 1500.3 L 1608.2 3000.7 Q 980.0 3024.7, 351.8 3000.7 Z" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Rear Glass -->
+  <path d="M 369.2 3000.7 Q 980.0 3024.7, 1590.8 3000.7 L 1678.0 3771.2 Q 980.0 3799.2, 282.0 3771.2 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <!-- Hood Lines -->
+  <path d="M 334.4 95 L 282.0 953.2 M 1625.7 95 L 1678.0 953.2" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-opacity="0.45" />
+
+</svg>

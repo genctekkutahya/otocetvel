@@ -20,6 +20,7 @@ import {
   RIGHT_WALL_GAP_MM,
   computeSideOverlayX,
   evaluateCurbClearance,
+  evaluateRampBreakover,
   formatCm,
   formatDiffCm,
 } from '../utils/calculations';
@@ -183,6 +184,14 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
   const humanHeightMm = humanHeightCm * 10;
   const curbA = evaluateCurbClearance(carA.dimensions.ground_clearance_mm);
   const curbB = evaluateCurbClearance(carB.dimensions.ground_clearance_mm);
+  const rampA = evaluateRampBreakover(
+    carA.dimensions.ground_clearance_mm,
+    carA.dimensions.wheelbase_mm
+  );
+  const rampB = evaluateRampBreakover(
+    carB.dimensions.ground_clearance_mm,
+    carB.dimensions.wheelbase_mm
+  );
 
   const garageWidthMm = Math.round(Math.max(100, garageWidthCm) * 10);
   const garageLengthMm = Math.round(Math.max(250, garageLengthCm) * 10);
@@ -1320,54 +1329,65 @@ export const ComparisonStage: React.FC<ComparisonStageProps> = ({
           </div>
         )}
 
-        {/* Compact Curb Clearance Comparison Strip */}
+        {/* Compact Curb Clearance & Ramp Breakover Comparison Strip */}
         {view !== 'top' && showCurb && (
           <div
             data-testid="curb-comparison-summary"
-            className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-4 py-2.5 rounded-lg bg-[#FAF8F4] border border-[#BE123C]/30 text-xs sm:text-sm"
+            className="flex flex-col gap-2 px-4 py-3 rounded-lg bg-[#FAF8F4] border border-[#BE123C]/30 text-xs sm:text-sm"
           >
-            <span className="font-medium text-[#BE123C]">
-              15,0 cm Kaldırım / Kasis Karşılaştırması
-            </span>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono tabular-nums">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#1E3A8A]" aria-hidden="true" />
-                <span className="text-[#1C1917]">
-                  {carA.model}: {formatCm(carA.dimensions.ground_clearance_mm)}
-                </span>
-                <span
-                  className={
-                    curbA.status === 'comfortable'
-                      ? 'text-[#15803D] font-semibold'
-                      : curbA.status === 'borderline'
-                        ? 'text-[#B45309] font-semibold'
-                        : 'text-[#BE123C] font-semibold'
-                  }
-                >
-                  ({curbA.label})
-                </span>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span className="font-medium text-[#BE123C]">
+                15,0 cm Kaldırım / Kasis &amp; Rampa Karın Açısı
               </span>
-              <span className="text-[#D6CFC2] hidden sm:inline" aria-hidden="true">
-                |
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#B84326]" aria-hidden="true" />
-                <span className="text-[#1C1917]">
-                  {carB.model}: {formatCm(carB.dimensions.ground_clearance_mm)}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono tabular-nums">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#1E3A8A]" aria-hidden="true" />
+                  <span className="text-[#1C1917]">
+                    {carA.model}: {formatCm(carA.dimensions.ground_clearance_mm)}
+                  </span>
+                  <span
+                    className={
+                      curbA.status === 'comfortable'
+                        ? 'text-[#15803D] font-semibold'
+                        : curbA.status === 'borderline'
+                          ? 'text-[#B45309] font-semibold'
+                          : 'text-[#BE123C] font-semibold'
+                    }
+                  >
+                    ({curbA.label})
+                  </span>
+                  <span className="text-[11px] text-[#78716C]">
+                    · Karın {rampA.angleDeg.toFixed(1).replace('.', ',')}°
+                  </span>
                 </span>
-                <span
-                  className={
-                    curbB.status === 'comfortable'
-                      ? 'text-[#15803D] font-semibold'
-                      : curbB.status === 'borderline'
-                        ? 'text-[#B45309] font-semibold'
-                        : 'text-[#BE123C] font-semibold'
-                  }
-                >
-                  ({curbB.label})
+                <span className="text-[#D6CFC2] hidden sm:inline" aria-hidden="true">
+                  |
                 </span>
-              </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#B84326]" aria-hidden="true" />
+                  <span className="text-[#1C1917]">
+                    {carB.model}: {formatCm(carB.dimensions.ground_clearance_mm)}
+                  </span>
+                  <span
+                    className={
+                      curbB.status === 'comfortable'
+                        ? 'text-[#15803D] font-semibold'
+                        : curbB.status === 'borderline'
+                          ? 'text-[#B45309] font-semibold'
+                          : 'text-[#BE123C] font-semibold'
+                    }
+                  >
+                    ({curbB.label})
+                  </span>
+                  <span className="text-[11px] text-[#78716C]">
+                    · Karın {rampB.angleDeg.toFixed(1).replace('.', ',')}°
+                  </span>
+                </span>
+              </div>
             </div>
+            <p className="text-[11px] text-[#78716C]">
+              Uzun aks mesafeli araçlarda (ör. 289 cm elektrikli platformlar) dik AVM otopark rampalarında karın açısı belirleyicidir.
+            </p>
           </div>
         )}
       </div>

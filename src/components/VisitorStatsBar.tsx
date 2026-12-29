@@ -105,7 +105,10 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
       body: JSON.stringify({ visitorId, carA: carASlug, carB: carBSlug }),
     })
       .then((res) => {
-        if (!res.ok) throw new Error('stats_error');
+        const contentType = res.headers.get('content-type') || '';
+        if (!res.ok || !contentType.includes('application/json')) {
+          throw new Error('stats_unavailable');
+        }
         return res.json() as Promise<PublicVisitorSummary>;
       })
       .then((data) => {
@@ -128,7 +131,12 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ carA: carASlug, carB: carBSlug }),
     })
-      .then((res) => (res.ok ? (res.json() as Promise<PublicVisitorSummary>) : null))
+      .then((res) => {
+        const contentType = res.headers.get('content-type') || '';
+        return res.ok && contentType.includes('application/json')
+          ? (res.json() as Promise<PublicVisitorSummary>)
+          : null;
+      })
       .then((data) => {
         if (data) setSummary(data);
       })
@@ -186,6 +194,11 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
     ...(adminData?.dailyHistory.map((d) => d.pageViews) ?? [1])
   );
 
+  // Hide the visitor ribbon cleanly when no analytics backend/database is configured
+  if (loadError || !summary) {
+    return null;
+  }
+
   return (
     <>
       {/* Slim Archival Bottom Visitor Ribbon */}
@@ -195,12 +208,7 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
         className="border-t border-[#DCD5C9] pt-4 space-y-2.5"
       >
         <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5">
-          {loadError ? (
-            <p className="text-xs text-[#78716C]">
-              Ziyaretçi sayacı şu anda güncellenemedi.
-            </p>
-          ) : (
-            <dl className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-1.5 text-xs">
+          <dl className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-1.5 text-xs">
               <div className="inline-flex items-center gap-1.5">
                 <Users className="w-3.5 h-3.5 text-[#1E3A8A] shrink-0" aria-hidden="true" />
                 <dt className="text-[#78716C]">Toplam Tekil</dt>
@@ -208,7 +216,7 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
                   data-testid="stat-total-visitors"
                   className="font-mono tabular-nums text-sm font-semibold text-[#1C1917]"
                 >
-                  {summary ? formatTrInt(summary.totalUniqueVisitors) : '—'}
+                  {formatTrInt(summary.totalUniqueVisitors)}
                 </dd>
               </div>
 
@@ -221,7 +229,7 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
                   data-testid="stat-today-visitors"
                   className="font-mono tabular-nums text-sm font-semibold text-[#1C1917]"
                 >
-                  {summary ? formatTrInt(summary.todayUniqueVisitors) : '—'}
+                  {formatTrInt(summary.todayUniqueVisitors)}
                 </dd>
               </div>
 
@@ -234,11 +242,10 @@ export const VisitorStatsBar: React.FC<VisitorStatsBarProps> = ({
                   data-testid="stat-total-views"
                   className="font-mono tabular-nums text-sm font-semibold text-[#1C1917]"
                 >
-                  {summary ? formatTrInt(summary.totalPageViews) : '—'}
+                  {formatTrInt(summary.totalPageViews)}
                 </dd>
               </div>
-            </dl>
-          )}
+          </dl>
 
           <button
             type="button"

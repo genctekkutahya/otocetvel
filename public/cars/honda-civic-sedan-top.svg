@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2075" height="4678" viewBox="0 0 2075 4678">
+  <!-- Side Mirrors (Outer Span = 2075 mm) -->
+  <path d="M 144.5 1356.6 L 18 1390.6 C 4 1402.6, 8 1482.6, 34 1488.6 L 146.5 1470.6 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <path d="M 1930.5 1356.6 L 2057.0 1390.6 C 2071.0 1402.6, 2067.0 1482.6, 2041.0 1488.6 L 1928.5 1470.6 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <!-- Main Top Plan Body Contour (honda-civic-sedan, 1802 x 4678 mm) -->
+  <path d="M 442.8 32 Q 1037.5 -2, 1632.2 32 C 1920.5 78, 1938.5 260, 1938.5 1590.5 L 1938.5 3648.8 C 1938.5 4508.0, 1902.5 4630.0, 1668.2 4656.0 Q 1037.5 4680.0, 406.8 4656.0 C 172.5 4630.0, 136.5 4508.0, 136.5 3648.8 L 136.5 1590.5 C 136.5 260, 154.5 78, 442.8 32 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" />
+  <!-- Front Windshield -->
+  <path d="M 280.7 1122.7 Q 1037.5 1064.7, 1794.3 1122.7 L 1722.3 1730.9 Q 1037.5 1700.9, 352.7 1730.9 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Roof Panel -->
+  <path d="M 352.7 1730.9 Q 1037.5 1700.9, 1722.3 1730.9 L 1686.2 3181.0 Q 1037.5 3205.0, 388.8 3181.0 Z" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Rear Glass -->
+  <path d="M 406.8 3181.0 Q 1037.5 3205.0, 1668.2 3181.0 L 1758.3 3929.5 Q 1037.5 3957.5, 316.7 3929.5 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <!-- Hood Lines -->
+  <path d="M 370.8 95 L 316.7 1102.7 M 1704.2 95 L 1758.3 1102.7" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-opacity="0.45" />
+
+</svg>

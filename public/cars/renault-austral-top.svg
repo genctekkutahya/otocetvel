@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2083" height="4510" viewBox="0 0 2083 4510">
+  <!-- Side Mirrors (Outer Span = 2083 mm) -->
+  <path d="M 137.0 1262.8 L 18 1296.8 C 4 1308.8, 8 1388.8, 34 1394.8 L 139.0 1376.8 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <path d="M 1946.0 1262.8 L 2065.0 1296.8 C 2079.0 1308.8, 2075.0 1388.8, 2049.0 1394.8 L 1944.0 1376.8 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <!-- Main Top Plan Body Contour (renault-austral, 1825 x 4510 mm) -->
+  <path d="M 439.2 32 Q 1041.5 -2, 1643.8 32 C 1935.8 78, 1954.0 260, 1954.0 1533.4 L 1954.0 3517.8 C 1954.0 4340.0, 1917.5 4462.0, 1680.2 4488.0 Q 1041.5 4512.0, 402.8 4488.0 C 165.5 4462.0, 129.0 4340.0, 129.0 3517.8 L 129.0 1533.4 C 129.0 260, 147.2 78, 439.2 32 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" />
+  <!-- Front Windshield -->
+  <path d="M 275.0 1082.4 Q 1041.5 1024.4, 1808.0 1082.4 L 1735.0 1668.7 Q 1041.5 1638.7, 348.0 1668.7 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Roof Panel -->
+  <path d="M 348.0 1668.7 Q 1041.5 1638.7, 1735.0 1668.7 L 1698.5 3562.9 Q 1041.5 3586.9, 384.5 3562.9 Z" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Rear Glass -->
+  <path d="M 402.8 3562.9 Q 1041.5 3586.9, 1680.2 3562.9 L 1771.5 4194.3 Q 1041.5 4222.3, 311.5 4194.3 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <!-- Hood Lines -->
+  <path d="M 366.2 95 L 311.5 1062.4 M 1716.8 95 L 1771.5 1062.4" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-opacity="0.45" />
+  <line x1="402.8" y1="1728.7" x2="384.5" y2="3522.9" stroke="#FFFFFF" stroke-width="12" stroke-opacity="0.65" stroke-linecap="round" />
+  <line x1="1680.2" y1="1728.7" x2="1698.5" y2="3522.9" stroke="#FFFFFF" stroke-width="12" stroke-opacity="0.65" stroke-linecap="round" />
+</svg>

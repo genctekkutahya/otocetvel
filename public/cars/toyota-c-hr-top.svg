@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2042" height="4362" viewBox="0 0 2042 4362">
+  <!-- Side Mirrors (Outer Span = 2042 mm) -->
+  <path d="M 113.0 1221.4 L 18 1255.4 C 4 1267.4, 8 1347.4, 34 1353.4 L 115.0 1335.4 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <path d="M 1929.0 1221.4 L 2024.0 1255.4 C 2038.0 1267.4, 2034.0 1347.4, 2008.0 1353.4 L 1927.0 1335.4 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <!-- Main Top Plan Body Contour (toyota-c-hr, 1832 x 4362 mm) -->
+  <path d="M 416.4 32 Q 1021.0 -2, 1625.6 32 C 1918.7 78, 1937.0 260, 1937.0 1483.1 L 1937.0 3402.4 C 1937.0 4192.0, 1900.4 4314.0, 1662.2 4340.0 Q 1021.0 4364.0, 379.8 4340.0 C 141.6 4314.0, 105.0 4192.0, 105.0 3402.4 L 105.0 1483.1 C 105.0 260, 123.3 78, 416.4 32 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" />
+  <!-- Front Windshield -->
+  <path d="M 251.6 1046.9 Q 1021.0 988.9, 1790.4 1046.9 L 1717.2 1613.9 Q 1021.0 1583.9, 324.8 1613.9 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Roof Panel -->
+  <path d="M 324.8 1613.9 Q 1021.0 1583.9, 1717.2 1613.9 L 1680.5 3446.0 Q 1021.0 3470.0, 361.5 3446.0 Z" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Rear Glass -->
+  <path d="M 379.8 3446.0 Q 1021.0 3470.0, 1662.2 3446.0 L 1753.8 4056.7 Q 1021.0 4084.7, 288.2 4056.7 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <!-- Hood Lines -->
+  <path d="M 343.2 95 L 288.2 1026.9 M 1698.8 95 L 1753.8 1026.9" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-opacity="0.45" />
+
+</svg>

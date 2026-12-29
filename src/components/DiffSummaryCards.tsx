@@ -352,10 +352,17 @@ export const DiffSummaryCards: React.FC<DiffSummaryCardsProps> = ({ carA, carB }
                       {car.brand} {car.model}
                     </span>
                   </div>
-                  <span className="font-mono tabular-nums text-base sm:text-lg font-bold text-[#1C1917] whitespace-nowrap">
-                    {car.practical.trunk_liters}{' '}
-                    <span className="text-xs font-medium text-[#78716C]">L</span>
-                  </span>
+                  <div className="flex items-baseline gap-2 shrink-0">
+                    {car.practical.frunk_liters ? (
+                      <span className="px-1.5 py-0.5 rounded bg-[#1E3A8A]/10 border border-[#1E3A8A]/25 font-mono text-[10px] font-semibold text-[#1E3A8A] whitespace-nowrap">
+                        +{car.practical.frunk_liters} L Ön Bagaj
+                      </span>
+                    ) : null}
+                    <span className="font-mono tabular-nums text-base sm:text-lg font-bold text-[#1C1917] whitespace-nowrap">
+                      {car.practical.trunk_liters}{' '}
+                      <span className="text-xs font-medium text-[#78716C]">L</span>
+                    </span>
+                  </div>
                 </div>
 
                 {/* Volume Proportional Ink Bar */}
@@ -389,6 +396,12 @@ export const DiffSummaryCards: React.FC<DiffSummaryCardsProps> = ({ carA, carB }
                     <span>{car.practical.cabin_suitcases} Kabin Valizi</span>
                   </div>
                 </div>
+
+                {car.practical.trunk_note && (
+                  <p className="text-[11px] text-[#78716C] leading-snug pt-0.5">
+                    {car.practical.trunk_note}
+                  </p>
+                )}
               </div>
             ))}
           </div>

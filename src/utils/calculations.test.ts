@@ -8,6 +8,7 @@ import {
   calculateGarageClearance,
   computeSideOverlayX,
   evaluateCurbClearance,
+  evaluateRampBreakover,
   filterCars,
   formatCm,
   formatDiffCm,
@@ -35,8 +36,9 @@ test('filterCars searches brand, model, segment, and Turkish aliases', () => {
   assert.equal(tipoResults[0].slug, 'fiat-egea-sedan');
 
   const yerliResults = filterCars(CARS, 'YERLİ');
-  assert.equal(yerliResults.length, 1);
-  assert.equal(yerliResults[0].slug, 'togg-t10x');
+  assert.equal(yerliResults.length, 2);
+  assert.ok(yerliResults.some((c) => c.slug === 'togg-t10x'));
+  assert.ok(yerliResults.some((c) => c.slug === 'togg-t10f'));
 
   const dobloResults = filterCars(CARS, 'doblo');
   assert.equal(dobloResults.length, 2);
@@ -48,8 +50,10 @@ test('filterCars searches brand, model, segment, and Turkish aliases', () => {
   assert.equal(berlingoResults[0].slug, 'citroen-berlingo');
 
   const fastbackResults = filterCars(CARS, 'fastback');
-  assert.equal(fastbackResults.length, 1);
-  assert.equal(fastbackResults[0].slug, 'fiat-fastback');
+  assert.equal(fastbackResults.length, 3);
+  assert.ok(fastbackResults.some((c) => c.slug === 'fiat-fastback'));
+  assert.ok(fastbackResults.some((c) => c.slug === 'peugeot-3008'));
+  assert.ok(fastbackResults.some((c) => c.slug === 'togg-t10f'));
 
   const grizzlyResults = filterCars(CARS, 'grizzly');
   assert.equal(grizzlyResults.length, 1);
@@ -59,18 +63,27 @@ test('filterCars searches brand, model, segment, and Turkish aliases', () => {
   assert.equal(clio6Results.length, 1);
   assert.equal(clio6Results[0].slug, 'renault-clio-6');
 
-  assert.equal(filterCars(CARS, 'corolla').length, 1);
+  assert.equal(filterCars(CARS, 'corolla').length, 2);
+  assert.ok(filterCars(CARS, 'corolla').some((c) => c.slug === 'toyota-corolla-sedan'));
+  assert.ok(filterCars(CARS, 'corolla').some((c) => c.slug === 'toyota-corolla-cross'));
   assert.equal(filterCars(CARS, 'ford currier')[0].slug, 'ford-tourneo-courier');
   assert.equal(filterCars(CARS, 'model y')[0].slug, 'tesla-model-y');
   assert.equal(filterCars(CARS, 'duster')[0].slug, 'dacia-duster');
   assert.equal(filterCars(CARS, 'golf')[0].slug, 'vw-golf-8');
   assert.equal(filterCars(CARS, 'byd')[0].slug, 'byd-atto-3');
+  assert.equal(filterCars(CARS, 'tucson')[0].slug, 'hyundai-tucson');
+  assert.equal(filterCars(CARS, 'sportage')[0].slug, 'kia-sportage');
+  assert.equal(filterCars(CARS, 'civic')[0].slug, 'honda-civic-sedan');
+  assert.equal(filterCars(CARS, 'octavia')[0].slug, 'skoda-octavia');
+  assert.equal(filterCars(CARS, 'seal u')[0].slug, 'byd-seal-u');
+  assert.equal(filterCars(CARS, 't10f')[0].slug, 'togg-t10f');
+  assert.equal(filterCars(CARS, 'renault duster')[0].slug, 'dacia-duster');
 
-  assert.equal(CARS.length, 20);
-  assert.equal(filterCars(CARS, '').length, 20);
+  assert.equal(CARS.length, 35);
+  assert.equal(filterCars(CARS, '').length, 35);
   assert.equal(filterCars(CARS, 'olmayan-arac').length, 0);
 
-  // Sanity check all 20 catalog vehicles have unique slugs and valid millimeter geometry
+  // Sanity check all 35 catalog vehicles have unique slugs and valid millimeter geometry
   const slugs = new Set(CARS.map((c) => c.slug));
   assert.equal(slugs.size, CARS.length);
   for (const car of CARS) {
@@ -83,12 +96,26 @@ test('filterCars searches brand, model, segment, and Turkish aliases', () => {
   }
 });
 
-test('evaluateCurbClearance classifies vehicles against 150 mm curb', () => {
+test('evaluateCurbClearance and evaluateRampBreakover classify vehicles accurately', () => {
   assert.equal(evaluateCurbClearance(142).status, 'risk');
   assert.equal(evaluateCurbClearance(150).status, 'borderline');
   assert.equal(evaluateCurbClearance(150).label, 'Sınırda');
   assert.equal(evaluateCurbClearance(192).status, 'comfortable');
   assert.equal(evaluateCurbClearance(192).label, 'Rahat');
+
+  // Low sedan with long wheelbase -> risk (< 12 deg)
+  const civicRamp = evaluateRampBreakover(134, 2735);
+  assert.equal(civicRamp.status, 'risk');
+  assert.ok(civicRamp.angleDeg > 10 && civicRamp.angleDeg < 12);
+
+  // Long wheelbase EV SUV (167 mm, 2890 mm) -> borderline (12..14 deg)
+  const modelYRamp = evaluateRampBreakover(167, 2890);
+  assert.equal(modelYRamp.status, 'borderline');
+
+  // High ground clearance Duster (209 mm, 2657 mm) -> comfortable (> 14 deg)
+  const dusterRamp = evaluateRampBreakover(209, 2657);
+  assert.equal(dusterRamp.status, 'comfortable');
+  assert.ok(dusterRamp.angleDeg > 17);
 });
 
 test('calculateGarageClearance computes exact millimeter margins and statuses', () => {
@@ -147,6 +174,19 @@ test('URL state parse and build round-trips cleanly', () => {
   assert.deepEqual(fallback, {
     aSlug: DEFAULT_CAR_A_SLUG,
     bSlug: DEFAULT_CAR_B_SLUG,
+    view: 'side',
+  });
+
+  // SEO pathname support (/karsilastir/<aSlug>-vs-<bSlug>)
+  const seoPath = parseUrlState(
+    '',
+    DEFAULT_CAR_A_SLUG,
+    DEFAULT_CAR_B_SLUG,
+    '/karsilastir/togg-t10x-vs-tesla-model-y'
+  );
+  assert.deepEqual(seoPath, {
+    aSlug: 'togg-t10x',
+    bSlug: 'tesla-model-y',
     view: 'side',
   });
 });
@@ -249,9 +289,11 @@ test('togg and fiat models register valid blueprint SVGs/PNGs and real photos on
     assert.ok(fs.statSync(fullPath).size > 500, `Blueprint file too small: ${fullPath}`);
   }
 
-  // Verify ALL 20 models have an on-disk side blueprint and all registered front/top SVGs exist with exact mm viewBox
+  // Verify ALL 35 models have on-disk side, front, and top blueprints with exact mm viewBox on SVGs
   for (const car of CARS) {
     assert.ok(car.assets.side, `Missing side blueprint for ${car.slug}`);
+    assert.ok(car.assets.front, `Missing front blueprint for ${car.slug}`);
+    assert.ok(car.assets.top, `Missing top blueprint for ${car.slug}`);
     for (const viewKey of ['side', 'front', 'top'] as const) {
       const rel = car.assets[viewKey];
       if (!rel) continue;
@@ -274,7 +316,7 @@ test('togg and fiat models register valid blueprint SVGs/PNGs and real photos on
     }
   }
 
-  // Verify ALL 20 models have a valid real photograph on disk (> 15 KB)
+  // Verify ALL 35 models have a valid real photograph on disk (> 15 KB)
   for (const car of CARS) {
     assert.ok(car.assets.photo, `Missing photo asset for ${car.slug}`);
     const fullPath = path.join(process.cwd(), 'public', car.assets.photo.replace(/^\//, ''));
@@ -333,5 +375,34 @@ test('analytics pure helpers canonicalize pairs, format Istanbul dates, and hash
   assert.equal(hash1, hash2);
   assert.notEqual(hash1, hash3);
   assert.equal(hash1.length, 64);
+});
+
+test('SEO assets (Google verification, robots.txt, sitemap.xml) are properly placed and valid', () => {
+  const rootVerify = path.join(process.cwd(), 'google499dd8831ab52f89.html');
+  const publicVerify = path.join(process.cwd(), 'public', 'google499dd8831ab52f89.html');
+  assert.equal(fs.existsSync(rootVerify), false, 'Root google verification file should be removed');
+  assert.equal(fs.existsSync(publicVerify), true, 'Public google verification file must exist');
+  assert.equal(
+    fs.readFileSync(publicVerify, 'utf8'),
+    'google-site-verification: google499dd8831ab52f89.html'
+  );
+
+  const robotsPath = path.join(process.cwd(), 'public', 'robots.txt');
+  assert.equal(fs.existsSync(robotsPath), true, 'public/robots.txt must exist');
+  const robots = fs.readFileSync(robotsPath, 'utf8');
+  assert.ok(robots.includes('Sitemap: https://otocetvel.vercel.app/sitemap.xml'));
+
+  const sitemapPath = path.join(process.cwd(), 'public', 'sitemap.xml');
+  assert.equal(fs.existsSync(sitemapPath), true, 'public/sitemap.xml must exist');
+  const sitemap = fs.readFileSync(sitemapPath, 'utf8');
+  assert.ok(sitemap.includes('<loc>https://otocetvel.vercel.app/</loc>'));
+
+  const slugSet = new Set(CARS.map((c) => c.slug));
+  const pairMatches = [...sitemap.matchAll(/<loc>https:\/\/otocetvel\.vercel\.app\/karsilastir\/([a-z0-9-]+)-vs-([a-z0-9-]+)<\/loc>/g)];
+  assert.ok(pairMatches.length >= 20, 'Sitemap should contain at least 20 comparison URLs');
+  for (const match of pairMatches) {
+    assert.ok(slugSet.has(match[1]), `Invalid sitemap slug A: ${match[1]}`);
+    assert.ok(slugSet.has(match[2]), `Invalid sitemap slug B: ${match[2]}`);
+  }
 });
 

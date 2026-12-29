@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2107" height="4403" viewBox="0 0 2107 4403">
+  <!-- Side Mirrors (Outer Span = 2107 mm) -->
+  <path d="M 137.5 1232.8 L 18 1266.8 C 4 1278.8, 8 1358.8, 34 1364.8 L 139.5 1346.8 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <path d="M 1969.5 1232.8 L 2089.0 1266.8 C 2103.0 1278.8, 2099.0 1358.8, 2073.0 1364.8 L 1967.5 1346.8 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <!-- Main Top Plan Body Contour (citroen-berlingo, 1848 x 4403 mm) -->
+  <path d="M 443.7 32 Q 1053.5 -2, 1663.3 32 C 1959.0 78, 1977.5 260, 1977.5 1497.0 L 1977.5 3434.3 C 1977.5 4233.0, 1940.5 4355.0, 1700.3 4381.0 Q 1053.5 4405.0, 406.7 4381.0 C 166.5 4355.0, 129.5 4233.0, 129.5 3434.3 L 129.5 1497.0 C 129.5 260, 148.0 78, 443.7 32 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" />
+  <!-- Front Windshield -->
+  <path d="M 277.3 968.7 Q 1053.5 910.7, 1829.7 968.7 L 1755.7 1497.0 Q 1053.5 1467.0, 351.3 1497.0 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Roof Panel -->
+  <path d="M 351.3 1497.0 Q 1053.5 1467.0, 1755.7 1497.0 L 1718.8 3874.6 Q 1053.5 3898.6, 388.2 3874.6 Z" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Rear Glass -->
+  <path d="M 406.7 3874.6 Q 1053.5 3898.6, 1700.3 3874.6 L 1792.7 4226.9 Q 1053.5 4254.9, 314.3 4226.9 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <!-- Hood Lines -->
+  <path d="M 369.7 95 L 314.3 948.7 M 1737.3 95 L 1792.7 948.7" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-opacity="0.45" />
+  <line x1="406.7" y1="1557.0" x2="388.2" y2="3834.6" stroke="#FFFFFF" stroke-width="12" stroke-opacity="0.65" stroke-linecap="round" />
+  <line x1="1700.3" y1="1557.0" x2="1718.8" y2="3834.6" stroke="#FFFFFF" stroke-width="12" stroke-opacity="0.65" stroke-linecap="round" />
+</svg>

@@ -265,6 +265,9 @@ export const VehiclePhotoComparison: React.FC<VehiclePhotoComparisonProps> = ({ 
               {carB.brand} {carB.model}
             </span>
           </div>
+          <p className="text-[11px] text-[#78716C] px-1">
+            Not: Gerçek fotoğraflarda çekim açısı ve mesafe modele göre değişebilir; 1:1 ölçekli üst üste çakıştırma için yukarıdaki Teknik Çizim sahnesini kullanın.
+          </p>
         </div>
       )}
     </section>

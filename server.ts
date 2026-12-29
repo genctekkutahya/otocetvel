@@ -10,6 +10,7 @@ import {
   recordComparisonPair,
   recordPageVisit,
 } from './src/db/analytics.ts';
+import { isDatabaseConfigured } from './src/db/index.ts';
 import { requireAuth, type AuthRequest } from './src/middleware/auth.ts';
 
 const PORT = Number(process.env['PORT']) || 3000;
@@ -43,6 +44,10 @@ async function startServer() {
 
   // Public summary: aggregate visitor counts & top compared pairs (no PII)
   app.get('/api/stats/summary', async (_req, res) => {
+    if (!isDatabaseConfigured()) {
+      res.status(503).json({ configured: false });
+      return;
+    }
     try {
       const summary = await getPublicVisitorSummary();
       res.json(summary);
@@ -54,6 +59,10 @@ async function startServer() {
 
   // Public visit ping: records unique visitor & daily pageview atomically
   app.post('/api/stats/visit', async (req, res) => {
+    if (!isDatabaseConfigured()) {
+      res.status(503).json({ configured: false });
+      return;
+    }
     try {
       const rawVisitorId =
         typeof req.body?.visitorId === 'string' && VISITOR_ID_PATTERN.test(req.body.visitorId)
@@ -95,6 +104,10 @@ async function startServer() {
 
   // Public comparison pair counter (strictly validated against known vehicle slugs)
   app.post('/api/stats/comparison', async (req, res) => {
+    if (!isDatabaseConfigured()) {
+      res.status(503).json({ configured: false });
+      return;
+    }
     try {
       const carASlug = typeof req.body?.carA === 'string' ? req.body.carA : '';
       const carBSlug = typeof req.body?.carB === 'string' ? req.body.carB : '';
@@ -119,6 +132,10 @@ async function startServer() {
 
   // Protected Admin Analytics Endpoint (Firebase ID Token + Verified Owner Email Check)
   app.get('/api/admin/stats', requireAuth, async (req: AuthRequest, res) => {
+    if (!isDatabaseConfigured()) {
+      res.status(503).json({ configured: false });
+      return;
+    }
     try {
       const uid = req.user!.uid;
       const email = (req.user!.email ?? '').toLowerCase();

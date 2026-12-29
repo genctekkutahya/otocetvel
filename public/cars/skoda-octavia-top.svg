@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2003" height="4698" viewBox="0 0 2003 4698">
+  <!-- Side Mirrors (Outer Span = 2003 mm) -->
+  <path d="M 95.0 1362.4 L 18 1396.4 C 4 1408.4, 8 1488.4, 34 1494.4 L 97.0 1476.4 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <path d="M 1908.0 1362.4 L 1985.0 1396.4 C 1999.0 1408.4, 1995.0 1488.4, 1969.0 1494.4 L 1906.0 1476.4 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+  <!-- Main Top Plan Body Contour (skoda-octavia, 1829 x 4698 mm) -->
+  <path d="M 397.9 32 Q 1001.5 -2, 1605.1 32 C 1897.7 78, 1916.0 260, 1916.0 1597.3 L 1916.0 3664.4 C 1916.0 4528.0, 1879.4 4650.0, 1641.7 4676.0 Q 1001.5 4700.0, 361.4 4676.0 C 123.6 4650.0, 87.0 4528.0, 87.0 3664.4 L 87.0 1597.3 C 87.0 260, 105.3 78, 397.9 32 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" />
+  <!-- Front Windshield -->
+  <path d="M 233.3 1127.5 Q 1001.5 1069.5, 1769.7 1127.5 L 1696.5 1738.3 Q 1001.5 1708.3, 306.5 1738.3 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Roof Panel -->
+  <path d="M 306.5 1738.3 Q 1001.5 1708.3, 1696.5 1738.3 L 1659.9 3194.6 Q 1001.5 3218.6, 343.1 3194.6 Z" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+  <!-- Rear Glass -->
+  <path d="M 361.4 3194.6 Q 1001.5 3218.6, 1641.7 3194.6 L 1733.1 3946.3 Q 1001.5 3974.3, 269.9 3946.3 Z" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <!-- Hood Lines -->
+  <path d="M 324.8 95 L 269.9 1107.5 M 1678.2 95 L 1733.1 1107.5" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-opacity="0.45" />
+
+</svg>

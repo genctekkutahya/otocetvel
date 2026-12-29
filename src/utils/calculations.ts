@@ -3,6 +3,7 @@ import type {
   CurbEvaluation,
   GarageClearanceResult,
   GarageFitStatus,
+  RampBreakoverEvaluation,
   SideAlignment,
   ViewMode,
 } from '../types/car';
@@ -99,6 +100,25 @@ export function evaluateCurbClearance(groundClearanceMm: number): CurbEvaluation
 }
 
 /**
+ * Evaluates geometric ramp breakover angle (karın açısı) from ground clearance and wheelbase:
+ * theta = 2 * atan(2 * GC / WB) in degrees.
+ */
+export function evaluateRampBreakover(
+  groundClearanceMm: number,
+  wheelbaseMm: number
+): RampBreakoverEvaluation {
+  const rad = 2 * Math.atan((2 * groundClearanceMm) / Math.max(1, wheelbaseMm));
+  const angleDeg = Math.round(((rad * 180) / Math.PI) * 10) / 10;
+  if (angleDeg < 12.0) {
+    return { angleDeg, status: 'risk', label: 'Rampa Dikkat' };
+  }
+  if (angleDeg <= 14.0) {
+    return { angleDeg, status: 'borderline', label: 'Normal' };
+  }
+  return { angleDeg, status: 'comfortable', label: 'Avantajlı' };
+}
+
+/**
  * Computes millimeter-accurate garage fit and door clearance metrics for a single car.
  * - Effective width switches between width_mm (mirrors folded) and width_with_mirrors_mm (mirrors open).
  * - Driver door clearance assumes parked 15 cm (150 mm) from the right wall, computed using body width_mm:
@@ -172,16 +192,30 @@ export function computeSideOverlayX(
 }
 
 /**
- * Parses URL search parameters into validated comparison state.
+ * Parses URL search parameters (and optional SEO pathname /karsilastir/<aSlug>-vs-<bSlug>) into validated comparison state.
  */
-export function parseUrlState(search: string, defaultA: string, defaultB: string): {
+export function parseUrlState(
+  search: string,
+  defaultA: string,
+  defaultB: string,
+  pathname = ''
+): {
   aSlug: string;
   bSlug: string;
   view: ViewMode;
 } {
   const params = new URLSearchParams(search);
-  const aSlug = params.get('a') || defaultA;
-  const bSlug = params.get('b') || defaultB;
+  let pathA: string | null = null;
+  let pathB: string | null = null;
+  if (pathname) {
+    const match = pathname.match(/^\/karsilastir\/([a-z0-9-]+)-vs-([a-z0-9-]+)\/?$/i);
+    if (match) {
+      pathA = match[1].toLowerCase();
+      pathB = match[2].toLowerCase();
+    }
+  }
+  const aSlug = params.get('a') || pathA || defaultA;
+  const bSlug = params.get('b') || pathB || defaultB;
   const rawView = params.get('view');
   const view: ViewMode =
     rawView === 'side' || rawView === 'front' || rawView === 'top' ? rawView : 'side';

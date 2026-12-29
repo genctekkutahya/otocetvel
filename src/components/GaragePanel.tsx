@@ -2,7 +2,7 @@ import React from 'react';
 import { Car as CarIcon, Ruler } from 'lucide-react';
 import type { Car, GarageClearanceResult } from '../types/car';
 import { GARAGE_PRESETS } from '../data/cars';
-import { calculateGarageClearance, formatCm } from '../utils/calculations';
+import { calculateGarageClearance, formatCm, formatMeters } from '../utils/calculations';
 import { COLOR_A, COLOR_B } from './ComparisonStage';
 
 export interface GaragePanelProps {
@@ -46,6 +46,14 @@ export const GaragePanel: React.FC<GaragePanelProps> = ({
   };
 
   const renderCarColumn = (car: Car, result: GarageClearanceResult, color: string) => {
+    const centeredBodyClearanceMm = (Math.round(garageWidthCm * 10) - car.dimensions.width_mm) / 2;
+    const childSeatStatus =
+      centeredBodyClearanceMm >= 550
+        ? { label: 'İki Yandan Rahat (Bebek Koltuğu Uygun)', tone: 'text-[#15803D]' }
+        : centeredBodyClearanceMm >= 450
+          ? { label: 'Çift Yandan Standart İniş', tone: 'text-[#1C1917]' }
+          : { label: 'Tek Yana Yanaşarak Park Önerilir', tone: 'text-[#B45309]' };
+
     return (
       <div className="p-4 sm:p-5 space-y-3.5 bg-[#FAF8F4]">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -115,11 +123,18 @@ export const GaragePanel: React.FC<GaragePanelProps> = ({
           </div>
         </dl>
 
-        <p className="text-[11px] text-[#78716C] font-mono tabular-nums">
-          Hesaplanan genişlik ({mirrorsFolded ? 'Aynalar Katlı' : 'Aynalar Açık'}):{' '}
-          <span className="text-[#1C1917] font-medium">{formatCm(result.effectiveWidthMm)}</span> · Gövde:{' '}
-          <span className="text-[#1C1917] font-medium">{formatCm(car.dimensions.width_mm)}</span>
-        </p>
+        <div className="space-y-1.5 text-[11px] text-[#78716C]">
+          <p className="font-mono tabular-nums">
+            Hesaplanan genişlik ({mirrorsFolded ? 'Aynalar Katlı' : 'Aynalar Açık'}):{' '}
+            <span className="text-[#1C1917] font-medium">{formatCm(result.effectiveWidthMm)}</span> · Gövde:{' '}
+            <span className="text-[#1C1917] font-medium">{formatCm(car.dimensions.width_mm)}</span> · Dönüş Çapı:{' '}
+            <span className="text-[#1C1917] font-medium">{formatMeters(car.practical.turning_circle_m)}</span>
+          </p>
+          <p>
+            Çift taraflı iniş ({formatCm(Math.max(0, centeredBodyClearanceMm))}/yan):{' '}
+            <span className={`font-semibold ${childSeatStatus.tone}`}>{childSeatStatus.label}</span>
+          </p>
+        </div>
       </div>
     );
   };
