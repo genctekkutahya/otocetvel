@@ -65,7 +65,7 @@ export function formatDiffLiters(deltaL: number): string {
  * Normalizes Turkish characters safely for search matching.
  */
 export function normalizeTurkish(value: string): string {
-  return value.toLocaleLowerCase('tr-TR').trim();
+  return value.toLocaleLowerCase('tr-TR').replace(/ë/g, 'e').trim();
 }
 
 /**

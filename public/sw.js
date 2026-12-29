@@ -1,4 +1,4 @@
-const CACHE_NAME = 'oto-olcu-v4';
+const CACHE_NAME = 'oto-olcu-v6';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -12,10 +12,19 @@ const CORE_ASSETS = [
   '/cars/fiat-fastback-front.svg',
   '/cars/fiat-grizzly-side.svg',
   '/cars/fiat-grizzly-front.svg',
+  '/cars/renault-clio-5-side.png',
+  '/cars/renault-clio-5-front.png',
+  '/cars/renault-clio-6-side.png',
+  '/cars/renault-clio-6-front.png',
+  '/cars/citroen-berlingo-side.png',
+  '/cars/citroen-berlingo-front.png',
   '/cars/photos/togg-t10x.jpg',
   '/cars/photos/fiat-egea-sedan.jpg',
   '/cars/photos/fiat-fastback.jpg',
   '/cars/photos/fiat-grizzly.jpg',
+  '/cars/photos/renault-clio-5.jpg',
+  '/cars/photos/renault-clio-6.jpg',
+  '/cars/photos/citroen-berlingo.jpg',
 ];
 
 self.addEventListener('install', (event) => {

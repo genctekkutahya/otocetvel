@@ -39,8 +39,13 @@ test('filterCars searches brand, model, segment, and Turkish aliases', () => {
   assert.equal(yerliResults[0].slug, 'togg-t10x');
 
   const dobloResults = filterCars(CARS, 'doblo');
-  assert.equal(dobloResults.length, 1);
-  assert.equal(dobloResults[0].slug, 'ford-tourneo-courier');
+  assert.equal(dobloResults.length, 2);
+  assert.ok(dobloResults.some((c) => c.slug === 'ford-tourneo-courier'));
+  assert.ok(dobloResults.some((c) => c.slug === 'citroen-berlingo'));
+
+  const berlingoResults = filterCars(CARS, 'citroen berlingo');
+  assert.equal(berlingoResults.length, 1);
+  assert.equal(berlingoResults[0].slug, 'citroen-berlingo');
 
   const fastbackResults = filterCars(CARS, 'fastback');
   assert.equal(fastbackResults.length, 1);
@@ -50,7 +55,11 @@ test('filterCars searches brand, model, segment, and Turkish aliases', () => {
   assert.equal(grizzlyResults.length, 1);
   assert.equal(grizzlyResults[0].slug, 'fiat-grizzly');
 
-  assert.equal(filterCars(CARS, '').length, 6);
+  const clio6Results = filterCars(CARS, 'clio 6');
+  assert.equal(clio6Results.length, 1);
+  assert.equal(clio6Results[0].slug, 'renault-clio-6');
+
+  assert.equal(filterCars(CARS, '').length, 8);
   assert.equal(filterCars(CARS, 'olmayan-arac').length, 0);
 });
 
@@ -127,6 +136,9 @@ test('togg and fiat models register valid blueprint SVGs/PNGs and real photos on
   const egea = getCarBySlug('fiat-egea-sedan', DEFAULT_CAR_A_SLUG);
   const fastback = getCarBySlug('fiat-fastback', DEFAULT_CAR_A_SLUG);
   const grizzly = getCarBySlug('fiat-grizzly', DEFAULT_CAR_A_SLUG);
+  const clio = getCarBySlug('renault-clio-5', DEFAULT_CAR_A_SLUG);
+  const clio6 = getCarBySlug('renault-clio-6', DEFAULT_CAR_A_SLUG);
+  const berlingo = getCarBySlug('citroen-berlingo', DEFAULT_CAR_A_SLUG);
 
   assert.equal(egea.assets.side, '/cars/fiat-egea-sedan-side.png');
   assert.equal(togg.assets.side, '/cars/togg-t10x-side.png');
@@ -136,6 +148,12 @@ test('togg and fiat models register valid blueprint SVGs/PNGs and real photos on
   assert.equal(fastback.assets.front, '/cars/fiat-fastback-front.svg');
   assert.equal(grizzly.assets.side, '/cars/fiat-grizzly-side.svg');
   assert.equal(grizzly.assets.front, '/cars/fiat-grizzly-front.svg');
+  assert.equal(clio.assets.side, '/cars/renault-clio-5-side.png');
+  assert.equal(clio.assets.front, '/cars/renault-clio-5-front.png');
+  assert.equal(clio6.assets.side, '/cars/renault-clio-6-side.png');
+  assert.equal(clio6.assets.front, '/cars/renault-clio-6-front.png');
+  assert.equal(berlingo.assets.side, '/cars/citroen-berlingo-side.png');
+  assert.equal(berlingo.assets.front, '/cars/citroen-berlingo-front.png');
 
   const blueprintAssets = [
     egea.assets.side,
@@ -146,6 +164,12 @@ test('togg and fiat models register valid blueprint SVGs/PNGs and real photos on
     fastback.assets.front,
     grizzly.assets.side,
     grizzly.assets.front,
+    clio.assets.side,
+    clio.assets.front,
+    clio6.assets.side,
+    clio6.assets.front,
+    berlingo.assets.side,
+    berlingo.assets.front,
   ];
   for (const relAsset of blueprintAssets) {
     assert.ok(relAsset);
@@ -159,6 +183,9 @@ test('togg and fiat models register valid blueprint SVGs/PNGs and real photos on
     egea.assets.photo,
     fastback.assets.photo,
     grizzly.assets.photo,
+    clio.assets.photo,
+    clio6.assets.photo,
+    berlingo.assets.photo,
   ];
   for (const relPhoto of photoAssets) {
     assert.ok(relPhoto);
