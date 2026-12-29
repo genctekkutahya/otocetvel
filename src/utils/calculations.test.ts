@@ -128,6 +128,7 @@ test('togg and fiat models register valid blueprint SVGs/PNGs and real photos on
   const fastback = getCarBySlug('fiat-fastback', DEFAULT_CAR_A_SLUG);
   const grizzly = getCarBySlug('fiat-grizzly', DEFAULT_CAR_A_SLUG);
 
+  assert.equal(egea.assets.side, '/cars/fiat-egea-sedan-side.png');
   assert.equal(togg.assets.side, '/cars/togg-t10x-side.png');
   assert.equal(togg.assets.front, '/cars/togg-t10x-front.png');
   assert.equal(togg.assets.top, '/cars/togg-t10x-top.png');
@@ -137,6 +138,7 @@ test('togg and fiat models register valid blueprint SVGs/PNGs and real photos on
   assert.equal(grizzly.assets.front, '/cars/fiat-grizzly-front.svg');
 
   const blueprintAssets = [
+    egea.assets.side,
     togg.assets.side,
     togg.assets.front,
     togg.assets.top,

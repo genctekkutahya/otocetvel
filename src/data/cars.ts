@@ -25,7 +25,7 @@ export const CARS: Car[] = [
       cabin_suitcases: 2,
     },
     assets: {
-      side: null,
+      side: '/cars/fiat-egea-sedan-side.png',
       front: null,
       top: null,
       photo: '/cars/photos/fiat-egea-sedan.jpg',

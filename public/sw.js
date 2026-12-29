@@ -1,9 +1,10 @@
-const CACHE_NAME = 'oto-olcu-v3';
+const CACHE_NAME = 'oto-olcu-v4';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
   '/icon.svg',
+  '/cars/fiat-egea-sedan-side.png',
   '/cars/togg-t10x-side.png',
   '/cars/togg-t10x-front.png',
   '/cars/togg-t10x-top.png',

@@ -9,3 +9,6 @@ coverage/
 .vercel
 .antigravity/
 .aistudio/
+
+.vercel
+.env*
